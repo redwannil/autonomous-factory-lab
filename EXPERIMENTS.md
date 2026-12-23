@@ -63,3 +63,8 @@ Other checks: Little's law (throughput × lap ≈ robots, within 8% in one shift
 
 # E11 and E12 — Capacity curve and improvement plans
 Robots 4, 8, 12, 16, 24, 36, 48; three variation levels; four plans. Seeds 0–29, except constant times, which need one run. Regenerate with `python3 line_experiments.py`. Limits and exact exponential values are in results/w3_theory.csv.
+
+# E14–E17 — Calculator parity
+Seeds and parameters go to both implementations and every output column must be equal after the rounding used in results/. Cases: baseline.csv; one shift from each of the 117 published scenarios (15 staffing, 18 charging, 84 line), rotating seeds; and 21 random parameter sets, 7 per model. The random stream and Python's round() are also tested directly.
+
+JavaScript and Python may use different logarithm routines, so unrounded values under high (exponential) variation could differ in the last digits. Rounded values matched in every tested case.

@@ -16,3 +16,9 @@
 - [x] E11 Capacity curve: 7 fleet sizes × 3 variation levels × seeds 0–29.
 - [x] E12 Compare base, S2 +1 machine, S3 +1 machine and S2 10% faster.
 - [x] E13 Publish bilingual bottleneck findings in repo with plots and limitations.
+
+# Fourth sprint — W4 interactive calculator
+- [x] E14 cli.py runs all three models with chosen parameters and seeds.
+- [x] E15 JavaScript models give the same numbers as Python for the same seed.
+- [x] E16 Offline single-file calculator with comparison, checked in a real browser.
+- [x] E17 Bilingual usage notes and limitations.

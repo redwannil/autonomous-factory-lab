@@ -9,3 +9,6 @@ Charging lives in its own module and excludes failures, isolating charger effect
 
 # D004
 The W3 line is a closed loop of robots, so throughput is studied against fleet size. Exponential processing is included because it has an exact product-form solution to check the simulator against, not because real stations behave that way.
+
+# D005
+calculator.html reimplements the models and Python's random generator in JavaScript, because an offline page cannot run Python. Parity is enforced by tests, so any model change must be made in both places. The three models stay side by side: their fleets and assumptions differ, so multiplying their results would be unfounded. Node.js is needed only for the parity tests; they are skipped without it, but fail in CI.
