@@ -3,3 +3,6 @@ E01 completed locally. Four tests passed. Seed 42 output saved to baseline.csv. 
 
 # 2026-12-23
 E02–E05 completed on a review branch at the owner's request (four tasks in one go). 15 scenarios × seeds 0–29 = 450 synthetic shifts, saved in results/. Seed 42 output still matches baseline.csv, which was not edited. Assumptions: 90% recovery at 2 minutes per attempt, with 1, 5 and 10 minutes as sensitivity; nearest-rank percentiles; no backlog carried between shifts. Evidence: unit tests include the three-robot hand check and rerun seed 0 of every scenario against results/shifts.csv. Findings in FINDINGS.md. Next W2 charging demand; backlog has no open task yet.
+
+# 2026-12-23 — W2
+E06–E09 completed on a review branch; owner approved the strategies and assumptions first. 18 scenarios × seeds 0–29 = 540 synthetic shifts in results/w2_shifts.csv. W1 code results and baseline.csv unchanged. Evidence: hand-checked cases for A, B and C, a time and energy balance test, and a rerun of all 540 published shifts. Staggering wins only when robots start full together; with mixed charge it loses to A at 210 and 240 chargers. Findings in FINDINGS_W2.md. Next W3 workstation bottleneck.

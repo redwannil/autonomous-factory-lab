@@ -24,3 +24,19 @@ Mean 12.25, P95 = 4th of 4 = 20. At minute 12, B is in repair; C and A wait, so 
 Each failure is cleared autonomously with probability 0% or 90%. With 90%, every failure first costs a fixed 2 minutes of downtime; unsuccessful ones then join the human queue for the usual 10 minutes. With 0%, no recovery is attempted and no time is charged. Recovery uses its own random stream derived from the shift seed. Staff 1, 2, 3, 8, 10, 12; sensitivity at 1, 5 and 10 minutes for 2 staff. Seeds 0–29. The 90% and 2 minutes are assumptions, not measurements.
 
 Regenerate every file in results/ with `python3 experiments.py`.
+
+# E06 — Charging model
+1,000 robots, 1,200 minutes. A full battery gives 480 work minutes; each robot has one consumption factor per shift, uniform within ±10%. Charging is linear, 120 minutes from 0% to 100%. Each visit adds 5 minutes of docking that occupy the charger. FIFO; queued robots stop working and use no charge.
+
+- A: go at 20%, charge to 100%.
+- B: go at 20%, charge to 60%.
+- C: as A, but robot i (1 to 1,000) makes its first visit no later than minute 384 × i / 1,000.
+
+Mean wait and P95 cover every visit requested by closing, including waits that end later. Longest queue counts robots waiting, not those on a charger.
+
+Hand check: strategy A, two robots, one charger, no variation, 600 minutes. Both arrive at 384. The first occupies the charger 384–485 (5 + 96), the second waits 101 and occupies it 485–586. Work: 384 + 115 and 384 + 14, total 897. Closing charge: 1 − 115/480 and 1 − 14/480.
+
+Capacity estimate without queues: A and C need 1,000 × 101 / (384 + 101) ≈ 208 chargers; B needs 1,000 × 53 / (192 + 53) ≈ 216.
+
+# E07 and E08 — Strategies, chargers and starting charge
+Strategies A, B, C with 180, 210 and 240 chargers, seeds 0–29. E07 starts every robot at 100%; E08 draws each starting charge uniformly from 20% to 100%. For one seed, all strategies face the same robots. Percentiles as in E02. Regenerate with `python3 charging_experiments.py`.

@@ -9,4 +9,4 @@ Run Python 3.11+ from the repository root. No packages required.
     python3 -m unittest -v
     python3 reliability.py
 
-Compare stdout with [baseline.csv](baseline.csv). Read the [findings](FINDINGS.md); regenerate them with `python3 experiments.py`. See [experiment design](EXPERIMENTS.md), [roadmap](ROADMAP.md) and [open work](BACKLOG.md). Apache-2.0.
+Compare stdout with [baseline.csv](baseline.csv). Read the [staffing](FINDINGS.md) and [charging](FINDINGS_W2.md) findings; regenerate them with `python3 experiments.py` and `python3 charging_experiments.py`. See [experiment design](EXPERIMENTS.md), [roadmap](ROADMAP.md) and [open work](BACKLOG.md). Apache-2.0.
