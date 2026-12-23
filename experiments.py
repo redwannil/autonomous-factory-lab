@@ -28,14 +28,14 @@ def shift_row(case):
             s.waiting, s.in_repair, s.recovering]
 
 
-def summarize(rows):
+def summarize(rows, metrics=METRICS):
     """Across-shift median (mean of middle two) and nearest-rank P5/P95."""
     groups = {}
     for row in rows:
         groups.setdefault(tuple(row[:3]), []).append(row[4:])
     out = []
     for key, shifts in groups.items():
-        for name, values in zip(METRICS, zip(*shifts)):
+        for name, values in zip(metrics, zip(*shifts)):
             v = sorted(values)
             median = (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2
             out.append([*key, name, len(v), percentile(v, 5), round(median, 3),
@@ -60,10 +60,10 @@ text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',san
 </style>"""
 
 
-def svg(name, title, subtitle, axis, rows, ticks, x, marks):
+def svg(name, title, subtitle, axis, rows, ticks, x, marks, unit=" 人 staff", style=STYLE):
     bottom = TOP + ROW * len(rows)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {bottom + 56}" '
-           f'role="img" aria-label="{title}">', STYLE,
+           f'role="img" aria-label="{title}">', style,
            '<rect class="bg" width="100%" height="100%"/>',
            f'<text class="t" x="20" y="30">{title}</text>',
            f'<text x="20" y="52">{subtitle}</text>']
@@ -71,9 +71,9 @@ def svg(name, title, subtitle, axis, rows, ticks, x, marks):
         out.append(f'<line class="grid" x1="{x(value):.1f}" x2="{x(value):.1f}" '
                    f'y1="{TOP - 10}" y2="{bottom}"/><text x="{x(value):.1f}" '
                    f'y="{bottom + 18}" text-anchor="middle">{label}</text>')
-    for i, staff in enumerate(rows):
+    for i, row in enumerate(rows):
         out.append(f'<text class="v" x="{LEFT - 16}" y="{TOP + ROW * i + 29}" '
-                   f'text-anchor="end">{staff} 人 staff</text>')
+                   f'text-anchor="end">{row}{unit}</text>')
     out += marks
     out.append(f'<text x="{(LEFT + RIGHT) / 2}" y="{bottom + 42}" '
                f'text-anchor="middle">{axis}</text></svg>')

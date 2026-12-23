@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" role="img" aria-label="同時滿電開班：錯峰最有效 · All start full: staggering wins">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}@media(prefers-color-scheme:dark){.c{fill:#00a888}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">同時滿電開班：錯峰最有效 · All start full: staggering wins</text>
+<text x="20" y="52">每點為 30 班中位數，線為 P5–P95 · Median of 30 shifts, line = P5–P95</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="268"/><text x="90.0" y="286" text-anchor="middle">0</text>
+<line class="grid" x1="242.7" x2="242.7" y1="90" y2="268"/><text x="242.7" y="286" text-anchor="middle">40</text>
+<line class="grid" x1="395.5" x2="395.5" y1="90" y2="268"/><text x="395.5" y="286" text-anchor="middle">80</text>
+<line class="grid" x1="548.2" x2="548.2" y1="90" y2="268"/><text x="548.2" y="286" text-anchor="middle">120</text>
+<line class="grid" x1="700.9" x2="700.9" y1="90" y2="268"/><text x="700.9" y="286" text-anchor="middle">160</text>
+<text class="v" x="74" y="129" text-anchor="end">180 座</text>
+<text class="v" x="74" y="185" text-anchor="end">210 座</text>
+<text class="v" x="74" y="241" text-anchor="end">240 座</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">A 低電量充滿 · full</text>
+<line class="link" x1="670.4" x2="678.5" y1="109" y2="109"/><circle class="a" cx="674.7" cy="109" r="5"><title>A, 180: 153.145</title></circle><text class="v" x="688.5" y="114">153</text>
+<line class="link" x1="451.0" x2="457.7" y1="165" y2="165"/><circle class="a" cx="454.6" cy="165" r="5"><title>A, 210: 95.48</title></circle><text class="v" x="467.7" y="170">95.5</text>
+<line class="link" x1="349.6" x2="353.5" y1="221" y2="221"/><circle class="a" cx="351.4" cy="221" r="5"><title>A, 240: 68.475</title></circle><text class="v" x="363.5" y="226">68.5</text>
+<circle class="b" cx="251" cy="72" r="5"/><text x="262" y="76">B 低電量短充 · to 60%</text>
+<line class="link" x1="328.0" x2="333.4" y1="125" y2="125"/><circle class="b" cx="330.9" cy="125" r="5"><title>B, 180: 63.105</title></circle><text class="v" x="343.4" y="130">63.1</text>
+<line class="link" x1="202.4" x2="206.8" y1="181" y2="181"/><circle class="b" cx="204.6" cy="181" r="5"><title>B, 210: 30.015</title></circle><text class="v" x="216.8" y="186">30</text>
+<line class="link" x1="164.5" x2="166.7" y1="237" y2="237"/><circle class="b" cx="165.7" cy="237" r="5"><title>B, 240: 19.83</title></circle><text class="v" x="176.7" y="242">19.8</text>
+<circle class="c" cx="476" cy="72" r="5"/><text x="487" y="76">C 錯峰充滿 · staggered</text>
+<line class="link" x1="222.3" x2="229.7" y1="141" y2="141"/><circle class="c" cx="225.6" cy="141" r="5"><title>C, 180: 35.51</title></circle><text class="v" x="239.7" y="146">35.5</text>
+<line class="link" x1="94.2" x2="97.3" y1="197" y2="197"/><circle class="c" cx="95.3" cy="197" r="5"><title>C, 210: 1.4</title></circle><text class="v" x="107.3" y="202">1.4</text>
+<line class="link" x1="90.0" x2="90.0" y1="253" y2="253"/><circle class="c" cx="90.0" cy="253" r="5"><title>C, 240: 0.0</title></circle><text class="v" x="100.0" y="258">0</text>
+<text x="405.0" y="310" text-anchor="middle">每班平均等候（分鐘）· Mean wait per visit (min)</text></svg>
