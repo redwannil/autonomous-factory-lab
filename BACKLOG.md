@@ -10,3 +10,9 @@
 - [x] E07 Three strategies × 180, 210, 240 chargers × seeds 0–29, all robots starting full.
 - [x] E08 Repeat E07 with random 20–100% starting charge.
 - [x] E09 Publish bilingual charging findings in repo with plots and limitations.
+
+# Third sprint — W3 workstation bottleneck
+- [x] E10 Four-station closed line, hand-checked case, limit and exact queueing cross-checks.
+- [x] E11 Capacity curve: 7 fleet sizes × 3 variation levels × seeds 0–29.
+- [x] E12 Compare base, S2 +1 machine, S3 +1 machine and S2 10% faster.
+- [x] E13 Publish bilingual bottleneck findings in repo with plots and limitations.

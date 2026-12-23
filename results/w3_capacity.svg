@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" role="img" aria-label="波動越大，越慢碰到瓶頸上限 · Variation delays the plateau">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">波動越大，越慢碰到瓶頸上限 · Variation delays the plateau</text>
+<text x="20" y="52">每小時產量，30 班中位數 · Jobs per hour, median of 30 shifts</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="492"/><text x="90.0" y="510" text-anchor="middle">0</text>
+<line class="grid" x1="216.0" x2="216.0" y1="90" y2="492"/><text x="216.0" y="510" text-anchor="middle">10</text>
+<line class="grid" x1="342.0" x2="342.0" y1="90" y2="492"/><text x="342.0" y="510" text-anchor="middle">20</text>
+<line class="grid" x1="468.0" x2="468.0" y1="90" y2="492"/><text x="468.0" y="510" text-anchor="middle">30</text>
+<line class="grid" x1="594.0" x2="594.0" y1="90" y2="492"/><text x="594.0" y="510" text-anchor="middle">40</text>
+<line class="grid" x1="720.0" x2="720.0" y1="90" y2="492"/><text x="720.0" y="510" text-anchor="middle">50</text>
+<text class="v" x="74" y="129" text-anchor="end">60</text>
+<text class="v" x="74" y="185" text-anchor="end">50</text>
+<text class="v" x="74" y="241" text-anchor="end">40</text>
+<text class="v" x="74" y="297" text-anchor="end">30</text>
+<text class="v" x="74" y="353" text-anchor="end">20</text>
+<text class="v" x="74" y="409" text-anchor="end">10</text>
+<text class="v" x="74" y="465" text-anchor="end">0</text>
+<line class="grid" x1="90" x2="720" y1="124.0" y2="124.0"/>
+<line class="grid" x1="90" x2="720" y1="180.0" y2="180.0"/>
+<line class="grid" x1="90" x2="720" y1="236.0" y2="236.0"/>
+<line class="grid" x1="90" x2="720" y1="292.0" y2="292.0"/>
+<line class="grid" x1="90" x2="720" y1="348.0" y2="348.0"/>
+<line class="grid" x1="90" x2="720" y1="404.0" y2="404.0"/>
+<line class="grid" x1="90" x2="720" y1="460.0" y2="460.0"/>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">固定 · none</text>
+<circle class="b" cx="216" cy="72" r="5"/><text x="227" y="76">中等 ±50% · medium</text>
+<circle class="c" cx="406" cy="72" r="5"/><text x="417" y="76">高（指數）· high, exponential</text>
+<path class="limit" d="M90.0,460.0L241.2,208.0L720.0,208.0"/><text x="720.0" y="200.0" text-anchor="end">理論上限 · Limit 45</text>
+<path class="line la" d="M140.4,375.7L190.8,292.3L241.2,208.0L291.6,208.0L392.4,208.0L543.6,208.0L694.8,208.0"/>
+<circle class="a ring" cx="140.4" cy="375.7" r="5"><title>4: 15.06</title></circle>
+<circle class="a ring" cx="190.8" cy="292.3" r="5"><title>8: 29.94</title></circle>
+<circle class="a ring" cx="241.2" cy="208.0" r="5"><title>12: 45.0</title></circle>
+<circle class="a ring" cx="291.6" cy="208.0" r="5"><title>16: 45.0</title></circle>
+<circle class="a ring" cx="392.4" cy="208.0" r="5"><title>24: 45.0</title></circle>
+<circle class="a ring" cx="543.6" cy="208.0" r="5"><title>36: 45.0</title></circle>
+<circle class="a ring" cx="694.8" cy="208.0" r="5"><title>48: 45.0</title></circle>
+<path class="line lb" d="M140.4,376.8L190.8,296.6L241.2,227.9L291.6,208.3L392.4,208.2L543.6,208.2L694.8,208.2"/>
+<circle class="b ring" cx="140.4" cy="376.8" r="5"><title>4: 14.86</title></circle>
+<circle class="b ring" cx="190.8" cy="296.6" r="5"><title>8: 29.17</title></circle>
+<circle class="b ring" cx="241.2" cy="227.9" r="5"><title>12: 41.44</title></circle>
+<circle class="b ring" cx="291.6" cy="208.3" r="5"><title>16: 44.945</title></circle>
+<circle class="b ring" cx="392.4" cy="208.2" r="5"><title>24: 44.97</title></circle>
+<circle class="b ring" cx="543.6" cy="208.2" r="5"><title>36: 44.97</title></circle>
+<circle class="b ring" cx="694.8" cy="208.2" r="5"><title>48: 44.97</title></circle>
+<path class="line lc" d="M140.4,378.8L190.8,310.1L241.2,263.2L291.6,236.0L392.4,211.9L543.6,207.0L694.8,206.9"/>
+<circle class="c ring" cx="140.4" cy="378.8" r="5"><title>4: 14.5</title></circle>
+<circle class="c ring" cx="190.8" cy="310.1" r="5"><title>8: 26.775</title></circle>
+<circle class="c ring" cx="241.2" cy="263.2" r="5"><title>12: 35.14</title></circle>
+<circle class="c ring" cx="291.6" cy="236.0" r="5"><title>16: 40.0</title></circle>
+<circle class="c ring" cx="392.4" cy="211.9" r="5"><title>24: 44.305</title></circle>
+<circle class="c ring" cx="543.6" cy="207.0" r="5"><title>36: 45.17</title></circle>
+<circle class="c ring" cx="694.8" cy="206.9" r="5"><title>48: 45.195</title></circle>
+<text x="405.0" y="534" text-anchor="middle">機器人數 · Robots</text></svg>

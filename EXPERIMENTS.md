@@ -40,3 +40,26 @@ Capacity estimate without queues: A and C need 1,000 × 101 / (384 + 101) ≈ 20
 
 # E07 and E08 — Strategies, chargers and starting charge
 Strategies A, B, C with 180, 210 and 240 chargers, seeds 0–29. E07 starts every robot at 100%; E08 draws each starting charge uniformly from 20% to 100%. For one seed, all strategies face the same robots. Percentiles as in E02. Regenerate with `python3 charging_experiments.py`.
+
+# E10 — Serial line model
+Robots carry one job through S1 (1 min, 1 machine), S2 (4 min, 3), S3 (2 min, 2) and S4 (1 min, 1), travelling 2 minutes after each station including the return. FIFO, unlimited queue space, no failures or charging. All robots start at S1. One 1,200-minute shift; the first 120 minutes are warm-up, and jobs, utilization and queues are measured over the remaining 1,080.
+
+Processing times: none (constant), medium (uniform ±50%), high (exponential), all with the same mean. Each station has its own random stream. A lap runs from arrival at S1 to the next arrival at S1.
+
+Limit: min(robots / lap without queues, bottleneck rate). Base lap is 8 + 8 = 16 minutes and S2 gives 45 per hour, so 12 robots are the theoretical minimum. A finite window can cut laps, so the test allows one extra job per robot at its edges.
+
+Hand check: two robots, S1 (1 min, 1 machine), S2 (4 min, 1), constant times, 20 minutes, no warm-up.
+
+| Robot | S1 | Arrives S2 | S2 | Back at S1 | Lap |
+|---|---|---|---|---|---|
+| 1 | 0–1 | 3 | 3–7 | 9 | 9 |
+| 2 | 1–2 | 4 | 7–11 | 13 | 13 |
+| 1 | 9–10 | 12 | 12–16 | 18 | 9 |
+| 2 | 13–14 | 16 | 16–20 | 22 | 9 |
+
+Four jobs. Robot 1 is at S1 again 18–19, so S1 is busy 5/20 and S2 16/20. Waiting averages 1/20 at S1 and 3/20 at S2.
+
+Other checks: Little's law (throughput × lap ≈ robots, within 8% in one shift), and a 100,000-minute exponential run within 2% of the Gordon–Newell product-form result, a standard closed queueing network formula.
+
+# E11 and E12 — Capacity curve and improvement plans
+Robots 4, 8, 12, 16, 24, 36, 48; three variation levels; four plans. Seeds 0–29, except constant times, which need one run. Regenerate with `python3 line_experiments.py`. Limits and exact exponential values are in results/w3_theory.csv.
