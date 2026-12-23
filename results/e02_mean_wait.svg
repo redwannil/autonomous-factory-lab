@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" role="img" aria-label="少兩人，等候差一個數量級 · Mean wait by staffing">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">少兩人，等候差一個數量級 · Mean wait by staffing</text>
+<text x="20" y="52">每點一班（種子 0–29），直線為中位數 · One dot per shift, line = median</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="268"/><text x="90.0" y="286" text-anchor="middle">0.1</text>
+<line class="grid" x1="280.9" x2="280.9" y1="90" y2="268"/><text x="280.9" y="286" text-anchor="middle">1</text>
+<line class="grid" x1="471.8" x2="471.8" y1="90" y2="268"/><text x="471.8" y="286" text-anchor="middle">10</text>
+<line class="grid" x1="662.7" x2="662.7" y1="90" y2="268"/><text x="662.7" y="286" text-anchor="middle">100</text>
+<text class="v" x="74" y="129" text-anchor="end">8 人 staff</text>
+<text class="v" x="74" y="185" text-anchor="end">10 人 staff</text>
+<text class="v" x="74" y="241" text-anchor="end">12 人 staff</text>
+<circle class="a" fill-opacity=".6" cx="660.1" cy="118" r="4"><title>seed 0: 96.86</title></circle>
+<circle class="a" fill-opacity=".6" cx="654.1" cy="125" r="4"><title>seed 1: 90.1</title></circle>
+<circle class="a" fill-opacity=".6" cx="666.0" cy="132" r="4"><title>seed 2: 104.04</title></circle>
+<circle class="a" fill-opacity=".6" cx="632.1" cy="124" r="4"><title>seed 3: 69.12</title></circle>
+<circle class="a" fill-opacity=".6" cx="663.3" cy="131" r="4"><title>seed 4: 100.7</title></circle>
+<circle class="a" fill-opacity=".6" cx="675.2" cy="123" r="4"><title>seed 5: 116.24</title></circle>
+<circle class="a" fill-opacity=".6" cx="637.0" cy="130" r="4"><title>seed 6: 73.32</title></circle>
+<circle class="a" fill-opacity=".6" cx="664.8" cy="122" r="4"><title>seed 7: 102.54</title></circle>
+<circle class="a" fill-opacity=".6" cx="638.8" cy="129" r="4"><title>seed 8: 74.89</title></circle>
+<circle class="a" fill-opacity=".6" cx="657.9" cy="121" r="4"><title>seed 9: 94.37</title></circle>
+<circle class="a" fill-opacity=".6" cx="664.8" cy="128" r="4"><title>seed 10: 102.51</title></circle>
+<circle class="a" fill-opacity=".6" cx="642.9" cy="120" r="4"><title>seed 11: 78.77</title></circle>
+<circle class="a" fill-opacity=".6" cx="669.1" cy="127" r="4"><title>seed 12: 108.03</title></circle>
+<circle class="a" fill-opacity=".6" cx="656.5" cy="119" r="4"><title>seed 13: 92.77</title></circle>
+<circle class="a" fill-opacity=".6" cx="638.9" cy="126" r="4"><title>seed 14: 75.06</title></circle>
+<circle class="a" fill-opacity=".6" cx="661.4" cy="118" r="4"><title>seed 15: 98.46</title></circle>
+<circle class="a" fill-opacity=".6" cx="664.8" cy="125" r="4"><title>seed 16: 102.56</title></circle>
+<circle class="a" fill-opacity=".6" cx="655.2" cy="132" r="4"><title>seed 17: 91.31</title></circle>
+<circle class="a" fill-opacity=".6" cx="663.0" cy="124" r="4"><title>seed 18: 100.29</title></circle>
+<circle class="a" fill-opacity=".6" cx="676.5" cy="131" r="4"><title>seed 19: 118.11</title></circle>
+<circle class="a" fill-opacity=".6" cx="673.3" cy="123" r="4"><title>seed 20: 113.66</title></circle>
+<circle class="a" fill-opacity=".6" cx="645.9" cy="130" r="4"><title>seed 21: 81.65</title></circle>
+<circle class="a" fill-opacity=".6" cx="619.7" cy="122" r="4"><title>seed 22: 59.51</title></circle>
+<circle class="a" fill-opacity=".6" cx="690.3" cy="129" r="4"><title>seed 23: 139.41</title></circle>
+<circle class="a" fill-opacity=".6" cx="650.3" cy="121" r="4"><title>seed 24: 86.11</title></circle>
+<circle class="a" fill-opacity=".6" cx="676.2" cy="128" r="4"><title>seed 25: 117.69</title></circle>
+<circle class="a" fill-opacity=".6" cx="643.1" cy="120" r="4"><title>seed 26: 78.9</title></circle>
+<circle class="a" fill-opacity=".6" cx="666.0" cy="127" r="4"><title>seed 27: 103.97</title></circle>
+<circle class="a" fill-opacity=".6" cx="655.0" cy="119" r="4"><title>seed 28: 91.05</title></circle>
+<circle class="a" fill-opacity=".6" cx="629.6" cy="126" r="4"><title>seed 29: 67.05</title></circle>
+<line class="med" x1="659.0" x2="659.0" y1="111" y2="139"/><text class="v" x="659.0" y="107" text-anchor="middle">95.62</text>
+<circle class="a" fill-opacity=".6" cx="480.8" cy="174" r="4"><title>seed 0: 11.14</title></circle>
+<circle class="a" fill-opacity=".6" cx="438.0" cy="181" r="4"><title>seed 1: 6.65</title></circle>
+<circle class="a" fill-opacity=".6" cx="479.2" cy="188" r="4"><title>seed 2: 10.93</title></circle>
+<circle class="a" fill-opacity=".6" cx="403.2" cy="180" r="4"><title>seed 3: 4.37</title></circle>
+<circle class="a" fill-opacity=".6" cx="451.5" cy="187" r="4"><title>seed 4: 7.83</title></circle>
+<circle class="a" fill-opacity=".6" cx="510.3" cy="179" r="4"><title>seed 5: 15.91</title></circle>
+<circle class="a" fill-opacity=".6" cx="431.0" cy="186" r="4"><title>seed 6: 6.11</title></circle>
+<circle class="a" fill-opacity=".6" cx="426.7" cy="178" r="4"><title>seed 7: 5.8</title></circle>
+<circle class="a" fill-opacity=".6" cx="396.9" cy="185" r="4"><title>seed 8: 4.05</title></circle>
+<circle class="a" fill-opacity=".6" cx="446.5" cy="177" r="4"><title>seed 9: 7.37</title></circle>
+<circle class="a" fill-opacity=".6" cx="472.8" cy="184" r="4"><title>seed 10: 10.12</title></circle>
+<circle class="a" fill-opacity=".6" cx="368.9" cy="176" r="4"><title>seed 11: 2.89</title></circle>
+<circle class="a" fill-opacity=".6" cx="480.3" cy="183" r="4"><title>seed 12: 11.08</title></circle>
+<circle class="a" fill-opacity=".6" cx="401.1" cy="175" r="4"><title>seed 13: 4.26</title></circle>
+<circle class="a" fill-opacity=".6" cx="437.9" cy="182" r="4"><title>seed 14: 6.64</title></circle>
+<circle class="a" fill-opacity=".6" cx="482.5" cy="174" r="4"><title>seed 15: 11.37</title></circle>
+<circle class="a" fill-opacity=".6" cx="442.5" cy="181" r="4"><title>seed 16: 7.02</title></circle>
+<circle class="a" fill-opacity=".6" cx="492.2" cy="188" r="4"><title>seed 17: 12.79</title></circle>
+<circle class="a" fill-opacity=".6" cx="510.0" cy="180" r="4"><title>seed 18: 15.85</title></circle>
+<circle class="a" fill-opacity=".6" cx="509.4" cy="187" r="4"><title>seed 19: 15.74</title></circle>
+<circle class="a" fill-opacity=".6" cx="536.4" cy="179" r="4"><title>seed 20: 21.79</title></circle>
+<circle class="a" fill-opacity=".6" cx="372.8" cy="186" r="4"><title>seed 21: 3.03</title></circle>
+<circle class="a" fill-opacity=".6" cx="398.5" cy="178" r="4"><title>seed 22: 4.13</title></circle>
+<circle class="a" fill-opacity=".6" cx="575.3" cy="185" r="4"><title>seed 23: 34.83</title></circle>
+<circle class="a" fill-opacity=".6" cx="451.9" cy="177" r="4"><title>seed 24: 7.86</title></circle>
+<circle class="a" fill-opacity=".6" cx="523.9" cy="184" r="4"><title>seed 25: 18.75</title></circle>
+<circle class="a" fill-opacity=".6" cx="401.1" cy="176" r="4"><title>seed 26: 4.26</title></circle>
+<circle class="a" fill-opacity=".6" cx="460.8" cy="183" r="4"><title>seed 27: 8.76</title></circle>
+<circle class="a" fill-opacity=".6" cx="424.0" cy="175" r="4"><title>seed 28: 5.62</title></circle>
+<circle class="a" fill-opacity=".6" cx="424.3" cy="182" r="4"><title>seed 29: 5.64</title></circle>
+<line class="med" x1="449.1" x2="449.1" y1="167" y2="195"/><text class="v" x="449.1" y="163" text-anchor="middle">7.6</text>
+<circle class="a" fill-opacity=".6" cx="276.7" cy="230" r="4"><title>seed 0: 0.95</title></circle>
+<circle class="a" fill-opacity=".6" cx="265.5" cy="237" r="4"><title>seed 1: 0.83</title></circle>
+<circle class="a" fill-opacity=".6" cx="290.3" cy="244" r="4"><title>seed 2: 1.12</title></circle>
+<circle class="a" fill-opacity=".6" cx="253.7" cy="236" r="4"><title>seed 3: 0.72</title></circle>
+<circle class="a" fill-opacity=".6" cx="251.3" cy="243" r="4"><title>seed 4: 0.7</title></circle>
+<circle class="a" fill-opacity=".6" cx="319.9" cy="235" r="4"><title>seed 5: 1.6</title></circle>
+<circle class="a" fill-opacity=".6" cx="254.8" cy="242" r="4"><title>seed 6: 0.73</title></circle>
+<circle class="a" fill-opacity=".6" cx="218.3" cy="234" r="4"><title>seed 7: 0.47</title></circle>
+<circle class="a" fill-opacity=".6" cx="221.8" cy="241" r="4"><title>seed 8: 0.49</title></circle>
+<circle class="a" fill-opacity=".6" cx="265.5" cy="233" r="4"><title>seed 9: 0.83</title></circle>
+<circle class="a" fill-opacity=".6" cx="274.0" cy="240" r="4"><title>seed 10: 0.92</title></circle>
+<circle class="a" fill-opacity=".6" cx="200.7" cy="232" r="4"><title>seed 11: 0.38</title></circle>
+<circle class="a" fill-opacity=".6" cx="300.1" cy="239" r="4"><title>seed 12: 1.26</title></circle>
+<circle class="a" fill-opacity=".6" cx="246.5" cy="231" r="4"><title>seed 13: 0.66</title></circle>
+<circle class="a" fill-opacity=".6" cx="267.4" cy="238" r="4"><title>seed 14: 0.85</title></circle>
+<circle class="a" fill-opacity=".6" cx="288.1" cy="230" r="4"><title>seed 15: 1.09</title></circle>
+<circle class="a" fill-opacity=".6" cx="278.4" cy="237" r="4"><title>seed 16: 0.97</title></circle>
+<circle class="a" fill-opacity=".6" cx="322.4" cy="244" r="4"><title>seed 17: 1.65</title></circle>
+<circle class="a" fill-opacity=".6" cx="271.2" cy="236" r="4"><title>seed 18: 0.89</title></circle>
+<circle class="a" fill-opacity=".6" cx="302.0" cy="243" r="4"><title>seed 19: 1.29</title></circle>
+<circle class="a" fill-opacity=".6" cx="290.3" cy="235" r="4"><title>seed 20: 1.12</title></circle>
+<circle class="a" fill-opacity=".6" cx="214.7" cy="242" r="4"><title>seed 21: 0.45</title></circle>
+<circle class="a" fill-opacity=".6" cx="239.9" cy="234" r="4"><title>seed 22: 0.61</title></circle>
+<circle class="a" fill-opacity=".6" cx="324.4" cy="241" r="4"><title>seed 23: 1.69</title></circle>
+<circle class="a" fill-opacity=".6" cx="260.3" cy="233" r="4"><title>seed 24: 0.78</title></circle>
+<circle class="a" fill-opacity=".6" cx="348.5" cy="240" r="4"><title>seed 25: 2.26</title></circle>
+<circle class="a" fill-opacity=".6" cx="238.6" cy="232" r="4"><title>seed 26: 0.6</title></circle>
+<circle class="a" fill-opacity=".6" cx="285.7" cy="239" r="4"><title>seed 27: 1.06</title></circle>
+<circle class="a" fill-opacity=".6" cx="283.4" cy="231" r="4"><title>seed 28: 1.03</title></circle>
+<circle class="a" fill-opacity=".6" cx="259.2" cy="238" r="4"><title>seed 29: 0.77</title></circle>
+<line class="med" x1="269.4" x2="269.4" y1="223" y2="251"/><text class="v" x="269.4" y="219" text-anchor="middle">0.87</text>
+<text x="405.0" y="310" text-anchor="middle">每班平均等候（分鐘，對數軸）· Mean wait per shift (min, log scale)</text></svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 492" role="img" aria-label="自動復原讓 2 人班次接近滿載產出 · Two staff suffice with 90% recovery">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">自動復原讓 2 人班次接近滿載產出 · Two staff suffice with 90% recovery</text>
+<text x="20" y="52">每班成功次數中位數，30 班 · Median successes per shift, 30 shifts</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="436"/><text x="90.0" y="454" text-anchor="middle">0</text>
+<line class="grid" x1="195.0" x2="195.0" y1="90" y2="436"/><text x="195.0" y="454" text-anchor="middle">200K</text>
+<line class="grid" x1="300.0" x2="300.0" y1="90" y2="436"/><text x="300.0" y="454" text-anchor="middle">400K</text>
+<line class="grid" x1="405.0" x2="405.0" y1="90" y2="436"/><text x="405.0" y="454" text-anchor="middle">600K</text>
+<line class="grid" x1="510.0" x2="510.0" y1="90" y2="436"/><text x="510.0" y="454" text-anchor="middle">800K</text>
+<line class="grid" x1="615.0" x2="615.0" y1="90" y2="436"/><text x="615.0" y="454" text-anchor="middle">1000K</text>
+<line class="grid" x1="720.0" x2="720.0" y1="90" y2="436"/><text x="720.0" y="454" text-anchor="middle">1200K</text>
+<text class="v" x="74" y="129" text-anchor="end">1 人 staff</text>
+<text class="v" x="74" y="185" text-anchor="end">2 人 staff</text>
+<text class="v" x="74" y="241" text-anchor="end">3 人 staff</text>
+<text class="v" x="74" y="297" text-anchor="end">8 人 staff</text>
+<text class="v" x="74" y="353" text-anchor="end">10 人 staff</text>
+<text class="v" x="74" y="409" text-anchor="end">12 人 staff</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">0% 自動復原 · human only</text>
+<circle class="b" cx="230" cy="72" r="5"/><text x="241" y="76">90% 自動復原，每次 2 分鐘 · 90% autonomous, 2 min</text>
+<line class="link" x1="484.8" x2="715.6" y1="125" y2="125"/>
+<circle class="a ring" cx="484.8" cy="125" r="6"><title>1 staff: 751,937</title></circle>
+<circle class="b ring" cx="715.6" cy="125" r="6"><title>1 staff: 1,191,527</title></circle>
+<line class="link" x1="510.3" x2="717.4" y1="181" y2="181"/>
+<circle class="a ring" cx="510.3" cy="181" r="6"><title>2 staff: 800,522</title></circle>
+<circle class="b ring" cx="717.4" cy="181" r="6"><title>2 staff: 1,195,142</title></circle>
+<line class="link" x1="535.9" x2="717.5" y1="237" y2="237"/>
+<circle class="a ring" cx="535.9" cy="237" r="6"><title>3 staff: 849,353</title></circle>
+<circle class="b ring" cx="717.5" cy="237" r="6"><title>3 staff: 1,195,260</title></circle>
+<line class="link" x1="665.8" x2="717.5" y1="293" y2="293"/>
+<circle class="a ring" cx="665.8" cy="293" r="6"><title>8 staff: 1,096,684</title></circle>
+<circle class="b ring" cx="717.5" cy="293" r="6"><title>8 staff: 1,195,288</title></circle>
+<line class="link" x1="708.8" x2="717.5" y1="349" y2="349"/>
+<circle class="a ring" cx="708.8" cy="349" r="6"><title>10 staff: 1,178,605</title></circle>
+<circle class="b ring" cx="717.5" cy="349" r="6"><title>10 staff: 1,195,288</title></circle>
+<line class="link" x1="712.7" x2="717.5" y1="405" y2="405"/>
+<circle class="a ring" cx="712.7" cy="405" r="6"><title>12 staff: 1,186,066</title></circle>
+<circle class="b ring" cx="717.5" cy="405" r="6"><title>12 staff: 1,195,288</title></circle>
+<text x="405.0" y="478" text-anchor="middle">成功次數 · Successes per shift</text></svg>
