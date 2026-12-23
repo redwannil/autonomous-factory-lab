@@ -6,3 +6,6 @@ E02–E05 completed on a review branch at the owner's request (four tasks in one
 
 # 2026-12-23 — W2
 E06–E09 completed on a review branch; owner approved the strategies and assumptions first. 18 scenarios × seeds 0–29 = 540 synthetic shifts in results/w2_shifts.csv. W1 code results and baseline.csv unchanged. Evidence: hand-checked cases for A, B and C, a time and energy balance test, and a rerun of all 540 published shifts. Staggering wins only when robots start full together; with mixed charge it loses to A at 210 and 240 chargers. Findings in FINDINGS_W2.md. Next W3 workstation bottleneck.
+
+# 2026-12-23 — W3
+E10–E13 completed on a review branch; owner approved the assumptions first. 84 scenarios, 1,708 synthetic shifts in results/w3_shifts.csv (seeds 0–29; constant times run once). W1 and W2 results and baseline.csv unchanged. Evidence: hand-checked two-robot line, theoretical limit, Little's law, and a long exponential run within 2% of the exact queueing formula. Unit tests rerun every seventh published shift. Findings in FINDINGS_W3.md. Next W4 integrated interactive calculator, checked against the CLI.

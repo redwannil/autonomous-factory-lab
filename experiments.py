@@ -44,6 +44,7 @@ def summarize(rows, metrics=METRICS):
 
 
 def write_csv(name, header, rows):
+    OUT.mkdir(exist_ok=True)
     with open(OUT / name, "w", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows([header, *rows])
 
@@ -122,7 +123,6 @@ def recovery_plot(name, rows):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
     cases = [(*c, seed) for c in E04 for seed in SEEDS]
     with Pool() as pool:
         rows = pool.map(shift_row, cases, chunksize=5)
