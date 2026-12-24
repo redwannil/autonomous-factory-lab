@@ -71,3 +71,9 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E43 Silent robots: detection delay and false alarms for reporting interval, misses and loss pattern.
 - [x] E44 Jams on W10's floor: threshold, interval, loss, fleet size and help time.
 - [x] E45 Publish bilingual observability findings in repo with plots and limitations.
+
+# Twelfth sprint — W12 production readiness
+- [x] E46 One floor with traffic, failures, staff and charging; equal to W9 with failures and charging off.
+- [x] E47 Add the limits one at a time and compare with multiplying their separate effects.
+- [x] E48 Grow a small site by whatever gains most, for both ways of clearing the road.
+- [x] E49 Publish a reproducible case, bilingual findings and a W9–W12 summary.

@@ -33,3 +33,6 @@ Interoperability is split into two kinds of information, jobs and traffic, so th
 
 # D012
 A person sent to a jam alarm leaves once that ring is gone, and everyone else called to it leaves too; robots still standing are watched afresh. Letting people stay beside every queued robot made late detection look better than instant knowledge, because help was then always on site.
+
+# D013
+No prices. W12 reports jobs gained per added robot, person or charger, so any real cost can be applied to them. A step adds 10 robots, 1 person, 2 chargers, or 10 robots with 2 chargers. The last was added after the approved draft: once chargers are the limit, robots alone and chargers alone both gain almost nothing, which hid that they help together.
