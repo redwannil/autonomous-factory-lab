@@ -15,3 +15,6 @@ E14–E17 completed on a review branch; owner approved the design first. calcula
 
 # 2026-12-24 — W5
 E18–E21 completed on a review branch; owner approved the design first. 25 scenarios × seeds 0–99 = 2,500 shifts in results/w5_shifts.csv, plus 12,000 short runs of the stop rule. Clarified from the draft: C also checks after the full rollout. W1–W4 results and baseline.csv unchanged. Evidence: no update equals W1 exactly for six cases, hand-checked rollouts for B and C, and stop rates close to the Poisson estimate. Findings in FINDINGS_W5.md. Next W6 recovery.
+
+# 2026-12-24 — W6
+E22–E25 completed on a review branch; owner approved the design first. 54 scenarios × seeds 0–99 = 5,400 shifts in results/w6_shifts.csv. Without faults R1 equals W5 exactly. Fixed a latent double-count in ota.py found by that comparison; W5 results regenerate unchanged. Evidence: hand-checked failed install, failed rollback and lost link cases. R2 beats R1 clearly under severe faults except for the bad version; R3's advantage over R2 is not established for the worse version under combined faults. Findings in FINDINGS_W6.md. Next W7 regression test size.

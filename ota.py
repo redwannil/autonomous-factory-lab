@@ -73,6 +73,7 @@ def simulate_ota(strategy="C", new_failure=.005, trial=(10, 100), observe=60, ro
     for t in range(1, minutes + 1):
         for robot in returning.pop(t, ()):
             if ready[robot] == t:            # otherwise rescheduled by an update
+                ready[robot] = 0             # a cancelled install can list it twice
                 active[version[robot]].append(robot)
         failed = []
         for v in (0, 1):
