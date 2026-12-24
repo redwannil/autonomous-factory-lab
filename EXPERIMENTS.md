@@ -157,3 +157,17 @@ Hand check on a 4 × 4 floor: from cell 0, pickup at 3 takes 3 moves, drop at 7 
 Load: 20 robots at 50, 80, 95 and 110% of what random dispatch could just carry without traffic, 38.72 ticks per job from exact mean distances, or 929.7 jobs an hour. Run without traffic, with traffic and release, and with traffic stopping at the first deadlock.
 
 Fleet size: 5 to 150 robots with 50 jobs always waiting, with release and with stopping. Seeds 0–29 everywhere, 3,600 shifts in total. Regenerate with `python3 fleet_experiments.py`, about 3 minutes on four cores.
+
+# E38 — Two vendors
+W9's floor, robots and jobs, with deadlock release. Half the robots belong to each vendor, with equal performance. Every job is contracted to a vendor at random with the given split; its place and time are W9's.
+
+- I1 separate: a job is done only by its own vendor.
+- I2 overflow: as I1, but once no vendor can serve any more of its own waiting jobs, idle robots take the other vendor's.
+- I3 shared: one dispatcher for all, exactly W9.
+
+Traffic shared: every ring of blocked robots is moved on at the next 20-second check, as in W9. Not shared: only rings of a single vendor are. For a mixed ring a person is called, arrives after the help time and stays until that ring is gone. Any number of people can be out at once.
+
+Hand check: on a 2 × 2 floor four robots of both vendors form one ring, each two cells from its drop-off. With shared traffic it turns at ticks 10 and 20 and all jobs are done at 26. With help after 30 ticks it turns at 40 and 50 and they are done at 56.
+
+# E39 and E40 — Jobs and traffic
+E39: 20 robots, traffic shared, loads 50, 80 and 95% of W9's reference, splits 50/50, 60/40 and 70/30, closest-pair and nearest-robot rules. E40: closest pair, 80% load, 50/50, 10 to 60 robots, traffic shared or separate with 10-minute help, plus 2 and 30 minutes for shared jobs. Seeds 0–29. Completed share is drop-offs after warm-up over jobs arriving after warm-up, so it can slightly exceed 100%. Regenerate with `python3 interop_experiments.py`, about 3 minutes on four cores.

@@ -59,3 +59,9 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - W10 Interoperability: two vendors dispatching separately against one shared dispatcher. Only information sharing is modelled, not a real protocol.
 - W11 Observability: reporting interval and lost data against detection time and false alarms.
 - W12 Production readiness: combine the limits found so far into one reproducible case.
+
+# Tenth sprint — W10 interoperability
+- [x] E38 Two-vendor dispatch and deadlock model; with everything shared it equals W9.
+- [x] E39 Three dispatch modes, three loads, three job splits and two dispatch rules.
+- [x] E40 Shared or separate traffic data for 10 to 60 robots, with three help times.
+- [x] E41 Publish bilingual interoperability findings in repo with plots and limitations.

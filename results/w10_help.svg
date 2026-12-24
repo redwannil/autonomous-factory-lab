@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" role="img" aria-label="人來得快有幫助，但救不了 60 台 · Fast help works, but not at 60 robots">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">人來得快有幫助，但救不了 60 台 · Fast help works, but not at 60 robots</text>
+<text x="20" y="52">統一派工、不共享交通時的完成比例 · Shared jobs, no traffic data: share completed</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="380"/><text x="90.0" y="398" text-anchor="middle">0%</text>
+<line class="grid" x1="202.5" x2="202.5" y1="90" y2="380"/><text x="202.5" y="398" text-anchor="middle">20%</text>
+<line class="grid" x1="315.0" x2="315.0" y1="90" y2="380"/><text x="315.0" y="398" text-anchor="middle">40%</text>
+<line class="grid" x1="427.5" x2="427.5" y1="90" y2="380"/><text x="427.5" y="398" text-anchor="middle">60%</text>
+<line class="grid" x1="540.0" x2="540.0" y1="90" y2="380"/><text x="540.0" y="398" text-anchor="middle">80%</text>
+<line class="grid" x1="652.5" x2="652.5" y1="90" y2="380"/><text x="652.5" y="398" text-anchor="middle">100%</text>
+<text class="v" x="74" y="129" text-anchor="end">10 台</text>
+<text class="v" x="74" y="185" text-anchor="end">20 台</text>
+<text class="v" x="74" y="241" text-anchor="end">30 台</text>
+<text class="v" x="74" y="297" text-anchor="end">40 台</text>
+<text class="v" x="74" y="353" text-anchor="end">60 台</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">2 分鐘到場 2 min</text>
+<circle class="b" cx="216" cy="72" r="5"/><text x="227" y="76">10 分鐘到場 10 min</text>
+<circle class="c" cx="406" cy="72" r="5"/><text x="417" y="76">30 分鐘到場 30 min</text>
+<circle class="a" cx="653.1" cy="105.0" r="4.5"><title>2 分鐘到場 2 min: 100.1</title></circle><text class="v" x="662.1" y="109.0" style="font-size:11px">100.1</text>
+<circle class="b" cx="653.1" cy="119.7" r="4.5"><title>10 分鐘到場 10 min: 100.1</title></circle><text class="v" x="662.1" y="123.7" style="font-size:11px">100.1</text>
+<circle class="c" cx="653.1" cy="134.3" r="4.5"><title>30 分鐘到場 30 min: 100.1</title></circle><text class="v" x="662.1" y="138.3" style="font-size:11px">100.1</text>
+<circle class="a" cx="652.5" cy="161.0" r="4.5"><title>2 分鐘到場 2 min: 100.0</title></circle><text class="v" x="661.5" y="165.0" style="font-size:11px">100.0</text>
+<circle class="b" cx="652.5" cy="175.7" r="4.5"><title>10 分鐘到場 10 min: 100.0</title></circle><text class="v" x="661.5" y="179.7" style="font-size:11px">100.0</text>
+<circle class="c" cx="652.5" cy="190.3" r="4.5"><title>30 分鐘到場 30 min: 100.0</title></circle><text class="v" x="661.5" y="194.3" style="font-size:11px">100.0</text>
+<circle class="a" cx="652.8" cy="217.0" r="4.5"><title>2 分鐘到場 2 min: 100.05</title></circle><text class="v" x="661.8" y="221.0" style="font-size:11px">100.0</text>
+<circle class="b" cx="611.7" cy="231.7" r="4.5"><title>10 分鐘到場 10 min: 92.75</title></circle><text class="v" x="620.7" y="235.7" style="font-size:11px">92.8</text>
+<circle class="c" cx="457.0" cy="246.3" r="4.5"><title>30 分鐘到場 30 min: 65.25</title></circle><text class="v" x="466.0" y="250.3" style="font-size:11px">65.2</text>
+<circle class="a" cx="652.2" cy="273.0" r="4.5"><title>2 分鐘到場 2 min: 99.95</title></circle><text class="v" x="661.2" y="277.0" style="font-size:11px">100.0</text>
+<circle class="b" cx="299.2" cy="287.7" r="4.5"><title>10 分鐘到場 10 min: 37.2</title></circle><text class="v" x="308.2" y="291.7" style="font-size:11px">37.2</text>
+<circle class="c" cx="171.0" cy="302.3" r="4.5"><title>30 分鐘到場 30 min: 14.4</title></circle><text class="v" x="180.0" y="306.3" style="font-size:11px">14.4</text>
+<circle class="a" cx="298.4" cy="329.0" r="4.5"><title>2 分鐘到場 2 min: 37.05</title></circle><text class="v" x="307.4" y="333.0" style="font-size:11px">37.0</text>
+<circle class="b" cx="143.7" cy="343.7" r="4.5"><title>10 分鐘到場 10 min: 9.55</title></circle><text class="v" x="152.7" y="347.7" style="font-size:11px">9.6</text>
+<circle class="c" cx="108.0" cy="358.3" r="4.5"><title>30 分鐘到場 30 min: 3.2</title></circle><text class="v" x="117.0" y="362.3" style="font-size:11px">3.2</text>
+<text x="405.0" y="422" text-anchor="middle">完成比例 · Completed</text></svg>

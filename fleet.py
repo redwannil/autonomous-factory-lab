@@ -21,6 +21,8 @@ class Fleet(NamedTuple):
     blocked: int          # robot-ticks spent wanting to move but unable to
     locked_at: int | None # tick at which some robots could never move again
     releases: int         # checks after warm-up at which blocked rings were moved on
+    visits: int           # people called to a ring, after warm-up
+    jammed: int           # ticks after warm-up with some ring waiting for a person
 
 
 @lru_cache(maxsize=None)
@@ -103,9 +105,9 @@ def stuck(wants, owner):
 
 
 def rings(wants, owner):
-    """Closed rings among stuck robots, as {robot: next cell}. Empty only without deadlock."""
+    """Closed rings among stuck robots, each {robot: next cell}. Empty only without deadlock."""
     held = stuck(wants, owner)
-    steps, seen = {}, set()
+    found, seen = [], set()
     for r in sorted(held):
         path = {}
         while r not in seen:
@@ -114,17 +116,22 @@ def rings(wants, owner):
             r = owner[path[r]]
         if r in path:                             # walked back into this path: a ring
             chain = list(path)
-            steps |= {q: path[q] for q in chain[chain.index(r):]}
-    return steps
+            found.append({q: path[q] for q in chain[chain.index(r):]})
+    return found
 
 
 def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, release=False, *,
-                   jobs=None, starts=None, ticks=TICKS, warmup=WARMUP, size=SIZE, trace=None):
+                   jobs=None, starts=None, ticks=TICKS, warmup=WARMUP, size=SIZE, trace=None,
+                   dispatch=assign, delay=None, log=None):
     """Give one of load (random arrivals), pool (always this many jobs waiting) or jobs.
 
     A cell holds one robot and must be empty when the tick starts. Robots only use
     shortest routes. The run stops at the first deadlock, unless `release` is set: then a
     controller moves each closed ring of blocked robots on by one cell, all at once.
+
+    dispatch: as `assign`; may return None when no waiting job suits an idle robot.
+    delay: with release, ticks before a given ring can be moved on, because a person has to
+    come. They stay until that ring is gone. log: list that receives (job, wait).
     """
     if rule not in RULES or not 0 < robots <= size * size or not 0 <= warmup < ticks:
         raise ValueError("Check rule, robots and ticks")
@@ -148,6 +155,8 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
     done = blocked = releases = 0
     moves = [0, 0]
     waits, locked_at = [], None
+    visits = jammed = 0
+    called, settled = {}, False    # robot -> tick at which help arrives
 
     def distance(cell, goal):
         return routes(goal, size)[0][cell]
@@ -158,10 +167,13 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
         handling[r] = now + HANDLE
         if not loaded[r] and task[r][0] > warmup:
             waits.append(now - task[r][0])
+            if log is not None:
+                log.append((task[r], waits[-1]))
 
     for now in range(ticks + 1):
         for r in [r for r, end in handling.items() if end == now]:
             del handling[r]
+            settled = False
             if loaded[r]:
                 loaded[r], task[r] = False, None
                 done += now > warmup
@@ -172,12 +184,17 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
             while upcoming < len(jobs) and jobs[upcoming][0] <= now:
                 waiting.append(jobs[upcoming])
                 upcoming += 1
-        while idle:
+                settled = False
+        while idle and not settled:
             while pool and len(waiting) < pool:
                 waiting.append((now, *draw_job(more, size)))
             if not waiting:
                 break
-            j, r = assign(rule, waiting, idle, distance, choose)
+            chosen = dispatch(rule, waiting, idle, distance, choose)
+            if chosen is None:                   # nothing suits until a job or robot arrives
+                settled = True
+                break
+            j, r = chosen
             task[r] = waiting.pop(j)
             del idle[r]
             target[r] = task[r][1]
@@ -219,12 +236,25 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
             if waiters and now % CHECK == 0:
                 wants = {r: routes(target[r], size)[1][position[r]] for r in target}
                 wants |= {r: out[position[r]] for r in idle}
-                ring = rings(wants, owner)
-                if ring and not release:
+                found = rings(wants, owner)
+                if found and not release:
                     locked_at = now
                     break
-                releases += count * bool(ring)
-                steps |= ring
+                expected, called, moved = called, {}, False
+                for ring in found:
+                    wait = delay(ring) if delay else 0
+                    if wait:
+                        due = min((expected[r] for r in ring if r in expected), default=None)
+                        if due is None:
+                            due = now + wait
+                            visits += count
+                        called |= dict.fromkeys(ring, due)
+                        if due > now:
+                            continue
+                    moved = True
+                    steps |= ring
+                releases += count * moved
+                jammed += count * CHECK * any(due > now for due in called.values())
             for r in waiters:
                 if r not in steps:
                     patience[r] += 1
@@ -245,4 +275,6 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
     left = [t for t in waiting if t[0] > warmup]
     left += [task[r] for r in target if not loaded[r] and task[r][0] > warmup]
     waits += [end - t[0] for t in left]
-    return Fleet(done, waits, len(left), *moves, blocked, locked_at, releases)
+    if log is not None:
+        log.extend((t, end - t[0]) for t in left)
+    return Fleet(done, waits, len(left), *moves, blocked, locked_at, releases, visits, jammed)

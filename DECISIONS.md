@@ -27,3 +27,6 @@ The test matrix holds only numbers computed in W5–W8; untested pairs are marke
 
 # D010
 Deadlocks are recorded and end the run, as approved. Because that stops almost every busy fleet above 20 robots, fleet size is also run with a release rule: a controller moves each closed ring of blocked robots on by one cell at the same time. It was chosen because one-way roads make it always possible and it adds no routing choices. Both versions are published.
+
+# D011
+Interoperability is split into two kinds of information, jobs and traffic, so that each can be valued alone. No real protocol or vendor is modelled or judged. A ring with robots of both vendors, which neither can clear without traffic data, waits for a person instead of ending the run as in W9; idle robots still make way for the other vendor, so the cost shown is that of deadlocks only.
