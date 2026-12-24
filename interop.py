@@ -1,7 +1,7 @@
 """Two vendors on W9's floor, sharing or not sharing jobs and traffic information."""
 from random import Random
 
-from fleet import SIZE, TICKS, assign, make_jobs, simulate_fleet
+from fleet import SIZE, TICKS, assign, closest, make_jobs, simulate_fleet
 
 MODES = ("separate", "overflow", "shared")
 HELP = 300            # ticks for a person to reach a ring across vendors (10 min, as W1's repair)
@@ -19,24 +19,29 @@ def vendor_jobs(robots, load, share, seed, ticks=TICKS, size=SIZE):
     return [(*job, int(draw.random() >= share)) for job in make_jobs(robots, load, seed, ticks, size)]
 
 
-def own_first(rule, waiting, idle, distance, draw):
+def own_first(rule, waiting, idle, moves, draw):
     """W9's rule among jobs and robots of the same vendor. None if no vendor has both."""
     free = {vendor(r) for r in idle}
     jobs = [j for j, job in enumerate(waiting) if job[3] in free]
     if not jobs:
         return None
     if rule == "pair":
-        _, job, robot = min((distance(cell, waiting[j][1]), j, r) for j in jobs
-                            for r, cell in idle.items() if vendor(r) == waiting[j][3])
-        return job, robot
+        found = []
+        for v in free:
+            own = [j for j in jobs if waiting[j][3] == v]
+            if own:
+                near, i, robot = closest([waiting[j][1] for j in own],
+                                         {r: c for r, c in idle.items() if vendor(r) == v}, moves)
+                found.append((near, own[i], robot))
+        return min(found)[1:]
     job = jobs[0]
     own = {r: c for r, c in idle.items() if vendor(r) == waiting[job][3]}
-    return job, assign(rule, [waiting[job]], own, distance, draw)[1]
+    return job, assign(rule, [waiting[job]], own, moves, draw)[1]
 
 
-def own_then_lend(rule, waiting, idle, distance, draw):
+def own_then_lend(rule, waiting, idle, moves, draw):
     """Lending starts only when no vendor can serve its own jobs any more."""
-    return own_first(rule, waiting, idle, distance, draw) or assign(rule, waiting, idle, distance, draw)
+    return own_first(rule, waiting, idle, moves, draw) or assign(rule, waiting, idle, moves, draw)
 
 
 DISPATCH = {"separate": own_first, "overflow": own_then_lend, "shared": assign}
@@ -60,9 +65,9 @@ def simulate_interop(mode, robots, load, share=.5, seed=0, shared_traffic=True, 
     log, lent = [], 0
     size, ticks = options.get("size", SIZE), options.get("ticks", TICKS)
 
-    def dispatch(rule, waiting, idle, distance, draw):
+    def dispatch(rule, waiting, idle, moves, draw):
         nonlocal lent
-        chosen = DISPATCH[mode](rule, waiting, idle, distance, draw)
+        chosen = DISPATCH[mode](rule, waiting, idle, moves, draw)
         if chosen is not None:
             lent += waiting[chosen[0]][3] != vendor(chosen[1])
         return chosen

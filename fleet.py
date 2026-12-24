@@ -60,6 +60,12 @@ def routes(target, size=SIZE):
 
 
 @lru_cache(maxsize=None)
+def travel(size=SIZE):
+    """travel()[a][b]: moves from cell a to cell b."""
+    return list(zip(*(routes(b, size)[0] for b in range(size * size))))
+
+
+@lru_cache(maxsize=None)
 def job_ticks(size=SIZE):
     """Mean ticks per job without traffic when robots are sent at random."""
     cells = size * size
@@ -83,15 +89,23 @@ def make_jobs(robots, load, seed, ticks=TICKS, size=SIZE):
         jobs.append((int(at) + 1, *draw_job(draw, size)))
 
 
-def assign(rule, waiting, idle, distance, draw):
-    """Index of the job and the robot to send. `idle` maps robot to cell, in robot order."""
+def assign(rule, waiting, idle, moves, draw):
+    """Index of the job and the robot to send. `idle` maps robot to cell; moves[a][b] as travel()."""
     if rule == "random":
         return 0, draw.choice(sorted(idle))
     if rule == "nearest":
-        return 0, min(idle, key=lambda r: (distance(idle[r], waiting[0][1]), r))
-    _, job, robot = min((distance(cell, waiting[j][1]), j, r)
-                        for j in range(len(waiting)) for r, cell in idle.items())
-    return job, robot
+        return 0, min(idle, key=lambda r: (moves[idle[r]][waiting[0][1]], r))
+    return closest([job[1] for job in waiting], idle, moves)[1:]
+
+
+def closest(pickups, idle, moves):
+    """(moves, job index, robot) of the closest pair; ties go to the older job, then lower robot."""
+    pairs = []
+    for r, cell in idle.items():
+        row = [moves[cell][p] for p in pickups]
+        best = min(row)
+        pairs.append((best, row.index(best), r))
+    return min(pairs)
 
 
 def stuck(wants, owner):
@@ -122,7 +136,7 @@ def rings(wants, owner):
 
 def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, release=False, *,
                    jobs=None, starts=None, ticks=TICKS, warmup=WARMUP, size=SIZE, trace=None,
-                   dispatch=assign, delay=None, log=None):
+                   dispatch=assign, delay=None, log=None, monitor=None):
     """Give one of load (random arrivals), pool (always this many jobs waiting) or jobs.
 
     A cell holds one robot and must be empty when the tick starts. Robots only use
@@ -132,6 +146,7 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
     dispatch: as `assign`; may return None when no waiting job suits an idle robot.
     delay: with release, ticks before a given ring can be moved on, because a person has to
     come. They stay until that ring is gone. log: list that receives (job, wait).
+    monitor: watches reports and decides when a delayed ring gets help (see observe.py).
     """
     if rule not in RULES or not 0 < robots <= size * size or not 0 <= warmup < ticks:
         raise ValueError("Check rule, robots and ticks")
@@ -157,9 +172,6 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
     waits, locked_at = [], None
     visits = jammed = 0
     called, settled = {}, False    # robot -> tick at which help arrives
-
-    def distance(cell, goal):
-        return routes(goal, size)[0][cell]
 
     def arrive(r, now):
         """At the pickup or drop-off cell: start handling."""
@@ -190,7 +202,7 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
                 waiting.append((now, *draw_job(more, size)))
             if not waiting:
                 break
-            chosen = dispatch(rule, waiting, idle, distance, choose)
+            chosen = dispatch(rule, waiting, idle, travel(size), choose)
             if chosen is None:                   # nothing suits until a job or robot arrives
                 settled = True
                 break
@@ -206,6 +218,14 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
             break
 
         count = now >= warmup
+
+        def blockers():
+            """The cells each robot wants next, and who holds each cell."""
+            wants = {r: routes(target[r], size)[1][position[r]] for r in target}
+            return wants | {r: out[position[r]] for r in idle}, owner
+
+        if monitor is not None:
+            monitor.see(now, position, target, blockers)
         steps, claims, pushed = {}, {}, set()
         for r in target:
             ahead = routes(target[r], size)[1][position[r]]
@@ -234,8 +254,7 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
                     claims[c], steps[r] = r, c
             waiters = [r for r in target if r not in steps]
             if waiters and now % CHECK == 0:
-                wants = {r: routes(target[r], size)[1][position[r]] for r in target}
-                wants |= {r: out[position[r]] for r in idle}
+                wants, _ = blockers()
                 found = rings(wants, owner)
                 if found and not release:
                     locked_at = now
@@ -245,7 +264,9 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
                     wait = delay(ring) if delay else 0
                     if wait:
                         due = min((expected[r] for r in ring if r in expected), default=None)
-                        if due is None:
+                        if monitor is not None:
+                            due = monitor.due(now, ring, wants, owner, due)
+                        elif due is None:
                             due = now + wait
                             visits += count
                         called |= dict.fromkeys(ring, due)

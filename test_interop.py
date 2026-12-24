@@ -9,8 +9,7 @@ from interop_experiments import KEY, SEEDS, cases, run
 RESULTS = Path(__file__).parent / "results"
 
 
-def line_distance(cell, goal):
-    return abs(cell - goal)
+LINE = [[abs(a - b) for b in range(10)] for a in range(10)]
 
 
 class InteropTest(unittest.TestCase):
@@ -49,12 +48,12 @@ class InteropTest(unittest.TestCase):
         # Job for vendor 1 at cell 9, then one for vendor 0 at cell 3. Robots: 0 at 8, 1 at 0.
         waiting, idle = [(0, 9, 5, 1), (0, 3, 5, 0)], {0: 8, 1: 0}
         for dispatch in (own_first, own_then_lend):
-            self.assertEqual(dispatch("pair", waiting, idle, line_distance, None), (1, 0))   # 5 < 9
-            self.assertEqual(dispatch("nearest", waiting, idle, line_distance, None), (0, 1))
+            self.assertEqual(dispatch("pair", waiting, idle, LINE, None), (1, 0))   # 5 < 9
+            self.assertEqual(dispatch("nearest", waiting, idle, LINE, None), (0, 1))
         # Only robot 0 is free: it does its own job first, then lends.
-        self.assertEqual(own_then_lend("pair", waiting, {0: 8}, line_distance, None), (1, 0))
-        self.assertIsNone(own_first("pair", waiting[:1], {0: 8}, line_distance, None))
-        self.assertEqual(own_then_lend("pair", waiting[:1], {0: 8}, line_distance, None), (0, 0))
+        self.assertEqual(own_then_lend("pair", waiting, {0: 8}, LINE, None), (1, 0))
+        self.assertIsNone(own_first("pair", waiting[:1], {0: 8}, LINE, None))
+        self.assertEqual(own_then_lend("pair", waiting[:1], {0: 8}, LINE, None), (0, 0))
 
     def test_separate_never_lends_and_everything_is_logged(self):
         for mode in MODES:

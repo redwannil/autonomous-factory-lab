@@ -65,3 +65,9 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E39 Three dispatch modes, three loads, three job splits and two dispatch rules.
 - [x] E40 Shared or separate traffic data for 10 to 60 robots, with three help times.
 - [x] E41 Publish bilingual interoperability findings in repo with plots and limitations.
+
+# Eleventh sprint — W11 observability
+- [x] E42 Report, loss and alarm model; perfect reports give the same alarms as the true state.
+- [x] E43 Silent robots: detection delay and false alarms for reporting interval, misses and loss pattern.
+- [x] E44 Jams on W10's floor: threshold, interval, loss, fleet size and help time.
+- [x] E45 Publish bilingual observability findings in repo with plots and limitations.

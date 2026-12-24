@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="門檻太短，塞車會被當成互卡 · Short thresholds mistake queues for jams">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">門檻太短，塞車會被當成互卡 · Short thresholds mistake queues for jams</text>
+<text x="20" y="52">互卡警報中真的比例；列為停多久才發警報 · Share of jam alarms that are real; rows: threshold</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="324"/><text x="90.0" y="342" text-anchor="middle">0%</text>
+<line class="grid" x1="204.5" x2="204.5" y1="90" y2="324"/><text x="204.5" y="342" text-anchor="middle">20%</text>
+<line class="grid" x1="319.1" x2="319.1" y1="90" y2="324"/><text x="319.1" y="342" text-anchor="middle">40%</text>
+<line class="grid" x1="433.6" x2="433.6" y1="90" y2="324"/><text x="433.6" y="342" text-anchor="middle">60%</text>
+<line class="grid" x1="548.2" x2="548.2" y1="90" y2="324"/><text x="548.2" y="342" text-anchor="middle">80%</text>
+<line class="grid" x1="662.7" x2="662.7" y1="90" y2="324"/><text x="662.7" y="342" text-anchor="middle">100%</text>
+<text class="v" x="74" y="129" text-anchor="end">20 秒</text>
+<text class="v" x="74" y="185" text-anchor="end">30 秒</text>
+<text class="v" x="74" y="241" text-anchor="end">60 秒</text>
+<text class="v" x="74" y="297" text-anchor="end">120 秒</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">30 台 robots</text>
+<circle class="b" cx="176" cy="72" r="5"/><text x="187" y="76">40 台 robots</text>
+<circle class="c" cx="326" cy="72" r="5"/><text x="337" y="76">60 台 robots</text>
+<circle class="a" cx="547.0" cy="105.0" r="4.5"><title>30 台 robots: 79.8</title></circle><text class="v" x="556.0" y="109.0" style="font-size:11px">79.8</text>
+<circle class="b" cx="472.3" cy="119.7" r="4.5"><title>40 台 robots: 66.75</title></circle><text class="v" x="481.3" y="123.7" style="font-size:11px">66.8</text>
+<circle class="c" cx="436.5" cy="134.3" r="4.5"><title>60 台 robots: 60.5</title></circle><text class="v" x="445.5" y="138.3" style="font-size:11px">60.5</text>
+<circle class="a" cx="629.8" cy="161.0" r="4.5"><title>30 台 robots: 94.25</title></circle><text class="v" x="638.8" y="165.0" style="font-size:11px">94.2</text>
+<circle class="b" cx="561.4" cy="175.7" r="4.5"><title>40 台 robots: 82.3</title></circle><text class="v" x="570.4" y="179.7" style="font-size:11px">82.3</text>
+<circle class="c" cx="512.1" cy="190.3" r="4.5"><title>60 台 robots: 73.7</title></circle><text class="v" x="521.1" y="194.3" style="font-size:11px">73.7</text>
+<circle class="a" cx="630.1" cy="217.0" r="4.5"><title>30 台 robots: 94.3</title></circle><text class="v" x="639.1" y="221.0" style="font-size:11px">94.3</text>
+<circle class="b" cx="602.6" cy="231.7" r="4.5"><title>40 台 robots: 89.5</title></circle><text class="v" x="611.6" y="235.7" style="font-size:11px">89.5</text>
+<circle class="c" cx="568.8" cy="246.3" r="4.5"><title>60 台 robots: 83.6</title></circle><text class="v" x="577.8" y="250.3" style="font-size:11px">83.6</text>
+<circle class="a" cx="627.2" cy="273.0" r="4.5"><title>30 台 robots: 93.8</title></circle><text class="v" x="636.2" y="277.0" style="font-size:11px">93.8</text>
+<circle class="b" cx="607.2" cy="287.7" r="4.5"><title>40 台 robots: 90.3</title></circle><text class="v" x="616.2" y="291.7" style="font-size:11px">90.3</text>
+<circle class="c" cx="595.7" cy="302.3" r="4.5"><title>60 台 robots: 88.3</title></circle><text class="v" x="604.7" y="306.3" style="font-size:11px">88.3</text>
+<text x="405.0" y="366" text-anchor="middle">真的警報比例 · Alarms that are real</text></svg>
