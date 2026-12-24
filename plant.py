@@ -33,13 +33,16 @@ def doors(size=SIZE):
 
 
 def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *, failure=FAILURE,
-                   ticks=TICKS, warmup=WARMUP, size=SIZE, trace=None, levels=None):
+                   handling=HANDLE,
+                   repair=REPAIR, walk=WALK, runtime=RUNTIME, ticks=TICKS, warmup=WARMUP, size=SIZE,
+                   trace=None, levels=None):
     """staff=None: nothing fails. chargers=None: batteries last for ever. Both None is W9.
 
     A robot goes to charge when it finishes a job at LOW or below. Rings of blocked robots are
-    released as in W9.
+    released as in W9. handling and walk are in ticks, repair and runtime in minutes.
     """
     if (clear not in CLEAR or not 0 < robots <= size * size or not 0 <= warmup < ticks
+            or min(handling, repair, walk, runtime) < 1
             or (staff is not None and staff < 1) or (chargers is not None and chargers < 1)):
         raise ValueError("Check fleet, staff, chargers and clearing")
     more, chance = Random(f"jobs-{seed}"), Random(f"failures-{seed}")
@@ -53,7 +56,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
         # W2's spread, and a random point of each robot's own cycle of work, queueing and charging.
         # With too few chargers the queue is there from the start, as it would be in the long run.
         for r in range(robots):
-            drain[r] = battery.uniform(.9, 1.1) / (RUNTIME * MINUTE)
+            drain[r] = battery.uniform(.9, 1.1) / (runtime * MINUTE)
             work, charge = (1 - LOW) / drain[r], (DOCKING + (1 - LOW) * FULL_CHARGE) * MINUTE
             queue = max(0., robots * charge / chargers - work - charge)
             at = battery.random() * (work + queue + charge)
@@ -116,7 +119,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
             later(r, now + NOTICE)
         else:
             become(r, "handle", now)
-            later(r, now + HANDLE)
+            later(r, now + handling)
 
     def leave(r):
         del owner[position[r]]
@@ -161,7 +164,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
         elif state[r] == "walk":                         # someone has arrived
             if clear == "on_site":
                 become(r, "repair", now)
-                later(r, now + REPAIR * MINUTE)
+                later(r, now + repair * MINUTE)
             else:
                 become(r, "clear", now)
                 later(r, now + MOVE)
@@ -169,7 +172,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
             exit_gate[r] = min(gates, key=lambda g: (away[g][position[r]], g))
             leave(r)
             become(r, "repair", now)
-            later(r, now + REPAIR * MINUTE)
+            later(r, now + repair * MINUTE)
         elif state[r] == "repair":
             free_staff += 1
             if position[r] is None:                      # goes back to the cell where it failed
@@ -178,7 +181,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
                 entering[exit_gate[r]].append(r)
             else:
                 become(r, "handle", now)
-                later(r, now + HANDLE)
+                later(r, now + handling)
         else:                                            # charged
             free_chargers += 1
             level[r] = 1.
@@ -201,8 +204,8 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
             r = repair_queue.popleft()
             free_staff -= 1
             become(r, "walk", now)
-            later(r, now + WALK)
-            busy = WALK + REPAIR * MINUTE + (MOVE if clear == "move_first" else 0)
+            later(r, now + walk)
+            busy = walk + repair * MINUTE + (MOVE if clear == "move_first" else 0)
             staff_busy += max(0, min(now + busy, ticks) - max(now, warmup))
         while idle:
             while len(waiting) < POOL:

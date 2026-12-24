@@ -77,3 +77,14 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E47 Add the limits one at a time and compare with multiplying their separate effects.
 - [x] E48 Grow a small site by whatever gains most, for both ways of clearing the road.
 - [x] E49 Publish a reproducible case, bilingual findings and a W9–W12 summary.
+
+# Thirteenth sprint — W13 summary
+- [x] E50 Check three W12 conclusions against ten changed assumptions, with rules fixed first.
+- [x] E51 One command that reruns every experiment and compares each file.
+- [x] E52 Limitations in one place by likely direction, issue templates, clearer README.
+- [x] E53 Bilingual report; tests check its main figures against the results.
+
+# Open questions
+- [ ] Let robots plan around a blocked cell and repeat W12: the untested assumption most likely to change conclusions.
+- [ ] Failures and lost links that hit many robots at once.
+- [ ] First independent reproduction and outside comments on the assumptions.

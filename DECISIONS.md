@@ -36,3 +36,6 @@ A person sent to a jam alarm leaves once that ring is gone, and everyone else ca
 
 # D013
 No prices. W12 reports jobs gained per added robot, person or charger, so any real cost can be applied to them. A step adds 10 robots, 1 person, 2 chargers, or 10 robots with 2 chargers. The last was added after the approved draft: once chargers are the limit, robots alone and chargers alone both gain almost nothing, which hid that they help together.
+
+# D014
+The rules for "holds", "unclear" and "no" in W13 were written into robustness_experiments.py before any result was seen. Only W12's conclusions were checked, since they combine the earlier limits. The report says so, and says that external feedback is absent rather than leaving it out.
