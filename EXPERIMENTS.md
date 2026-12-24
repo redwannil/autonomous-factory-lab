@@ -200,3 +200,9 @@ Hand checks: with failures and charging off, jobs and blocked time equal W9 exac
 
 # E48 — What to add next
 Start with 20 robots, 1 person, 4 chargers. Try each addition with the same 30 seeds, keep the largest mean gain among those clearly above zero (95% interval of the paired differences), stop when there is none. Not a full grid. Regenerate with `python3 plant_experiments.py`, about 4 minutes on four cores.
+
+# E50 — Robustness of W12
+Base: W12 with 60 robots. One change at a time: failure rate × 0.5 and × 2; repair 5 and 20 minutes; walking 1 and 5 minutes; battery 240 and 720 minutes; handling 4 and 20 seconds. Chargers follow the battery, 20% above the long-run need, which gives W12's one per 4 robots for the base. Seeds 0–29, fleets of 40 to 120 for the largest useful size. The three conclusions and the rules for judging them are at the top of `robustness_experiments.py`. Regenerate with `python3 robustness_experiments.py`, about 5 minutes on four cores.
+
+# E51 — One-command rerun
+`python3 reproduce.py` copies the programs to a temporary folder, removes each week's results from the copy, reruns it and compares every file byte by byte with `results/`. W8 reads the W5–W7 results, which by then are the rerun ones.
