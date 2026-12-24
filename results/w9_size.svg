@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 604" role="img" aria-label="超過 60 台，加機器人反而減產 · Past 60 robots, more means less">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">超過 60 台，加機器人反而減產 · Past 60 robots, more means less</text>
+<text x="20" y="52">每小時完成任務，任務不斷、鎖死會解開，中位數 · Jobs per hour, always busy, rings released</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="548"/><text x="90.0" y="566" text-anchor="middle">0</text>
+<line class="grid" x1="211.9" x2="211.9" y1="90" y2="548"/><text x="211.9" y="566" text-anchor="middle">30</text>
+<line class="grid" x1="333.9" x2="333.9" y1="90" y2="548"/><text x="333.9" y="566" text-anchor="middle">60</text>
+<line class="grid" x1="455.8" x2="455.8" y1="90" y2="548"/><text x="455.8" y="566" text-anchor="middle">90</text>
+<line class="grid" x1="577.7" x2="577.7" y1="90" y2="548"/><text x="577.7" y="566" text-anchor="middle">120</text>
+<line class="grid" x1="699.7" x2="699.7" y1="90" y2="548"/><text x="699.7" y="566" text-anchor="middle">150</text>
+<text class="v" x="74" y="129" text-anchor="end">3,500</text>
+<text class="v" x="74" y="185" text-anchor="end">3,000</text>
+<text class="v" x="74" y="241" text-anchor="end">2,500</text>
+<text class="v" x="74" y="297" text-anchor="end">2,000</text>
+<text class="v" x="74" y="353" text-anchor="end">1,500</text>
+<text class="v" x="74" y="409" text-anchor="end">1,000</text>
+<text class="v" x="74" y="465" text-anchor="end">500</text>
+<text class="v" x="74" y="521" text-anchor="end">0</text>
+<line class="grid" x1="90" x2="720" y1="124.0" y2="124.0"/>
+<line class="grid" x1="90" x2="720" y1="180.0" y2="180.0"/>
+<line class="grid" x1="90" x2="720" y1="236.0" y2="236.0"/>
+<line class="grid" x1="90" x2="720" y1="292.0" y2="292.0"/>
+<line class="grid" x1="90" x2="720" y1="348.0" y2="348.0"/>
+<line class="grid" x1="90" x2="720" y1="404.0" y2="404.0"/>
+<line class="grid" x1="90" x2="720" y1="460.0" y2="460.0"/>
+<line class="grid" x1="90" x2="720" y1="516.0" y2="516.0"/>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">D1 隨機派</text>
+<circle class="b" cx="206" cy="72" r="5"/><text x="217" y="76">D2 派最近的</text>
+<circle class="c" cx="386" cy="72" r="5"/><text x="397" y="76">D3 挑最近的配對</text>
+<path class="line la" d="M110.3,490.3L130.6,465.3L151.0,441.1L171.3,417.8L191.6,395.0L211.9,373.4L252.6,332.9L293.2,298.1L333.9,274.2L374.5,319.1L415.2,400.8L496.5,438.3L577.7,453.9L699.7,467.2"/>
+<circle class="a ring" cx="110.3" cy="490.3" r="5"><title>random, 5: 229.85</title></circle>
+<circle class="a ring" cx="130.6" cy="465.3" r="5"><title>random, 10: 452.55</title></circle>
+<circle class="a ring" cx="151.0" cy="441.1" r="5"><title>random, 15: 669.1</title></circle>
+<circle class="a ring" cx="171.3" cy="417.8" r="5"><title>random, 20: 877.1</title></circle>
+<circle class="a ring" cx="191.6" cy="395.0" r="5"><title>random, 25: 1080.0</title></circle>
+<circle class="a ring" cx="211.9" cy="373.4" r="5"><title>random, 30: 1273.15</title></circle>
+<circle class="a ring" cx="252.6" cy="332.9" r="5"><title>random, 40: 1634.9</title></circle>
+<circle class="a ring" cx="293.2" cy="298.1" r="5"><title>random, 50: 1945.85</title></circle>
+<circle class="a ring" cx="333.9" cy="274.2" r="5"><title>random, 60: 2158.85</title></circle>
+<circle class="a ring" cx="374.5" cy="319.1" r="5"><title>random, 70: 1758.0</title></circle>
+<circle class="a ring" cx="415.2" cy="400.8" r="5"><title>random, 80: 1028.3</title></circle>
+<circle class="a ring" cx="496.5" cy="438.3" r="5"><title>random, 100: 693.55</title></circle>
+<circle class="a ring" cx="577.7" cy="453.9" r="5"><title>random, 120: 554.75</title></circle>
+<circle class="a ring" cx="699.7" cy="467.2" r="5"><title>random, 150: 435.4</title></circle>
+<path class="line lb" d="M110.3,490.2L130.6,464.8L151.0,440.1L171.3,415.8L191.6,392.4L211.9,369.6L252.6,326.8L293.2,288.9L333.9,259.8L374.5,302.5L415.2,393.2L496.5,435.5L577.7,452.3L699.7,465.0"/>
+<circle class="b ring" cx="110.3" cy="490.2" r="5"><title>nearest, 5: 230.15</title></circle>
+<circle class="b ring" cx="130.6" cy="464.8" r="5"><title>nearest, 10: 457.0</title></circle>
+<circle class="b ring" cx="151.0" cy="440.1" r="5"><title>nearest, 15: 677.85</title></circle>
+<circle class="b ring" cx="171.3" cy="415.8" r="5"><title>nearest, 20: 894.75</title></circle>
+<circle class="b ring" cx="191.6" cy="392.4" r="5"><title>nearest, 25: 1104.0</title></circle>
+<circle class="b ring" cx="211.9" cy="369.6" r="5"><title>nearest, 30: 1306.75</title></circle>
+<circle class="b ring" cx="252.6" cy="326.8" r="5"><title>nearest, 40: 1689.45</title></circle>
+<circle class="b ring" cx="293.2" cy="288.9" r="5"><title>nearest, 50: 2027.3</title></circle>
+<circle class="b ring" cx="333.9" cy="259.8" r="5"><title>nearest, 60: 2287.7</title></circle>
+<circle class="b ring" cx="374.5" cy="302.5" r="5"><title>nearest, 70: 1906.0</title></circle>
+<circle class="b ring" cx="415.2" cy="393.2" r="5"><title>nearest, 80: 1096.85</title></circle>
+<circle class="b ring" cx="496.5" cy="435.5" r="5"><title>nearest, 100: 719.0</title></circle>
+<circle class="b ring" cx="577.7" cy="452.3" r="5"><title>nearest, 120: 569.15</title></circle>
+<circle class="b ring" cx="699.7" cy="465.0" r="5"><title>nearest, 150: 455.7</title></circle>
+<path class="line lc" d="M110.3,479.5L130.6,444.3L151.0,410.1L171.3,376.9L191.6,345.0L211.9,314.4L252.6,257.9L293.2,207.5L333.9,165.4L374.5,167.2L415.2,299.0L496.5,384.9L577.7,409.9L699.7,430.8"/>
+<circle class="c ring" cx="110.3" cy="479.5" r="5"><title>pair, 5: 325.55</title></circle>
+<circle class="c ring" cx="130.6" cy="444.3" r="5"><title>pair, 10: 640.15</title></circle>
+<circle class="c ring" cx="151.0" cy="410.1" r="5"><title>pair, 15: 945.4</title></circle>
+<circle class="c ring" cx="171.3" cy="376.9" r="5"><title>pair, 20: 1242.15</title></circle>
+<circle class="c ring" cx="191.6" cy="345.0" r="5"><title>pair, 25: 1526.45</title></circle>
+<circle class="c ring" cx="211.9" cy="314.4" r="5"><title>pair, 30: 1800.3</title></circle>
+<circle class="c ring" cx="252.6" cy="257.9" r="5"><title>pair, 40: 2304.6</title></circle>
+<circle class="c ring" cx="293.2" cy="207.5" r="5"><title>pair, 50: 2754.55</title></circle>
+<circle class="c ring" cx="333.9" cy="165.4" r="5"><title>pair, 60: 3130.4</title></circle>
+<circle class="c ring" cx="374.5" cy="167.2" r="5"><title>pair, 70: 3114.25</title></circle>
+<circle class="c ring" cx="415.2" cy="299.0" r="5"><title>pair, 80: 1937.55</title></circle>
+<circle class="c ring" cx="496.5" cy="384.9" r="5"><title>pair, 100: 1170.45</title></circle>
+<circle class="c ring" cx="577.7" cy="409.9" r="5"><title>pair, 120: 947.7</title></circle>
+<circle class="c ring" cx="699.7" cy="430.8" r="5"><title>pair, 150: 760.55</title></circle>
+<text x="405.0" y="590" text-anchor="middle">機器人台數（400 格場地）· Robots on 400 cells</text></svg>

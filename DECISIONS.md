@@ -24,3 +24,6 @@ Release rules are computed exactly as well as simulated: binomial sums for T1 an
 
 # D009
 The test matrix holds only numbers computed in W5–W8; untested pairs are marked, never estimated. Two measures are used because the defences act differently: chance of blocking for tests before release, share of loss avoided for gated rollout and dual systems. Grades: strong from 80%, partial from 20%, otherwise weak. These cut-offs are a chosen convention.
+
+# D010
+Deadlocks are recorded and end the run, as approved. Because that stops almost every busy fleet above 20 robots, fleet size is also run with a release rule: a controller moves each closed ring of blocked robots on by one cell at the same time. It was chosen because one-way roads make it always possible and it adds no routing choices. Both versions are published.

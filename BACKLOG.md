@@ -48,3 +48,14 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E31 Effect of a site-wide bias and of undetectable failures on release chances.
 - [x] E32 Side-by-side, real-robot and combined plans, with W5 rollout losses.
 - [x] E33 Publish test matrix and bilingual findings in repo with plots and limitations.
+
+# Ninth sprint — W9 multi-robot management
+- [x] E34 Grid, dispatch and traffic model; without traffic it equals a separate event-driven model.
+- [x] E35 Three dispatch rules at four loads.
+- [x] E36 Fleet size from 5 to 150 robots, with and without deadlock release.
+- [x] E37 Publish bilingual multi-robot findings in repo with plots and limitations.
+
+# Plan for W10–W12 (approved with W9)
+- W10 Interoperability: two vendors dispatching separately against one shared dispatcher. Only information sharing is modelled, not a real protocol.
+- W11 Observability: reporting interval and lost data against detection time and false alarms.
+- W12 Production readiness: combine the limits found so far into one reproducible case.

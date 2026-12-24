@@ -24,3 +24,6 @@ E26–E29 completed on a review branch; owner approved the design first. 85 rule
 
 # 2026-12-24 — W8
 E30–E33 completed on a review branch; owner approved the design first. 360 gap, version and plan combinations, 10,000 simulated flows each. Evidence: no-gap results equal W7, all release rates agree with exact values within four standard errors, side-by-side risk stays below 5% at every site scale tested. No data on real gaps exist here; sizes are chosen, not measured. Earlier results and baseline.csv unchanged. This closes W5–W8. Findings and test matrix in FINDINGS_W8.md. Next W9 multi-robot management.
+
+# 2026-12-24 — W9
+E34–E37 completed on a review branch; owner approved the W9–W12 split and the design first. 120 scenarios × seeds 0–29 = 3,600 shifts. Changed from the draft: added a deadlock release rule beside the approved record-only version, since the latter stops almost every busy fleet above 20 robots; added fleet sizes 5 and 15. Fixed before publishing: idle robots making way jumped to the wrong cell, found because light-load waits were too long; a test now checks that every move follows a road. Evidence: equal to a separate event-driven model without traffic for six cases, no shared cells in three traced runs. Earlier results and baseline.csv unchanged. Findings in FINDINGS_W9.md. Next W10 interoperability.
