@@ -12,3 +12,6 @@ The W3 line is a closed loop of robots, so throughput is studied against fleet s
 
 # D005
 calculator.html reimplements the models and Python's random generator in JavaScript, because an offline page cannot run Python. Parity is enforced by tests, so any model change must be made in both places. The three models stay side by side: their fleets and assumptions differ, so multiplying their results would be unfounded. Node.js is needed only for the parity tests; they are skipped without it, but fail in CI.
+
+# D006
+The OTA model extends W1 rather than starting afresh, and must reproduce it exactly when nothing is updated. C also checks after the final, full-fleet batch, so results separate stops before and after full rollout. The calculator does not include OTA yet; that waits until W8.

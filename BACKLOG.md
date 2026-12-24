@@ -22,3 +22,11 @@
 - [x] E15 JavaScript models give the same numbers as Python for the same seed.
 - [x] E16 Offline single-file calculator with comparison, checked in a real browser.
 - [x] E17 Bilingual usage notes and limitations.
+
+# Fifth sprint — W5 OTA rollout
+- [x] E18 OTA model with strategies A, B and C; no update must equal W1 exactly.
+- [x] E19 Three strategies × three new versions, plus no update, 100 shifts each.
+- [x] E20 First batch 10, 30, 100 × watching 60, 120 minutes; 2,000-seed check of the stop rule.
+- [x] E21 Publish bilingual OTA findings in repo with plots and limitations.
+
+W6 covers failed installs, failed rollbacks and lost connections; W7 regression test size; W8 simulation-to-robot gap and the test matrix.

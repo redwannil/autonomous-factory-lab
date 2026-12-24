@@ -12,3 +12,6 @@ E10–E13 completed on a review branch; owner approved the assumptions first. 84
 
 # 2026-12-23 — W4
 E14–E17 completed on a review branch; owner approved the design first. calculator.html runs offline with no dependencies; cli.py exposes the same parameters. All tested cases match Python exactly after rounding: baseline.csv, 117 published scenarios and 21 random parameter sets. Checked in Chromium from a local file: six page results against the printed cli.py command, invalid input, comparison, tab switching mid-run, 375 px width and dark mode. Other browsers not tested. Models, results/ and baseline.csv unchanged. Next W5–8 OTA simulation.
+
+# 2026-12-24 — W5
+E18–E21 completed on a review branch; owner approved the design first. 25 scenarios × seeds 0–99 = 2,500 shifts in results/w5_shifts.csv, plus 12,000 short runs of the stop rule. Clarified from the draft: C also checks after the full rollout. W1–W4 results and baseline.csv unchanged. Evidence: no update equals W1 exactly for six cases, hand-checked rollouts for B and C, and stop rates close to the Poisson estimate. Findings in FINDINGS_W5.md. Next W6 recovery.

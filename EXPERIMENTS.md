@@ -68,3 +68,28 @@ Robots 4, 8, 12, 16, 24, 36, 48; three variation levels; four plans. Seeds 0–2
 Seeds and parameters go to both implementations and every output column must be equal after the rounding used in results/. Cases: baseline.csv; one shift from each of the 117 published scenarios (15 staffing, 18 charging, 84 line), rotating seeds; and 21 random parameter sets, 7 per model. The random stream and Python's round() are also tested directly.
 
 JavaScript and Python may use different logarithm routines, so unrounded values under high (exponential) variation could differ in the last digits. Rounded values matched in every tested case.
+
+# E18 — OTA model
+The W1 fleet: 1,000 robots, 10 staff, 10-minute repairs, 1,200 minutes, old failure rate 0.1%. New versions: better 0.05%, worse 0.2%, bad 0.5%. An update or rollback takes 10 minutes offline and always succeeds. Robots queueing or in repair update once repaired; a rollback cancels installs that have not started.
+
+- A: all robots at minute 120.
+- B: 10 robots, then 100 in total, then all. Each batch is watched for 60 minutes after its 10-minute update.
+- C: as B, but after each batch, including the last, stop if the new version's failures in the watching window would have a probability below 1% at the old rate (Poisson). Updated robots then roll back.
+
+Hand check for C: two robots, one worker, old version never fails, new version always fails, update at minute 2, first batch 1 robot, 3 minutes watched, 40 minutes.
+
+| Minute | Robot 1 | Robot 2 |
+|---|---|---|
+| 1–2 | 2 successes | works every minute |
+| 2–12 | updating | |
+| 13 | fails, repaired 13–23 | |
+| 15 | check: 1 failure in 1 attempt, stop | not updated |
+| 23–33 | rolls back after repair | |
+| 34–40 | 7 successes | 40 successes in total |
+
+Total 49 successes, 1 failure, 1 robot exposed.
+
+# E19 and E20 — Strategies and trial size
+Seeds 0–99. Change in successes is against no update with the same seed. E20 varies C's first batch (10, 30, 100) and watching time (60, 120 minutes); the second batch is 100 in total, so a first batch of 100 has only one check before the full rollout. With 100 shifts a share near 50% is uncertain by about ±10 points.
+
+The first check is also run with 2,000 seeds for 10 and 100 robots, including a new version identical to the old one, to measure false stops. Regenerate with `python3 ota_experiments.py` (about one minute on four cores).
