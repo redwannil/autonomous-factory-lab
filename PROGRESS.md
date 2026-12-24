@@ -9,3 +9,6 @@ E06–E09 completed on a review branch; owner approved the strategies and assump
 
 # 2026-12-23 — W3
 E10–E13 completed on a review branch; owner approved the assumptions first. 84 scenarios, 1,708 synthetic shifts in results/w3_shifts.csv (seeds 0–29; constant times run once). W1 and W2 results and baseline.csv unchanged. Evidence: hand-checked two-robot line, theoretical limit, Little's law, and a long exponential run within 2% of the exact queueing formula. Unit tests rerun every seventh published shift. Findings in FINDINGS_W3.md. Next W4 integrated interactive calculator, checked against the CLI.
+
+# 2026-12-23 — W4
+E14–E17 completed on a review branch; owner approved the design first. calculator.html runs offline with no dependencies; cli.py exposes the same parameters. All tested cases match Python exactly after rounding: baseline.csv, 117 published scenarios and 21 random parameter sets. Checked in Chromium from a local file: six page results against the printed cli.py command, invalid input, comparison, tab switching mid-run, 375 px width and dark mode. Other browsers not tested. Models, results/ and baseline.csv unchanged. Next W5–8 OTA simulation.

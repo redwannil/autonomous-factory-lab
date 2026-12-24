@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無人工廠試算器 · Factory calculator</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--ink:#191919;--soft:#666;--rule:#dededb;--a:#257de0;--b:#f47230;--bad:#b3261e;--tint:#eef4fc}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--soft:#a3a3a3;--rule:#363636;--a:#338ced;--b:#e76624;--bad:#ff8a80;--tint:#1b2737}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 4px}p{margin:0}
+small,.soft{color:var(--soft);font-size:14px}
+[role=tablist]{display:flex;gap:4px;margin:20px 0 16px;border-bottom:1px solid var(--rule);overflow-x:auto}
+[role=tab]{border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);padding:10px 14px;font:inherit;white-space:nowrap;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--a);font-weight:600}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:16px;min-width:0}
+.card+.card{margin-top:16px}
+.field{margin-top:12px}.field label{display:block;font-size:14px}.field small{display:block;font-size:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+input,select{width:100%;margin-top:4px;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+[aria-invalid=true]{border-color:var(--bad)}
+.error{color:var(--bad);font-size:13px}.error:empty{display:none}
+button.act{padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+button.act:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+progress{width:100%;height:4px;accent-color:var(--a)}
+.stale{opacity:.45}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600}td small{display:block;font-size:12px}
+pre{margin:8px 0 0;padding:10px;background:var(--tint);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+ul{margin:8px 0 0;padding-left:20px;font-size:14px}summary{cursor:pointer}
+svg text{font-size:12px;fill:var(--soft)}svg line{pointer-events:none}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;padding:4px 8px;border-radius:4px;display:none}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}input,select,button.act{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<h1>無人工廠試算器</h1>
+<p class="soft">Factory calculator · 所有輸入皆為假設，不可用於實際人力定額或設備採購。Synthetic inputs only.</p>
+<div role="tablist" aria-label="模型 Models"></div>
+<div id="panel" role="tabpanel" tabindex="-1"></div>
+</main>
+<div id="tip"></div>
+
+<!-- Mirrors reliability.py, charging.py, line.py and cli.py. test_calculator.py runs
+     this block in Node and requires the same numbers as Python. -->
+<script id="models">
+const Models = (() => {
+  // --- Python's random.Random: MT19937 plus its seeding rules. ---
+  const K = (() => {        // SHA-512 constants from the first 80 primes
+    const primes = [];
+    for (let n = 2; primes.length < 80; n++) if (primes.every(p => n % p)) primes.push(n);
+    const root = (n, k) => {  // integer k-th root by bisection
+      let lo = 0n, hi = 1n << 80n;
+      while (hi - lo > 1n) { const m = (lo + hi) >> 1n; if (m ** k <= n) lo = m; else hi = m; }
+      return lo;
+    };
+    const low = (1n << 64n) - 1n;
+    return {round: primes.map(p => root(BigInt(p) << 192n, 3n) & low),
+            start: primes.slice(0, 8).map(p => root(BigInt(p) << 128n, 2n) & low)};
+  })();
+
+  function sha512(bytes) {
+    const low = (1n << 64n) - 1n, rot = (x, n) => ((x >> n) | (x << (64n - n))) & low;
+    const data = [...bytes, 128];
+    while (data.length % 128 !== 112) data.push(0);
+    for (let i = 15; i >= 0; i--) data.push(Number((BigInt(bytes.length * 8) >> BigInt(8 * i)) & 255n));
+    const h = [...K.start];
+    for (let at = 0; at < data.length; at += 128) {
+      const w = [];
+      for (let i = 0; i < 16; i++) w.push(data.slice(at + 8 * i, at + 8 * i + 8).reduce((v, b) => v << 8n | BigInt(b), 0n));
+      for (let i = 16; i < 80; i++) {
+        const x = w[i - 15], y = w[i - 2];
+        w.push((w[i - 16] + (rot(x, 1n) ^ rot(x, 8n) ^ x >> 7n) + w[i - 7] + (rot(y, 19n) ^ rot(y, 61n) ^ y >> 6n)) & low);
+      }
+      let [a, b, c, d, e, f, g, z] = h;
+      for (let i = 0; i < 80; i++) {
+        const t1 = z + (rot(e, 14n) ^ rot(e, 18n) ^ rot(e, 41n)) + ((e & f) ^ (~e & low & g)) + K.round[i] + w[i];
+        const t2 = (rot(a, 28n) ^ rot(a, 34n) ^ rot(a, 39n)) + ((a & b) ^ (a & c) ^ (b & c));
+        [z, g, f, e, d, c, b, a] = [g, f, e, (d + t1) & low, c, b, a, (t1 + t2) & low];
+      }
+      [a, b, c, d, e, f, g, z].forEach((v, i) => { h[i] = (h[i] + v) & low; });
+    }
+    return h.flatMap(v => Array.from({length: 8}, (_, i) => Number(v >> BigInt(56 - 8 * i) & 255n)));
+  }
+
+  class Random {
+    constructor(seed) {     // a non-negative integer or a string, as in Python
+      let value = 0n;
+      if (typeof seed === "string") {
+        const bytes = [...new TextEncoder().encode(seed)];
+        for (const b of [...bytes, ...sha512(bytes)]) value = value << 8n | BigInt(b);
+      } else value = BigInt(seed);
+      const key = [];
+      do { key.push(Number(value & 0xffffffffn)); value >>= 32n; } while (value);
+      const mt = this.mt = new Uint32Array(624);
+      mt[0] = 19650218;
+      for (let i = 1; i < 624; i++) mt[i] = Math.imul(1812433253, mt[i - 1] ^ mt[i - 1] >>> 30) + i;
+      let i = 1, j = 0;
+      for (let k = Math.max(624, key.length); k; k--) {
+        mt[i] = (mt[i] ^ Math.imul(mt[i - 1] ^ mt[i - 1] >>> 30, 1664525)) + key[j] + j;
+        if (++i > 623) { mt[0] = mt[623]; i = 1; }
+        if (++j >= key.length) j = 0;
+      }
+      for (let k = 623; k; k--) {
+        mt[i] = (mt[i] ^ Math.imul(mt[i - 1] ^ mt[i - 1] >>> 30, 1566083941)) - i;
+        if (++i > 623) { mt[0] = mt[623]; i = 1; }
+      }
+      mt[0] = 0x80000000;
+      this.at = 624;
+    }
+    word() {
+      const mt = this.mt;
+      if (this.at > 623) {
+        for (let k = 0; k < 624; k++) {
+          const y = mt[k] & 0x80000000 | mt[(k + 1) % 624] & 0x7fffffff;
+          mt[k] = mt[(k + 397) % 624] ^ y >>> 1 ^ (y & 1 ? 0x9908b0df : 0);
+        }
+        this.at = 0;
+      }
+      let y = mt[this.at++];
+      y ^= y >>> 11; y ^= y << 7 & 0x9d2c5680; y ^= y << 15 & 0xefc60000;
+      return (y ^ y >>> 18) >>> 0;
+    }
+    random() { const a = this.word() >>> 5, b = this.word() >>> 6; return (a * 67108864 + b) / 9007199254740992; }
+    uniform(a, b) { return a + (b - a) * this.random(); }
+    expovariate(rate) { return -Math.log(1 - this.random()) / rate; }
+  }
+
+  // --- Python arithmetic helpers. ---
+  function round(x, digits = 0) {   // exact ties go to the even digit
+    const text = x.toFixed(digits), exact = x.toFixed(60);
+    const rest = exact.slice(exact.indexOf(".") + 1 + digits);
+    if (/^50*$/.test(rest) && Number(text.at(-1)) % 2) {
+      const unit = 10 ** -digits;
+      return Number((Number(text) - Math.sign(x) * unit).toFixed(digits)) || 0;
+    }
+    return Number(text) || 0;
+  }
+  function sum(values) {            // compensated, like sum() since Python 3.12
+    let total = 0, lost = 0;
+    for (const x of values) {
+      const t = total + x;
+      lost += Math.abs(total) >= Math.abs(x) ? total - t + x : x - t + total;
+      total = t;
+    }
+    return total + lost;
+  }
+  function percentile(values, percent) {
+    const v = [...values].sort((a, b) => a - b);
+    return v.length ? v[Math.max(1, Math.ceil(percent * v.length / 100)) - 1] : 0;
+  }
+  // Binary heap of numbers: replace the smallest value.
+  function replaceMin(heap, value) {
+    const n = heap.length;
+    let i = 0;
+    for (;;) {
+      let child = 2 * i + 1;
+      if (child >= n) break;
+      if (child + 1 < n && heap[child + 1] < heap[child]) child++;
+      if (heap[child] >= value) break;
+      heap[i] = heap[child];
+      i = child;
+    }
+    heap[i] = value;
+  }
+  // Binary heap of [time, robot, extra], ordered as Python tuples.
+  const before = (a, b) => a[0] < b[0] || a[0] === b[0] && a[1] < b[1];
+  function push(heap, item) {
+    let i = heap.push(item) - 1;
+    while (i && before(item, heap[i - 1 >> 1])) { heap[i] = heap[i - 1 >> 1]; i = i - 1 >> 1; }
+    heap[i] = item;
+  }
+  function pop(heap) {
+    const top = heap[0], last = heap.pop();
+    if (!heap.length) return top;
+    let i = 0;
+    for (;;) {
+      let child = 2 * i + 1;
+      if (child >= heap.length) break;
+      if (child + 1 < heap.length && before(heap[child + 1], heap[child])) child++;
+      if (!before(heap[child], last)) break;
+      heap[i] = heap[child];
+      i = child;
+    }
+    heap[i] = last;
+    return top;
+  }
+
+  // --- W1: reliability.py ---
+  function staffing(seed, p) {
+    const REPAIR = 10, failure = p.failure_pct / 100, recovery = p.recovery_pct / 100;
+    const rng = new Random(seed), recoveryRng = new Random(`recovery-${seed}`);
+    const workers = new Float64Array(p.staff), events = new Float64Array(p.robots).fill(1);
+    let failures = 0, attempts = 0, waiting = 0, inRepair = 0, recovering = 0;
+    const waits = [];
+    while (events[0] <= p.minutes) {
+      let t = events[0];
+      attempts++;
+      if (rng.random() < failure) {
+        failures++;
+        let recovered = false;
+        if (recovery) {
+          t += p.recovery_minutes;
+          recovered = recoveryRng.random() < recovery;
+          if (t > p.minutes) recovering++;
+        }
+        if (!recovered) {
+          const start = Math.max(t, workers[0]);
+          waits.push(start - t);
+          if (t <= p.minutes && p.minutes < start) waiting++;
+          if (start <= p.minutes && p.minutes < start + REPAIR) inRepair++;
+          t = start + REPAIR;
+          replaceMin(workers, t);
+        }
+      }
+      replaceMin(events, t + 1);
+    }
+    return {seed, successes: attempts - failures, failures, interventions: waits.length,
+            mean_wait_min: round(sum(waits) / Math.max(1, waits.length), 2),
+            p95_incident_wait_min: round(percentile(waits, 95), 2),
+            waiting_at_close: waiting, in_repair_at_close: inRepair, recovering_at_close: recovering};
+  }
+
+  // --- W2: charging.py ---
+  function charging(seed, p) {
+    const RUNTIME = 480, FULL = 120, DOCKING = 5, LOW = .2, {robots, minutes} = p;
+    const [target, staggered] = {A: [1, false], B: [.6, false], C: [1, true]}[p.strategy];
+    const spread = p.spread_pct / 100, rng = new Random(seed);
+    const drain = Array.from({length: robots}, () => rng.uniform(1 - spread, 1 + spread) / RUNTIME);
+    const levels = Array.from({length: robots}, () => p.start === "random" ? rng.uniform(LOW, 1) : 1);
+    const span = (1 - LOW) * RUNTIME, visits = [];
+    let work = 0, closing = 0;
+    for (let i = 0; i < robots; i++) {
+      let t = (levels[i] - LOW) / drain[i];
+      if (staggered) t = Math.min(t, span * (i + 1) / robots);
+      work += Math.min(t, minutes);
+      if (t <= minutes) push(visits, [t, i, levels[i] - t * drain[i]]);
+      else closing += levels[i] - minutes * drain[i];
+    }
+    const free = new Float64Array(p.chargers), queue = [], waits = [];
+    let head = 0, longest = 0;
+    while (visits.length) {
+      const [t, i, level] = pop(visits);
+      while (head < queue.length && queue[head] <= t) head++;
+      const start = Math.max(t, free[0]);
+      waits.push(start - t);
+      if (start > t) { queue.push(start); longest = Math.max(longest, queue.length - head); }
+      const done = start + DOCKING + (target - level) * FULL;
+      replaceMin(free, done);
+      if (done > minutes) {
+        closing += level + Math.max(0, minutes - start - DOCKING) / FULL;
+        continue;
+      }
+      const again = done + (target - LOW) / drain[i];
+      work += Math.min(again, minutes) - done;
+      if (again <= minutes) push(visits, [again, i, LOW]);
+      else closing += target - (minutes - done) * drain[i];
+    }
+    return {seed, visits: waits.length,
+            mean_wait_min: round(sum(waits) / Math.max(1, waits.length), 2),
+            p95_visit_wait_min: round(percentile(waits, 95), 2), longest_queue: longest,
+            waiting_at_close: queue.slice(head).filter(s => s > minutes).length,
+            work_robot_min: round(work), closing_charge_pct: round(100 * (closing / robots), 2)};
+  }
+
+  // --- W3: line.py ---
+  const TRAVEL = 2, WARMUP = 120;
+  const draws = {none: (rng, mean) => mean, medium: (rng, mean) => mean * rng.uniform(.5, 1.5),
+                 high: (rng, mean) => rng.expovariate(1 / mean)};
+  function line(seed, p) {
+    const {stations, robots, minutes} = p, count = stations.length, draw = draws[p.variation];
+    const rngs = stations.map((_, i) => new Random(`line-${seed}-${i}`));
+    const free = stations.map(([, machines]) => new Float64Array(machines));
+    const busy = Array(count).fill(0), waited = Array(count).fill(0), lapStart = Array(robots).fill(0);
+    const arrivals = Array.from({length: robots}, (_, r) => [0, r, 0]), laps = [];
+    const inside = (start, end) => Math.max(0, Math.min(end, minutes) - Math.max(start, WARMUP));
+    while (arrivals[0][0] <= minutes) {
+      const [t, robot, station] = pop(arrivals);
+      const start = Math.max(t, free[station][0]);
+      const done = start + draw(rngs[station], stations[station][0]);
+      replaceMin(free[station], done);
+      waited[station] += inside(t, start);
+      busy[station] += inside(start, done);
+      let following = station + 1;
+      if (following === count) {
+        following = 0;
+        if (WARMUP < done && done <= minutes) laps.push(done + TRAVEL - lapStart[robot]);
+        lapStart[robot] = done + TRAVEL;
+      }
+      push(arrivals, [done + TRAVEL, robot, following]);
+    }
+    const span = minutes - WARMUP;
+    const row = {seed, jobs: laps.length, per_hour: round(laps.length / (span / 60), 2),
+                 mean_lap_min: round(sum(laps) / Math.max(1, laps.length), 2)};
+    stations.forEach(([, m], i) => { row[`utilization_pct_s${i + 1}`] = round(100 * (busy[i] / span / m), 1); });
+    waited.forEach((w, i) => { row[`mean_queue_s${i + 1}`] = round(w / span, 2); });
+    return row;
+  }
+  function lineLimit(robots, stations) {
+    const lap = stations.reduce((v, [t]) => v + t, 0) + TRAVEL * stations.length;
+    return 60 * Math.min(robots / lap, ...stations.map(([t, m]) => m / t));
+  }
+  return {staffing, charging, line, lineLimit, Random, round};
+})();
+</script>
+
+<script>
+"use strict";
+const num = (key, label, en, value, min, max, int = true) => ({key, label, en, value, min, max, int});
+const pick = (key, label, en, value, options) => ({key, label, en, value, options});
+const stationFields = [["S1 取料", 1, 1], ["S2 加工", 4, 3], ["S3 檢測", 2, 2], ["S4 包裝", 1, 1]].flatMap(([name, t, m], i) => [
+  num(`t${i + 1}`, `${name}：每件分鐘`, "min per job", t, .1, 60, false), num(`m${i + 1}`, "機台數", "machines", m, 1, 50)]);
+const MINUTES = num("minutes", "班次長度（分）", "shift minutes", 1200, 1, 2880);
+
+// Metrics: [column, label, English, decimals]. The first one is plotted.
+const TABS = {
+  staffing: {
+    title: "維運人力", en: "Staffing", question: "這些維運人員，夠處理機器人的故障嗎？",
+    fields: [num("robots", "機器人數", "robots", 1000, 1, 5000), num("staff", "維運人數", "staff", 10, 1, 500),
+      num("failure_pct", "每次失敗率（%）", "failure per attempt", .1, 0, 100, false), MINUTES,
+      num("recovery_pct", "自動復原率（%）", "autonomous recovery", 0, 0, 100, false),
+      num("recovery_minutes", "每次復原（分）", "recovery minutes", 2, 0, 120, false)],
+    metrics: [["mean_wait_min", "平均等候（分）", "Mean wait", 2], ["p95_incident_wait_min", "個別事件等候 P95（分）", "Per-incident P95 wait", 2],
+      ["successes", "成功次數", "Successes", 0], ["failures", "失敗次數", "Failures", 0], ["interventions", "人工介入次數", "Human interventions", 0],
+      ["waiting_at_close", "收班時等候台數", "Waiting at closing", 0], ["in_repair_at_close", "收班時維修中", "In repair at closing", 0],
+      ["recovering_at_close", "收班時自動復原中", "Recovering at closing", 0]],
+    notes: ["每台每分鐘嘗試一次，故障彼此獨立。", "人工維修固定 10 分鐘，先到先修，未計走動與休息。", "自動復原率為 0 時，不計復原時間。", "每班從全部正常開始，不延續積壓。"],
+  },
+  charging: {
+    title: "充電", en: "Charging", question: "充電樁夠不夠？該用哪種充電策略？",
+    fields: [num("robots", "機器人數", "robots", 1000, 1, 5000), num("chargers", "充電樁數", "chargers", 210, 1, 2000),
+      pick("strategy", "策略", "strategy", "A", [["A", "A 剩 20% 充到 100%"], ["B", "B 剩 20% 充到 60%"], ["C", "C 同 A，首次充電錯開"]]),
+      pick("start", "開班電量", "starting charge", "full", [["full", "全部滿電"], ["random", "隨機 20–100%"]]),
+      num("spread_pct", "耗電差異（±%）", "consumption spread", 10, 0, 90, false), MINUTES],
+    metrics: [["mean_wait_min", "平均等候（分）", "Mean wait", 2], ["p95_visit_wait_min", "單次等候 P95（分）", "Per-visit P95 wait", 2],
+      ["longest_queue", "最長隊伍", "Longest queue", 0], ["waiting_at_close", "收班時等候台數", "Waiting at closing", 0], ["visits", "充電次數", "Visits", 0],
+      ["work_robot_min", "工作量（機器人分鐘）", "Work", 0], ["closing_charge_pct", "收班平均電量（%）", "Closing charge", 1]],
+    notes: ["滿電工作 480 分鐘，充滿 120 分鐘，每次靠站 5 分鐘。", "充電為線性；真實電池接近滿電時較慢。", "比較工作量時要一起看收班電量，否則只是把電留給下一班充。", "只模擬一班，不含故障與移動距離。"],
+  },
+  line: {
+    title: "產線瓶頸", en: "Bottleneck", question: "該加機器人，還是改善某一站？",
+    fields: [num("robots", "機器人數", "robots", 12, 1, 300),
+      pick("variation", "加工時間波動", "variation", "medium", [["none", "固定"], ["medium", "中等（±50%）"], ["high", "高（指數分布）"]]),
+      ...stationFields, {...MINUTES, min: 180}],
+    metrics: [["per_hour", "每小時產量（件）", "Jobs per hour", 2], ["jobs", "產量（件）", "Jobs", 0], ["mean_lap_min", "每圈時間（分）", "Lap time", 2],
+      ...[1, 2, 3, 4].map(i => [`utilization_pct_s${i}`, `S${i} 使用率（%）`, "Utilization", 1]),
+      ...[1, 2, 3, 4].map(i => [`mean_queue_s${i}`, `S${i} 平均排隊台數`, "Mean queue", 2])],
+    notes: ["每站後移動 2 分鐘，前 120 分鐘暖機不計。", "排隊空間不限；有限緩衝區會讓產量更低。", "不含故障、充電、換線與成本。", "量測時段會切到半圈，單班產量可能略高於理論上限。"],
+  },
+};
+const SEEDS = [num("first", "起始種子", "first seed", 0, 0, 1000000), num("count", "模擬班數", "shifts", 10, 1, 30)];
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const format = (value, digits) => value.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+function stats(rows, key) {
+  const v = rows.map(r => r[key]).sort((a, b) => a - b), n = v.length;
+  return {median: (v[n - 1 >> 1] + v[n >> 1]) / 2, min: v[0], max: v[n - 1]};
+}
+
+const state = {};
+for (const [name, tab] of Object.entries(TABS)) {
+  state[name] = {input: Object.fromEntries([...tab.fields, ...SEEDS].map(f => [f.key, String(f.value)])), run: null, saved: null};
+}
+let active = "staffing", worker = null, timer = 0;
+
+function read(name) {
+  const values = {}, errors = {};
+  for (const f of [...TABS[name].fields, ...SEEDS]) {
+    const text = state[name].input[f.key].trim();
+    if (f.options) { values[f.key] = text; continue; }
+    const value = Number(text);
+    if (text === "" || !Number.isFinite(value)) errors[f.key] = "請輸入數字 · Enter a number";
+    else if (value < f.min || value > f.max) errors[f.key] = `請輸入 ${f.min} 到 ${f.max} · Between ${f.min} and ${f.max}`;
+    else if (f.int && !Number.isInteger(value)) errors[f.key] = "請輸入整數 · Whole numbers only";
+    values[f.key] = value;
+  }
+  return {values, errors};
+}
+function modelParams(name, v) {
+  return name === "line" ? {...v, stations: [1, 2, 3, 4].map(i => [v[`t${i}`], v[`m${i}`]])} : v;
+}
+function command(name, v) {
+  const seeds = v.count === 1 ? v.first : `${v.first}-${v.first + v.count - 1}`;
+  const parts = TABS[name].fields.filter(f => !/^[tm]\d$/.test(f.key)).map(f => `--${f.key.replaceAll("_", "-")} ${v[f.key]}`);
+  if (name === "line") parts.push(`--stations ${[1, 2, 3, 4].map(i => `${v[`t${i}`]}x${v[`m${i}`]}`).join(",")}`);
+  return `python3 cli.py ${name} ${parts.join(" ")} --seeds ${seeds}`;
+}
+
+const workerUrl = URL.createObjectURL(new Blob([$("#models").textContent,
+  `onmessage = ({data}) => { for (const seed of data.seeds) postMessage(Models[data.name](seed, data.params)); };`], {type: "text/javascript"}));
+
+function stop() { clearTimeout(timer); if (worker) worker.terminate(); worker = null; }
+function run() {
+  stop();
+  const name = active, {values, errors} = read(name);
+  showErrors(errors);
+  $("#results").classList.add("stale");
+  $("#save").disabled = true;
+  if (Object.keys(errors).length) {
+    $("#progress").hidden = true;
+    $("#status").textContent = "請先修正輸入 · Fix the inputs first";
+    return;
+  }
+  const seeds = Array.from({length: values.count}, (_, i) => values.first + i), rows = [];
+  $("#progress").hidden = false; $("#progress").max = seeds.length; $("#progress").value = 0;
+  $("#status").textContent = "計算中 · Running";
+  worker = new Worker(workerUrl);
+  worker.onerror = () => { stop(); $("#progress").hidden = true; $("#status").textContent = "計算失敗，請重新整理頁面 · Failed, please reload"; };
+  worker.onmessage = ({data}) => {
+    rows.push(data);
+    $("#progress").value = rows.length;
+    if (rows.length < seeds.length) return;
+    stop();
+    state[name].run = {values, rows};
+    showResults();
+  };
+  worker.postMessage({name, params: modelParams(name, values), seeds});
+}
+
+function fieldHtml(f) {
+  const id = `f-${f.key}`, value = state[active].input[f.key];
+  const control = f.options
+    ? `<select id="${id}">${f.options.map(([v, t]) => `<option value="${v}"${v === value ? " selected" : ""}>${t}</option>`).join("")}</select>`
+    : `<input id="${id}" inputmode="${f.int ? "numeric" : "decimal"}" autocomplete="off" aria-describedby="e-${f.key}">`;
+  return `<div class="field"><label for="${id}">${f.label} <small>${f.en}</small></label>${control}<div class="error" id="e-${f.key}" role="alert"></div></div>`;
+}
+function showErrors(errors) {
+  for (const f of [...TABS[active].fields, ...SEEDS]) {
+    $(`#e-${f.key}`).textContent = errors[f.key] || "";
+    $(`#f-${f.key}`).setAttribute("aria-invalid", f.key in errors);
+  }
+}
+
+function render() {
+  const tab = TABS[active];
+  $("[role=tablist]").innerHTML = Object.entries(TABS).map(([k, t]) =>
+    `<button role="tab" id="tab-${k}" data-tab="${k}" aria-controls="panel" aria-selected="${k === active}" tabindex="${k === active ? 0 : -1}">${t.title} <small>${t.en}</small></button>`).join("");
+  $("#panel").setAttribute("aria-labelledby", `tab-${active}`);
+  $("#panel").innerHTML = `<div class="layout">
+    <form class="card" novalidate><h2>${tab.question}</h2>
+      <div class="pair">${tab.fields.map(fieldHtml).join("")}</div>
+      <div class="pair">${SEEDS.map(fieldHtml).join("")}</div>
+      <p style="margin-top:16px"><button type="button" class="act" id="reset">還原預設值 · Reset</button></p></form>
+    <div><section class="card"><div class="bar"><p id="status" role="status"></p>
+        <span><button class="act" id="save" disabled>存為方案 A · Save as A</button> <button class="act" id="clear" hidden>清除 A · Clear</button></span></div>
+        <progress id="progress" hidden aria-label="計算進度 Progress"></progress><div id="results"></div></section>
+      <section class="card"><div class="bar"><h2>用 Python 核對 <small>Check with Python</small></h2><button class="act" id="copy">複製 · Copy</button></div><pre id="command" tabindex="0"></pre></section>
+      <section class="card"><h2>假設與限制 <small>Assumptions</small></h2><ul>${tab.notes.map(n => `<li>${n}</li>`).join("")}<li>不可用於實際人力定額或設備採購。</li></ul></section></div></div>`;
+  for (const f of [...tab.fields, ...SEEDS]) $(`#f-${f.key}`).value = state[active].input[f.key];
+  if (state[active].run) showResults(); else run();
+  updateCommand();
+}
+function updateCommand() {
+  const {values, errors} = read(active), bad = Object.keys(errors).length > 0;
+  $("#command").textContent = bad ? "—" : command(active, values);
+  $("#copy").disabled = bad;
+}
+
+function describe(name, v) {
+  return TABS[name].fields.map(f => `${f.label} ${f.options ? f.options.find(o => o[0] === v[f.key])[1] : v[f.key]}`).join("、");
+}
+function showResults() {
+  const tab = TABS[active], {run: now, saved} = state[active];
+  $("#progress").hidden = true;
+  $("#results").classList.remove("stale");
+  $("#save").disabled = false;
+  $("#clear").hidden = !saved;
+  $("#status").textContent = `${now.rows.length} 班的中位數（最小–最大）· Median (min–max)`;
+  const cell = (s, d) => `${format(s.median, d)}<small>${format(s.min, d)}–${format(s.max, d)}</small>`;
+  const body = tab.metrics.map(([key, label, en, d]) => {
+    const n = stats(now.rows, key), s = saved && stats(saved.rows, key), gap = s && n.median - s.median;
+    return `<tr><td>${label} <small>${en}</small></td><td>${cell(n, d)}</td>${s ? `<td>${cell(s, d)}</td><td>${gap > 0 ? "+" : ""}${format(gap, d)}</td>` : ""}</tr>`;
+  }).join("");
+  const keys = Object.keys(now.rows[0]);
+  const limit = active === "line" ? Models.lineLimit(now.values.robots, modelParams("line", now.values).stations) : null;
+  $("#results").innerHTML = plot(tab.metrics[0], now, saved, limit) +
+    `<div class="scroll"><table><thead><tr><th>指標 Metric</th><th>目前 Current</th>${saved ? "<th>方案 A</th><th>差異 Change</th>" : ""}</tr></thead><tbody>${body}</tbody></table></div>` +
+    (saved ? `<p class="soft" style="margin-top:8px">方案 A：${describe(active, saved.values)}（種子 ${saved.values.first} 起 ${saved.values.count} 班）</p>` : "") +
+    `<details style="margin-top:12px"><summary>逐班結果 · Per-shift results</summary><div class="scroll"><table><thead><tr>${keys.map(k => `<th>${k}</th>`).join("")}</tr></thead><tbody>${now.rows.map(r => `<tr>${keys.map(k => `<td>${r[k]}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+}
+
+function niceStep(span) {
+  const base = 10 ** Math.floor(Math.log10(span / 4));
+  return [1, 2, 5, 10].map(m => m * base).find(s => span / s <= 5);
+}
+function plot([key, label, en], now, saved, limit) {
+  const lanes = [["目前", "var(--a)", now], ...(saved ? [["方案 A", "var(--b)", saved]] : [])];
+  const top = Math.max(...lanes.flatMap(l => l[2].rows.map(r => r[key])), limit || 0) || 1;
+  const step = niceStep(top), high = Math.ceil(top / step - 1e-9) * step, W = Math.max(280, $("#results").clientWidth), L = 64, R = W - 24;
+  const bottom = 30 + 44 * lanes.length, x = v => L + (R - L) * v / high;
+  let out = "";
+  for (let v = 0; v <= high + step / 2; v += step) out += `<line x1="${x(v)}" x2="${x(v)}" y1="22" y2="${bottom}" stroke="var(--rule)"/><text x="${x(v)}" y="${bottom + 16}" text-anchor="middle">${Number(v.toPrecision(6)).toLocaleString("en-US")}</text>`;
+  if (limit) out += `<line x1="${x(limit)}" x2="${x(limit)}" y1="22" y2="${bottom}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x(limit)}" y="14" text-anchor="${limit > high / 2 ? "end" : "start"}">${saved ? "目前上限" : "理論上限"} Limit ${format(limit, 1)}</text>`;
+  lanes.forEach(([name, color, data], i) => {
+    const y = 50 + 44 * i, m = x(stats(data.rows, key).median);
+    out += `<text x="${L - 12}" y="${y + 4}" text-anchor="end" style="fill:var(--ink)">${name}</text>`;
+    data.rows.forEach((r, j) => { out += `<circle cx="${x(r[key])}" cy="${y + j * 7 % 15 - 7}" r="5" fill="${color}" fill-opacity=".65" data-tip="種子 seed ${r.seed}：${r[key]}"/>`; });
+    out += `<line x1="${m}" x2="${m}" y1="${y - 14}" y2="${y + 14}" stroke="var(--ink)" stroke-width="2"/>`;
+  });
+  return `<p style="margin-top:12px"><strong>${label}</strong> <small>${en} · 每點一班，直線為中位數 One dot per shift, line = median</small></p><svg viewBox="0 0 ${W} ${bottom + 22}" width="100%" role="img" aria-label="${label}，數值見下表">${out}</svg>`;
+}
+
+document.addEventListener("input", e => {
+  if (!e.target.id.startsWith("f-")) return;
+  state[active].input[e.target.id.slice(2)] = e.target.value;
+  state[active].run = null;
+  stop();
+  updateCommand();
+  $("#results").classList.add("stale");
+  $("#save").disabled = true;
+  timer = setTimeout(run, 400);
+});
+document.addEventListener("submit", e => { e.preventDefault(); run(); });
+document.addEventListener("click", async e => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  const current = state[active];
+  if (button.dataset.tab) { stop(); active = button.dataset.tab; render(); }
+  else if (button.id === "save") { current.saved = current.run; showResults(); }
+  else if (button.id === "clear") { current.saved = null; if (current.run) showResults(); else button.hidden = true; }
+  else if (button.id === "reset") { for (const f of [...TABS[active].fields, ...SEEDS]) current.input[f.key] = String(f.value); current.run = null; stop(); render(); }
+  else if (button.id === "copy") {
+    try { await navigator.clipboard.writeText($("#command").textContent); button.textContent = "已複製 · Copied"; }
+    catch { getSelection().selectAllChildren($("#command")); button.textContent = "已選取，請按複製鍵 · Selected"; }
+    setTimeout(() => { button.textContent = "複製 · Copy"; }, 2000);
+  }
+});
+document.addEventListener("keydown", e => {
+  if (!e.target.dataset.tab || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const names = Object.keys(TABS), next = names[(names.indexOf(active) + (e.key === "ArrowRight" ? 1 : 2)) % 3];
+  stop(); active = next; render(); $(`#tab-${next}`).focus();
+});
+document.addEventListener("pointermove", e => {
+  const tip = $("#tip"), text = e.target.dataset && e.target.dataset.tip;
+  tip.style.display = text ? "block" : "none";
+  if (text) { tip.textContent = text; tip.style.left = `${Math.min(e.clientX + 12, innerWidth - 180)}px`; tip.style.top = `${e.clientY + 12}px`; }
+});
+let width = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== width && state[active].run) showResults(); width = innerWidth; });
+render();
+</script>
+</body>
+</html>
