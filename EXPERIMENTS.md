@@ -185,3 +185,18 @@ Hand checks: 10% single losses, 60-second interval, two misses give 60 × 0.9 ×
 
 # E44 — Jams
 W10's shared dispatch without shared traffic data, 80% load. Main grid: 40 robots, help after 2 minutes, 5% loss in 60-second outages, all intervals and thresholds of 20, 30, 60, 120 s that are not shorter than the interval. Then one change at a time: loss share and pattern (threshold 60 s, intervals 10 and 60 s), 20, 30 and 60 robots (interval 10 s), and 10-minute help (interval 10 s). This is not the full cross of all settings. Interval 0 in the tables is W10, where a ring is known at the next 20-second check. Seeds 0–29. Regenerate with `python3 observe_experiments.py`, about 3 minutes on four cores.
+
+# E46 — One floor
+W9's floor, pair dispatch, endless jobs and automatic release of rings, 4 simulated hours with the first 30 minutes ignored, plus:
+
+- Failures (W1): 0.1% per job, half at pickup and half at drop-off. The robot stands in its cell. The alarm comes after 30 seconds, one person takes the alarm in order, walks 2 minutes and repairs for 10.
+- On site: repaired where it stands. Move first: 1 minute to take it off the floor, then the same 10-minute repair, then it returns through a door. The step it failed at then succeeds.
+- Charging (W2): 480 minutes per full battery ±10% per robot, 120 minutes to charge fully, 5 minutes docking. A robot that finishes a job at 20% or below leaves by the nearer of two doors on the left edge and comes back at 100%. Shifts start at a random point of each robot's cycle, including the queue that too few chargers would cause.
+
+Hand checks: with failures and charging off, jobs and blocked time equal W9 exactly. One robot that fails at every step, or that charges, equals a job-by-job calculation. Four chargers keep 4 × 384 / 101 = 15.2 of 40 robots at work.
+
+# E47 — Limits one at a time
+20, 40, 60 and 80 robots, 2 staff, one charger per 4 robots. Multiplied = W9 × (charging only / W9) × (failures only / W9).
+
+# E48 — What to add next
+Start with 20 robots, 1 person, 4 chargers. Try each addition with the same 30 seeds, keep the largest mean gain among those clearly above zero (95% interval of the paired differences), stop when there is none. Not a full grid. Regenerate with `python3 plant_experiments.py`, about 4 minutes on four cores.
