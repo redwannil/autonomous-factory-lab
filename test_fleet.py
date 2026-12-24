@@ -114,7 +114,7 @@ class FleetTest(unittest.TestCase):
         owner = {10: 0, 11: 1, 12: 2, 13: 3}
         wants = {0: (11,), 1: (12,), 2: (11,), 3: (10,)}
         self.assertEqual(stuck(wants, owner), {0, 1, 2, 3})
-        self.assertEqual(rings(wants, owner), {1: 12, 2: 11})   # 0 and 3 only queue behind
+        self.assertEqual(rings(wants, owner), [{1: 12, 2: 11}])   # 0 and 3 only queue behind
         wants[2] = (11, 14)                                     # 14 is free
         self.assertEqual(stuck(wants, owner), set())
 
