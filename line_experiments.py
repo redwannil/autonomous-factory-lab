@@ -72,9 +72,9 @@ def curve_plot(name, median):
         unit="", style=LINE_STYLE)
 
 
-def lane_plot(name, title, subtitle, axis, rows, unit, lanes, gap, value, ticks, high):
+def lane_plot(name, title, subtitle, axis, rows, unit, lanes, gap, value, ticks, high, low=0):
     def x(v):
-        return LEFT + (RIGHT - LEFT) * v / high
+        return LEFT + (RIGHT - LEFT) * (v - low) / (high - low)
 
     marks = legend(lanes, gap)
     step = 44 / len(lanes)

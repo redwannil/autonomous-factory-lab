@@ -30,3 +30,9 @@
 - [x] E21 Publish bilingual OTA findings in repo with plots and limitations.
 
 W6 covers failed installs, failed rollbacks and lost connections; W7 regression test size; W8 simulation-to-robot gap and the test matrix.
+
+# Sixth sprint — W6 recovery
+- [x] E22 Recovery model with failed installs, failed rollbacks and lost links; without faults R1 equals W5.
+- [x] E23 Three designs × three versions × three fault levels, 100 shifts each.
+- [x] E24 One severe fault at a time.
+- [x] E25 Publish bilingual recovery findings in repo with plots and limitations.

@@ -93,3 +93,22 @@ Total 49 successes, 1 failure, 1 robot exposed.
 Seeds 0–99. Change in successes is against no update with the same seed. E20 varies C's first batch (10, 30, 100) and watching time (60, 120 minutes); the second batch is 100 in total, so a first batch of 100 has only one check before the full rollout. With 100 shifts a share near 50% is uncertain by about ±10 points.
 
 The first check is also run with 2,000 seeds for 10 and 100 robots, including a new version identical to the old one, to measure false stops. Regenerate with `python3 ota_experiments.py` (about one minute on four cores).
+
+# E22 — Recovery model
+W5's strategy C with batches of 30, 100 and all, each watched for 120 minutes. Faults use random streams separate from robot attempts.
+
+| | R1 single system | R2 dual system | R3 dual, confirmed |
+|---|---|---|---|
+| Failed install | human reflash, 30 min | returns to old version in 5 min | as R2 |
+| Rollback | 10 min | 2 min | 2 min |
+| Failed rollback | human reflash, 30 min | same | same |
+| No connection | waits for the link | same | reverts if unconfirmed 10 min after its batch's check |
+
+A robot whose install fails stays on the old version for the shift. Reflashes and repairs share one FIFO queue. At the first order and at each check, every robot independently loses its link with the given probability for 60 minutes; it keeps working, misses instructions, and its failures are missing from that check. On reconnecting it follows the server's current instruction, so an R3 robot that reverted from a good version installs it again. Confirmation is given once per robot.
+
+Recovery time runs from the stop to the last robot back on the old version. If any is still out at closing, the time to closing is used.
+
+Hand check, R2, one robot, one worker, every rollback fails, old version never fails, new version always fails: installs 2–12, fails at 13, repaired 13–23, rollout stopped at 15, rollback 23–25 fails, reflashed 25–55. Recovery is 40 minutes and human work 40 minutes.
+
+# E23 and E24 — Fault levels and single faults
+Install failure, rollback failure, offline share: none 0/0/0; normal 1%/1%/5%; severe 5%/5%/20%. E24 applies one severe fault at a time. Seeds 0–99. Designs are compared on same-seed shifts; margins are 95% intervals of the mean difference (normal approximation). R3 equals R2 whenever no link is lost. Regenerate with `python3 recovery_experiments.py` (about 75 seconds on four cores).

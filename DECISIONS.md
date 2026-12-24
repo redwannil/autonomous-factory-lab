@@ -15,3 +15,6 @@ calculator.html reimplements the models and Python's random generator in JavaScr
 
 # D006
 The OTA model extends W1 rather than starting afresh, and must reproduce it exactly when nothing is updated. C also checks after the final, full-fleet batch, so results separate stops before and after full rollout. The calculator does not include OTA yet; that waits until W8.
+
+# D007
+Recovery is a separate module that must equal ota.py when nothing fails, giving two independent implementations to check against each other. That comparison exposed a latent ota.py defect: a robot whose install was cancelled while it queued for repair could be counted twice. It is fixed and tested; none of the 1,200 published W5 shifts that could roll back triggered it, and W5 results are unchanged.
