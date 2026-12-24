@@ -42,3 +42,9 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E27 Release curves for eight test lengths, a sequential rule and five versions.
 - [x] E28 Combine release chances with W5 rollout losses.
 - [x] E29 Publish bilingual release-testing findings in repo with plots and limitations.
+
+# Eighth sprint — W8 simulation gap and test matrix
+- [x] E30 Gap model and side-by-side rule; without a gap the simulated test equals W7.
+- [x] E31 Effect of a site-wide bias and of undetectable failures on release chances.
+- [x] E32 Side-by-side, real-robot and combined plans, with W5 rollout losses.
+- [x] E33 Publish test matrix and bilingual findings in repo with plots and limitations.

@@ -21,3 +21,6 @@ Recovery is a separate module that must equal ota.py when nothing fails, giving 
 
 # D008
 Release rules are computed exactly as well as simulated: binomial sums for T1 and T2, and a test-by-test recursion for T3. Expected losses use the exact release chances, so their only sampling error comes from the 100 rollout shifts. No prior mix of versions is assumed; results are reported per version.
+
+# D009
+The test matrix holds only numbers computed in W5–W8; untested pairs are marked, never estimated. Two measures are used because the defences act differently: chance of blocking for tests before release, share of loss avoided for gated rollout and dual systems. Grades: strong from 80%, partial from 20%, otherwise weak. These cut-offs are a chosen convention.

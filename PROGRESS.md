@@ -21,3 +21,6 @@ E22–E25 completed on a review branch; owner approved the design first. 54 scen
 
 # 2026-12-24 — W7
 E26–E29 completed on a review branch; owner approved the design first. 85 rule and version combinations, 10,000 simulated flows per version, plus 1,100 rollout shifts. Evidence: all simulated release rates agree with exact values within four standard errors, T1 equals the W5 rule, T3 matches a step-by-step reference, and gated losses match results/w5_trials.csv. Unexpected: the 0.15% version loses more in the gated rollout than the 0.2% one, because it reached the whole fleet in 70 of 100 shifts against 14. Earlier results and baseline.csv unchanged. Findings in FINDINGS_W7.md. Next W8 simulation-to-robot gap and test matrix.
+
+# 2026-12-24 — W8
+E30–E33 completed on a review branch; owner approved the design first. 360 gap, version and plan combinations, 10,000 simulated flows each. Evidence: no-gap results equal W7, all release rates agree with exact values within four standard errors, side-by-side risk stays below 5% at every site scale tested. No data on real gaps exist here; sizes are chosen, not measured. Earlier results and baseline.csv unchanged. This closes W5–W8. Findings and test matrix in FINDINGS_W8.md. Next W9 multi-robot management.
