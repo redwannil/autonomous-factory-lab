@@ -171,3 +171,17 @@ Hand check: on a 2 × 2 floor four robots of both vendors form one ring, each tw
 
 # E39 and E40 — Jobs and traffic
 E39: 20 robots, traffic shared, loads 50, 80 and 95% of W9's reference, splits 50/50, 60/40 and 70/30, closest-pair and nearest-robot rules. E40: closest pair, 80% load, 50/50, 10 to 60 robots, traffic shared or separate with 10-minute help, plus 2 and 30 minutes for shared jobs. Seeds 0–29. Completed share is drop-offs after warm-up over jobs arriving after warm-up, so it can slightly exceed 100%. Regenerate with `python3 interop_experiments.py`, about 3 minutes on four cores.
+
+# E42 — Reports and alarms
+Each robot reports every interval, starting at a random moment. Reports are correct and immediate, or lost: one by one with a fixed chance, or in outages of random length (exponential, mean 10, 60 or 300 seconds) that take the same average share of time.
+
+- Silence alarm: a number of reports in a row did not come. False when the robot was working all along.
+- Jam alarm: received reports show a travelling robot in the same cell for at least the threshold. Handling and idle robots report as such and are not counted. Real when the robot is in, or queued behind, a ring of both vendors at that moment. One robot raises one alarm until it moves or someone has come.
+
+Hand checks: 10% single losses, 60-second interval, two misses give 60 × 0.9 × 0.1 × 0.1 = 0.54 false alarms per robot-hour. On W10's 2 × 2 ring, robots want to move from tick 5, alarms come at 15 with a 10-tick threshold, help at 45, turns at 50 and 60, all jobs done at 66.
+
+# E43 — Silent robots
+1,000 robots; intervals 2, 10, 30, 60 s; losses 1, 5, 20%; 2, 3 or 5 misses. False alarms from 2 simulated hours and from the exact two-state formula; delays from 4,000 stops at random moments. The share of real alarms assumes 60 stops an hour, W1's failure rate, and uses the exact false alarm rate.
+
+# E44 — Jams
+W10's shared dispatch without shared traffic data, 80% load. Main grid: 40 robots, help after 2 minutes, 5% loss in 60-second outages, all intervals and thresholds of 20, 30, 60, 120 s that are not shorter than the interval. Then one change at a time: loss share and pattern (threshold 60 s, intervals 10 and 60 s), 20, 30 and 60 robots (interval 10 s), and 10-minute help (interval 10 s). This is not the full cross of all settings. Interval 0 in the tables is W10, where a ring is known at the next 20-second check. Seeds 0–29. Regenerate with `python3 observe_experiments.py`, about 3 minutes on four cores.

@@ -30,3 +30,6 @@ Deadlocks are recorded and end the run, as approved. Because that stops almost e
 
 # D011
 Interoperability is split into two kinds of information, jobs and traffic, so that each can be valued alone. No real protocol or vendor is modelled or judged. A ring with robots of both vendors, which neither can clear without traffic data, waits for a person instead of ending the run as in W9; idle robots still make way for the other vendor, so the cost shown is that of deadlocks only.
+
+# D012
+A person sent to a jam alarm leaves once that ring is gone, and everyone else called to it leaves too; robots still standing are watched afresh. Letting people stay beside every queued robot made late detection look better than instant knowledge, because help was then always on site.

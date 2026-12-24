@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" role="img" aria-label="門檻太長，互卡就一直沒人處理 · Long thresholds leave jams standing">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">門檻太長，互卡就一直沒人處理 · Long thresholds leave jams standing</text>
+<text x="20" y="52">有互卡在等人的時間；列為停多久才發警報 · Time with a ring waiting; rows: threshold</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="380"/><text x="90.0" y="398" text-anchor="middle">0%</text>
+<line class="grid" x1="191.6" x2="191.6" y1="90" y2="380"/><text x="191.6" y="398" text-anchor="middle">10%</text>
+<line class="grid" x1="293.2" x2="293.2" y1="90" y2="380"/><text x="293.2" y="398" text-anchor="middle">20%</text>
+<line class="grid" x1="394.8" x2="394.8" y1="90" y2="380"/><text x="394.8" y="398" text-anchor="middle">30%</text>
+<line class="grid" x1="496.5" x2="496.5" y1="90" y2="380"/><text x="496.5" y="398" text-anchor="middle">40%</text>
+<line class="grid" x1="598.1" x2="598.1" y1="90" y2="380"/><text x="598.1" y="398" text-anchor="middle">50%</text>
+<line class="grid" x1="699.7" x2="699.7" y1="90" y2="380"/><text x="699.7" y="398" text-anchor="middle">60%</text>
+<text class="v" x="74" y="129" text-anchor="end">立刻知道</text>
+<text class="v" x="74" y="185" text-anchor="end">20 秒</text>
+<text class="v" x="74" y="241" text-anchor="end">30 秒</text>
+<text class="v" x="74" y="297" text-anchor="end">60 秒</text>
+<text class="v" x="74" y="353" text-anchor="end">120 秒</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">30 台 robots</text>
+<circle class="b" cx="176" cy="72" r="5"/><text x="187" y="76">40 台 robots</text>
+<circle class="a" cx="109.3" cy="105.0" r="4.5"><title>30 台 robots: 1.9</title></circle><text class="v" x="118.3" y="109.0" style="font-size:11px">1.9</text>
+<circle class="b" cx="158.1" cy="127.0" r="4.5"><title>40 台 robots: 6.7</title></circle><text class="v" x="167.1" y="131.0" style="font-size:11px">6.7</text>
+<circle class="a" cx="106.3" cy="161.0" r="4.5"><title>30 台 robots: 1.6</title></circle><text class="v" x="115.3" y="165.0" style="font-size:11px">1.6</text>
+<circle class="b" cx="182.5" cy="183.0" r="4.5"><title>40 台 robots: 9.1</title></circle><text class="v" x="191.5" y="187.0" style="font-size:11px">9.1</text>
+<circle class="a" cx="112.4" cy="217.0" r="4.5"><title>30 台 robots: 2.2</title></circle><text class="v" x="121.4" y="221.0" style="font-size:11px">2.2</text>
+<circle class="b" cx="192.1" cy="239.0" r="4.5"><title>40 台 robots: 10.05</title></circle><text class="v" x="201.1" y="243.0" style="font-size:11px">10.1</text>
+<circle class="a" cx="117.4" cy="273.0" r="4.5"><title>30 台 robots: 2.7</title></circle><text class="v" x="126.4" y="277.0" style="font-size:11px">2.7</text>
+<circle class="b" cx="294.8" cy="295.0" r="4.5"><title>40 台 robots: 20.15</title></circle><text class="v" x="303.8" y="299.0" style="font-size:11px">20.1</text>
+<circle class="a" cx="127.6" cy="329.0" r="4.5"><title>30 台 robots: 3.7</title></circle><text class="v" x="136.6" y="333.0" style="font-size:11px">3.7</text>
+<circle class="b" cx="611.8" cy="351.0" r="4.5"><title>40 台 robots: 51.35</title></circle><text class="v" x="620.8" y="355.0" style="font-size:11px">51.4</text>
+<text x="405.0" y="422" text-anchor="middle">占全班時間 · Share of the shift</text></svg>
