@@ -4,6 +4,7 @@ from random import Random
 from typing import NamedTuple
 
 from factory.charging import DOCKING, FULL_CHARGE, LOW, RUNTIME
+from factory.detour import ROUTES, around, cheapest
 from factory.fleet import (CHECK, HANDLE, SIZE, TICKS, WARMUP, closest, draw_job, rings, roads, routes,
                    travel)
 from factory.reliability import REPAIR
@@ -15,6 +16,8 @@ WALK = 2 * MINUTE     # a person's way to the robot
 MOVE = 1 * MINUTE     # taking a failed robot off the floor
 POOL = 50             # jobs always waiting, as in W9
 CLEAR = ("on_site", "move_first")
+QUEUE = 5             # extra moves that a standing robot counts for on route "queues"
+CAUSES = ("not_noticed", "at_destination", "no_way_round", "other")
 USES = ("working", "blocked", "to_charger", "charging", "charger_queue", "returning",
         "waiting_for_staff", "in_repair")
 
@@ -33,15 +36,20 @@ def doors(size=SIZE):
 
 
 def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *, failure=FAILURE,
-                   handling=HANDLE,
-                   repair=REPAIR, walk=WALK, runtime=RUNTIME, ticks=TICKS, warmup=WARMUP, size=SIZE,
-                   trace=None, levels=None):
+                   handling=HANDLE, repair=REPAIR, walk=WALK, runtime=RUNTIME, route="fixed",
+                   queue=QUEUE, ticks=TICKS, warmup=WARMUP, size=SIZE, trace=None, levels=None,
+                   causes=None):
     """staff=None: nothing fails. chargers=None: batteries last for ever. Both None is W9.
 
     A robot goes to charge when it finishes a job at LOW or below. Rings of blocked robots are
     released as in W9. handling and walk are in ticks, repair and runtime in minutes.
+
+    route "fixed" is W12: robots never go round anything. "around" avoids cells where a robot is
+    known to have failed. "queues" also counts a standing robot as queue extra moves, and plans
+    again when such a failure appears or ends and after every CHECK ticks of standing still.
+    causes, a dictionary, collects blocked robot-ticks by CAUSES.
     """
-    if (clear not in CLEAR or not 0 < robots <= size * size or not 0 <= warmup < ticks
+    if (clear not in CLEAR or route not in ROUTES or queue < 0 or not 0 < robots <= size * size or not 0 <= warmup < ticks
             or min(handling, repair, walk, runtime) < 1
             or (staff is not None and staff < 1) or (chargers is not None and chargers < 1)):
         raise ValueError("Check fleet, staff, chargers and clearing")
@@ -58,14 +66,14 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
         for r in range(robots):
             drain[r] = battery.uniform(.9, 1.1) / (runtime * MINUTE)
             work, charge = (1 - LOW) / drain[r], (DOCKING + (1 - LOW) * FULL_CHARGE) * MINUTE
-            queue = max(0., robots * charge / chargers - work - charge)
-            at = battery.random() * (work + queue + charge)
+            line = max(0., robots * charge / chargers - work - charge)
+            at = battery.random() * (work + line + charge)
             if levels is not None:
                 level[r] = levels[r]
             elif at < work:
                 level[r] = 1 - at * drain[r]
             else:
-                level[r] = min(1., LOW + max(0., at - work - queue - DOCKING * MINUTE) / (FULL_CHARGE * MINUTE))
+                level[r] = min(1., LOW + max(0., at - work - line - DOCKING * MINUTE) / (FULL_CHARGE * MINUTE))
                 outside.append(r)
     state = ["idle"] * robots
     owner = {c: r for r, c in enumerate(position)}
@@ -83,6 +91,8 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
     charger_queue, free_chargers = deque(), chargers or 0
     repair_queue, free_staff = deque(), staff or 0
     entering = {g: deque() for g in gates}
+    failed_at = frozenset()                              # cells of failed robots that are known
+    plans = {}                                           # robot: (goal, failed_at, {cell: next})
     since = [0] * robots                                 # tick the current state began
     used = dict.fromkeys(USES, 0)
     use = {"idle": "working", "travel": "working", "handle": "working", "out": "to_charger",
@@ -121,7 +131,41 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
             become(r, "handle", now)
             later(r, now + handling)
 
+    def ahead(r, goal):
+        """Cells that the robot would go to next, best first."""
+        cell = position[r]
+        if route == "fixed" or route == "around" and not failed_at:
+            return routes(goal, size)[1][cell]
+        if route == "around":
+            return around(goal, failed_at, size)[cell]
+        plan = plans.get(r)
+        if (plan is None or plan[0] != goal or plan[1] is not failed_at or cell not in plan[2]
+                or patience[r] and patience[r] % CHECK == 0):
+            slow = {c for c, q in owner.items() if patience[q] or q not in target}
+            path = cheapest(cell, goal, failed_at, slow, queue, size)
+            if path is None:
+                return routes(goal, size)[1][cell]
+            plan = plans[r] = goal, failed_at, dict(zip(path, path[1:]))
+        return (plan[2][cell],)
+
+    def cause(r):
+        """Why the robot stands: follow the robots in front of it to the first that is not waiting."""
+        seen = set()
+        while r in target and r not in seen:
+            seen.add(r)
+            goal, cell = target[r], ahead(r, target[r])[0]
+            if cell not in owner:
+                return "other"                           # lost a free cell to another robot
+            r = owner[cell]
+        if r in target or state[r] not in ("failed", "walk", "clear", "repair"):
+            return "other"
+        if cell not in failed_at:
+            return "not_noticed"
+        return "at_destination" if cell == goal else "no_way_round"
+
     def leave(r):
+        nonlocal failed_at
+        failed_at -= {position[r]}
         del owner[position[r]]
         position[r] = None
 
@@ -150,7 +194,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
             idle[r] = position[r]
 
     def step_ends(r, now):
-        nonlocal done, free_staff, staff_busy, free_chargers
+        nonlocal done, free_staff, staff_busy, free_chargers, failed_at
         if state[r] == "handle":
             if loaded[r]:
                 loaded[r], task[r] = False, None
@@ -161,6 +205,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
                 start_travel(r, task[r][1], now)
         elif state[r] == "failed":                       # noticed
             repair_queue.append(r)
+            failed_at |= {position[r]}
         elif state[r] == "walk":                         # someone has arrived
             if clear == "on_site":
                 become(r, "repair", now)
@@ -180,6 +225,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
                 become(r, "enter", now)
                 entering[exit_gate[r]].append(r)
             else:
+                failed_at -= {position[r]}
                 become(r, "handle", now)
                 later(r, now + handling)
         else:                                            # charged
@@ -227,7 +273,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
                 claims[cell] = r
 
         for r, goal in target.items():
-            for cell in routes(goal, size)[1][position[r]]:
+            for cell in ahead(r, goal):
                 if cell not in owner:                    # longest-blocked robot goes first
                     claim(r, cell)
                     break
@@ -237,9 +283,14 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
         steps = {r: c for c, r in claims.items()}
         waiters = [r for r in target if r not in steps]
         if waiters and now % CHECK == 0:
-            wants = {r: routes(goal, size)[1][position[r]] for r, goal in target.items()}
+            wants = {r: ahead(r, goal) for r, goal in target.items()}
             for ring in rings(wants, owner):
                 steps |= ring
+        if causes is not None and now >= warmup:
+            for r in waiters:
+                if r not in steps:
+                    why = cause(r)
+                    causes[why] = causes.get(why, 0) + 1
         for r in waiters:
             if r not in steps:
                 patience[r] += 1

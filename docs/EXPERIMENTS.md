@@ -206,3 +206,13 @@ Base: W12 with 60 robots. One change at a time: failure rate × 0.5 and × 2; re
 
 # E51 — One-command rerun
 `python3 reproduce.py` copies the programs to a temporary folder, removes each week's results from the copy, reruns it and compares every file byte by byte with `results/`. W8 reads the W5–W7 results, which by then are the rerun ones.
+
+# E54 — Going round
+W12's floor with three routes. Fixed is W12. Around takes a shortest route that enters no cell with a known failed robot, except the goal itself; where none exists it takes the usual one. Queues finds the cheapest path where each standing robot costs 5 extra moves, and plans again when a known failure appears or ends and after every 20 seconds of standing.
+
+Hand check on 4 × 4: from 1 to 10 the only shortest way is 1-5-9-10. With 5 closed it is 1-2-3-7-11-15-14-10, 4 moves longer, so a standing robot at 5 is avoided when it costs 5 and not when it costs 3.
+
+# E55 and E56 — Clearing first, and why robots wait
+40, 60 and 80 robots, one charger per 4, 0 to 2 staff, both ways of clearing, three routes, seeds 0–29. Rules fixed in the approved draft: "holds" if one person moving first is clearly better in all nine cases, "conditional" if in some, "overturned" if clearly worse in any. Pairs unclear with 30 seeds run with 100. The queue weight comes from seeds 1000–1009.
+
+Blocked time follows the robots in front to the first that is not waiting. If that one has failed, the cause is "not noticed" in the first 30 seconds, "at destination" if the robot right behind wants that very cell, and otherwise "no way round". Everything else is "other". Regenerate with `python3 -m experiments.w14_detour`, about 13 minutes on four cores.

@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-十二週模擬實驗的總結。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+十二週模擬實驗的總結，加上後續的繞路實驗（W14）。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-A summary of twelve weeks of simulation. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+A summary of twelve weeks of simulation and a follow-up on detours (W14). Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -19,7 +19,8 @@ A summary of twelve weeks of simulation. Every input is a chosen, synthetic assu
 
 ### 3. 故障的代價是拖累別人 · A failure costs what it holds up
 - 60 台機器人原地修理時，機器人只有約 0.7% 的時間故障或維修，產量卻少了約 25%，因為故障車擋住道路。With on-site repair, 60 robots are out of work about 0.7% of the time, yet output falls about 25%, because failed robots block the road. ([W12](docs/findings/W12-production-readiness.md))
-- 先把故障車移開、只有 1 人，每小時完成 2,256 個任務，勝過 2 人原地修理的 1,990。One person clearing the road first delivers 2,256 jobs an hour against 1,990 for two repairing on site. ([W12](docs/findings/W12-production-readiness.md))
+- **先清路大約抵得上多一個人。** 機器人不會繞路時，1 人先移開故障車每小時完成 2,256 個任務，勝過 2 人原地修理的 1,990；機器人會避開故障車和塞車時，兩者打平。**Clearing the road first is worth about one extra person.** If robots never detour, one person moving failed robots first delivers 2,256 jobs an hour against 1,990 for two repairing on site; if they avoid failures and queues, the two tie. ([W12](docs/findings/W12-production-readiness.md), [W14](docs/findings/W14-detour.md))
+- 人數相同時，先清路在測過的 18 種比較中都較好。With equal staff, clearing first won all 18 comparisons. ([W14](docs/findings/W14-detour.md))
 
 ### 4. 測試通過不等於安全 · Passing tests is not safety
 - 「有問題才擋」的測試只跑 1,000 次，失敗率加倍的版本有 95% 會過關。A 1,000-test check that blocks only on evidence of harm passes 95% of versions that fail twice as often. ([W7](docs/findings/W07-release-testing.md))
@@ -34,9 +35,9 @@ A summary of twelve weeks of simulation. Every input is a chosen, synthetic assu
 
 ## 換個假設還成立嗎？· Do they survive other assumptions?
 
-W12 的三個結論，各用 10 種改變檢查：故障率、維修時間、到場時間、電量、裝卸時間，各往上和往下調一次，每次只改一項，各 30 班。判定標準在看到結果前就寫好。
+**W13：** W12 的三個結論，各用 10 種改變檢查，機器人都不繞路：故障率、維修時間、到場時間、電量、裝卸時間，各往上和往下調一次，每次只改一項，各 30 班。判定標準在看到結果前就寫好。
 
-Three W12 conclusions, checked against ten changes: failure rate, repair time, walking time, battery and handling time, each moved up and down, one at a time, 30 shifts each. The rules were fixed before the results were seen.
+**W13:** three W12 conclusions, checked against ten changes with robots that never detour: failure rate, repair time, walking time, battery and handling time, each moved up and down, one at a time, 30 shifts each. The rules were fixed before the results were seen.
 
 ![先清路 Clearing first](results/w13_clearing.svg)
 
@@ -46,9 +47,13 @@ Three W12 conclusions, checked against ten changes: failure rate, repair time, w
 | 故障少掉的產量，遠大於故障與維修的時間 Output lost far exceeds time out of work | **都成立 11/11** Holds | 產量少 15% 到 43%，時間只占 0.4% 到 1.2% Output −15% to −43% for 0.4% to 1.2% of time |
 | 台數過多時產量下降 Too many robots lower output | **都成立 11/11** Holds | 高峰多在 80 台，電量減半時在 100 台 Peak at 80 robots, or 100 with half the battery |
 
-**「都成立」只限這些改變。** 沒有測「機器人能繞開故障車」，而這可能是影響最大的假設；也沒有同時改變多個假設，或換另一種場地。W1–W11 的結論沒有做這項檢查。
+**W14：** 讓機器人繞路後，第一個結論不再全部成立。只避開故障車時仍成立；也避開塞車時，40、60、80 台都分不出高下。另外兩個結論沒有用繞路重測。
 
-**"Holds" covers only these changes.** Robots that plan around a failed one were not tested, and that may matter most. Nor were several changes at once, or another floor. W1–W11 were not checked this way.
+**「都成立」只限這些改變。** 沒有同時改變多個假設，也沒有換另一種場地。W1–W11 的結論沒有做這項檢查。
+
+**W14:** with detours the first conclusion no longer always holds. It survives when robots avoid only failed robots; when they also avoid queues, 40, 60 and 80 robots all show no clear difference. The other two were not repeated with detours.
+
+**"Holds" covers only these changes.** Several changes at once and other floors were not tested. W1–W11 were not checked this way.
 
 ## 量產評估沒算進去的事 · Left out of W12
 
@@ -73,18 +78,19 @@ Three W12 conclusions, checked against ten changes: failure rate, repair time, w
 | 兩家廠牌要共享什麼？ What should two vendors share? | [W10](docs/findings/W10-interoperability.md) |
 | 多久回報一次？ How often to report? | [W11](docs/findings/W11-observability.md) |
 | 接下來該加什麼？ What to add next? | [W12](docs/findings/W12-production-readiness.md) |
+| 機器人會繞路時呢？ What if robots can detour? | [W14](docs/findings/W14-detour.md) |
 
 ## 限制與外部回饋 · Limitations and feedback
 
 - 限制依「可能太樂觀、太悲觀、方向不明」整理在 [LIMITATIONS.md](docs/LIMITATIONS.md)。Limitations are sorted by likely direction there.
 - **外部回饋：尚無。** 截至 2026-12-24，沒有 issue、留言或已知的獨立重現。**External feedback: none.** No issues, comments or known independent reproductions as of 2026-12-24.
-- 最想知道的事：機器人能繞路時，結論 3 和 5 還剩多少？你的現場有哪個假設明顯不對？Most wanted: how much of conclusions 3 and 5 survives if robots can detour, and which assumption is clearly wrong where you work?
+- 最想知道的事：換成雙向道或更好的路線規劃，結論 3 和 5 還剩多少？你的現場有哪個假設明顯不對？Most wanted: how much of conclusions 3 and 5 survives on two-way roads or with better path planning, and which assumption is clearly wrong where you work?
 
 ## 自己重跑 · Reproduce
 
 需要 Python 3.11 以上，不用安裝套件。Python 3.11 or later, no packages.
 
     python3 reproduce.py w3     # 只跑一週 one week
-    python3 reproduce.py        # 全部，四核心約 22 分鐘 everything, about 22 minutes on four cores
+    python3 reproduce.py        # 全部，四核心約 35 分鐘 everything, about 35 minutes on four cores
 
 程式在暫存資料夾重跑，再逐檔和 `results/` 比對，不會改動專案。It reruns in a temporary folder and compares every file with `results/`; the project is not changed.

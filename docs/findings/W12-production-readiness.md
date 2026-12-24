@@ -26,7 +26,7 @@ Earlier limits on one floor: W9's traffic and dispatch, W1's failures and staff,
 | 100 | 2,174 | 1,586 | 1,633 | 1,768 | 2,026 |
 
 - **80 台左右到頂，之後越加越少。** 原地修理時更早走平：60 台加到 80 台，兩名人員下每小時只多 112 個任務，約 6%。**Output peaks near 80 robots, then falls.** With on-site repair it flattens earlier: going from 60 to 80 robots adds only 112 jobs an hour with two staff.
-- **先移開比多一個人有用。** 60 台時，1 人先移開（2,256）勝過 2 人原地修理（1,990）。**Clearing the road beats a second person**: at 60 robots, one person moving robots first does more than two repairing on site.
+- **先移開比多一個人有用（只在機器人不避塞車時；[W14](W14-detour.md) 重測後變成打平）。** 60 台時，1 人先移開（2,256）勝過 2 人原地修理（1,990）。**Clearing the road beats a second person** (only while robots ignore traffic; a tie otherwise, see W14): at 60 robots, one person moving robots first does more than two repairing on site.
 
 ![時間去向 Where time goes](../../results/w12_time.svg)
 
@@ -99,7 +99,7 @@ Earlier limits on one floor: W9's traffic and dispatch, W1's failures and staff,
 ## 限制 · Limitations
 
 - 所有數字只適用於這個 20×20 單行道場地、兩個出入口與這些假設。The figures hold only for this 20 × 20 one-way floor, its two doors and these assumptions.
-- 其他機器人不會事先繞開故障車。能繞路時，原地修理的損失會小得多。Robots do not plan around a failed one; if they could, on-site repair would lose much less.
+- 其他機器人不會事先繞開故障車。能繞路時，原地修理的損失會變小，見 [W14](W14-detour.md)。Robots do not plan around a failed one; W14 shows that on-site repair loses less when they do.
 - 維運人員不擋路、不休息，走到任何地方都是 2 分鐘。Staff never block roads or rest and always walk 2 minutes.
 - 人員在場內把機器人移開一定成功，且只需 1 分鐘。Moving a robot always works and takes 1 minute.
 - 不含 OTA、兩家廠牌、回報遺失與誤報。No updates, second vendor, lost reports or false alarms.

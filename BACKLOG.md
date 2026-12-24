@@ -85,6 +85,13 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E53 Bilingual report; tests check its main figures against the results.
 
 # Open questions
-- [ ] Let robots plan around a blocked cell and repeat W12: the untested assumption most likely to change conclusions.
+- [x] Let robots plan around a blocked cell and repeat W12: the untested assumption most likely to change conclusions. Done in W14.
+- [ ] A second floor with two-way roads, and an established multi-robot path planner for comparison.
 - [ ] Failures and lost links that hit many robots at once.
 - [ ] First independent reproduction and outside comments on the assumptions.
+
+# Follow-up — W14 detours
+- [x] E54 Routes around failed robots and queues; without failures "around" equals W12.
+- [x] E55 Retest one person clearing first against two on site for three routes and fleet sizes.
+- [x] E56 Split blocked time by cause.
+- [x] E57 Bilingual findings; correct the report, W12 and the limitations.

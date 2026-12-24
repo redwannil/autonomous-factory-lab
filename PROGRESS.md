@@ -42,3 +42,6 @@ E50–E53 completed on a review branch; owner approved the design first. 11 assu
 
 # 2026-12-24 — Tidy-up
 At the owner's request, files moved into docs/, factory/, experiments/ and tests/; experiments now run as `python3 -m experiments.wNN_name`. No model, seed or result changed. reliability.py, baseline.csv, cli.py, calculator.html and reproduce.py stay at the top level, so the commands in AGENTS.md still work. Old names are mapped in docs/README.md. Evidence: all 123 tests are found by `python3 -m unittest`, and `python3 reproduce.py` gives identical files.
+
+# 2026-12-24 — W14 follow-up
+E54–E57 completed on a review branch; owner approved the design first. 45 scenarios, seeds 0–29, and seeds 30–99 for the three unclear pairs = 1,770 shifts, plus 150 for tuning on seeds 1000–1009. Result: conditional. One person clearing first beats two on site with fixed routes and simple detours, and ties when robots also avoid queues. With equal staff clearing first won all 18 comparisons. Report, W12 findings and limitations corrected. Evidence: all 450 fixed-route shifts equal W12's, two separate planners agree on 400 random cases, blocked time by cause adds up exactly. baseline.csv unchanged. Findings in docs/findings/W14-detour.md.

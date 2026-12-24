@@ -39,3 +39,6 @@ No prices. W12 reports jobs gained per added robot, person or charger, so any re
 
 # D014
 The rules for "holds", "unclear" and "no" in W13 were written into robustness_experiments.py before any result was seen. Only W12's conclusions were checked, since they combine the earlier limits. The report says so, and says that external feedback is absent rather than leaving it out.
+
+# D015
+W14 weakened a published conclusion: one person clearing the road first beats two repairing on site only while robots ignore traffic. W12's figures stay, with a note at the claim, and the report now says "worth about one extra person". The weight of a queue was tuned in favour of on-site repair, on seeds used nowhere else, so that the test is strict.

@@ -96,6 +96,14 @@ class ReportTest(unittest.TestCase):
         self.assertEqual({r["change"]: r["best_size"] for r in table if r["best_size"] != "80"},
                          {"battery 240 min": "100"})
 
+    def test_detours(self):
+        table = rows("w14_verdicts")
+        one_two = {(r["route"], r["first_better"]) for r in table if r["comparison"].startswith("one")}
+        self.assertEqual(one_two, {("fixed", "yes"), ("around", "yes"), ("queues", "unclear")})
+        same_staff = [r["first_better"] for r in table if not r["comparison"].startswith("one")]
+        self.assertEqual(same_staff, ["yes"] * 18)
+        self.says("在測過的 18 種比較中都較好", "40、60、80 台都分不出高下")
+
     def test_base_case_is_w12(self):
         for robots, staff, clear in (("60", "1", "move_first"), ("60", "2", "on_site"),
                                      ("100", "2", "move_first")):

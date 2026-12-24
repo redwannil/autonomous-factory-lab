@@ -32,11 +32,12 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W11 | [觀測 Observability](docs/findings/W11-observability.md) | `python3 -m experiments.w11_observe` |
 | W12 | [量產評估 Production readiness](docs/findings/W12-production-readiness.md) | `python3 -m experiments.w12_plant` |
 | W13 | [總結與耐用度檢查 Report and robustness](REPORT.md) | `python3 -m experiments.w13_robustness` |
+| W14 | [繞路 Detours](docs/findings/W14-detour.md) | `python3 -m experiments.w14_detour` |
 
 ## 重跑並比對 · Reproduce and compare
 
     python3 reproduce.py w3     # 一週 one week
-    python3 reproduce.py        # 全部，四核心約 22 分鐘 everything, about 22 minutes on four cores
+    python3 reproduce.py        # 全部，四核心約 35 分鐘 everything, about 35 minutes on four cores
 
 結果相同或不同都歡迎開 issue，假設和你的現場不同也是。Please open an issue whether or not it matches, or if an assumption differs from your site.
 
