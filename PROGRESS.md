@@ -18,3 +18,6 @@ E18–E21 completed on a review branch; owner approved the design first. 25 scen
 
 # 2026-12-24 — W6
 E22–E25 completed on a review branch; owner approved the design first. 54 scenarios × seeds 0–99 = 5,400 shifts in results/w6_shifts.csv. Without faults R1 equals W5 exactly. Fixed a latent double-count in ota.py found by that comparison; W5 results regenerate unchanged. Evidence: hand-checked failed install, failed rollback and lost link cases. R2 beats R1 clearly under severe faults except for the bad version; R3's advantage over R2 is not established for the worse version under combined faults. Findings in FINDINGS_W6.md. Next W7 regression test size.
+
+# 2026-12-24 — W7
+E26–E29 completed on a review branch; owner approved the design first. 85 rule and version combinations, 10,000 simulated flows per version, plus 1,100 rollout shifts. Evidence: all simulated release rates agree with exact values within four standard errors, T1 equals the W5 rule, T3 matches a step-by-step reference, and gated losses match results/w5_trials.csv. Unexpected: the 0.15% version loses more in the gated rollout than the 0.2% one, because it reached the whole fleet in 70 of 100 shifts against 14. Earlier results and baseline.csv unchanged. Findings in FINDINGS_W7.md. Next W8 simulation-to-robot gap and test matrix.

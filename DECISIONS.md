@@ -18,3 +18,6 @@ The OTA model extends W1 rather than starting afresh, and must reproduce it exac
 
 # D007
 Recovery is a separate module that must equal ota.py when nothing fails, giving two independent implementations to check against each other. That comparison exposed a latent ota.py defect: a robot whose install was cancelled while it queued for repair could be counted twice. It is fixed and tested; none of the 1,200 published W5 shifts that could roll back triggered it, and W5 results are unchanged.
+
+# D008
+Release rules are computed exactly as well as simulated: binomial sums for T1 and T2, and a test-by-test recursion for T3. Expected losses use the exact release chances, so their only sampling error comes from the 100 rollout shifts. No prior mix of versions is assumed; results are reported per version.

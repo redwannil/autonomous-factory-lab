@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 492" role="img" aria-label="測太少時，T2 會擋下好的版本 · Short T2 tests block a good version">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">測太少時，T2 會擋下好的版本 · Short T2 tests block a good version</text>
+<text x="20" y="52">相同（0.1%）被放行的機率，越高越好 · Chance of releasing an equal version, higher is better</text>
+<line class="grid" x1="118.6" x2="118.6" y1="90" y2="436"/><text x="118.6" y="454" text-anchor="middle">1,000</text>
+<line class="grid" x1="255.3" x2="255.3" y1="90" y2="436"/><text x="255.3" y="454" text-anchor="middle">3,000</text>
+<line class="grid" x1="405.0" x2="405.0" y1="90" y2="436"/><text x="405.0" y="454" text-anchor="middle">10,000</text>
+<line class="grid" x1="541.6" x2="541.6" y1="90" y2="436"/><text x="541.6" y="454" text-anchor="middle">30,000</text>
+<line class="grid" x1="691.4" x2="691.4" y1="90" y2="436"/><text x="691.4" y="454" text-anchor="middle">100,000</text>
+<text class="v" x="74" y="129" text-anchor="end">100%</text>
+<text class="v" x="74" y="185" text-anchor="end">80%</text>
+<text class="v" x="74" y="241" text-anchor="end">60%</text>
+<text class="v" x="74" y="297" text-anchor="end">40%</text>
+<text class="v" x="74" y="353" text-anchor="end">20%</text>
+<text class="v" x="74" y="409" text-anchor="end">0%</text>
+<line class="grid" x1="90" x2="720" y1="124.0" y2="124.0"/>
+<line class="grid" x1="90" x2="720" y1="180.0" y2="180.0"/>
+<line class="grid" x1="90" x2="720" y1="236.0" y2="236.0"/>
+<line class="grid" x1="90" x2="720" y1="292.0" y2="292.0"/>
+<line class="grid" x1="90" x2="720" y1="348.0" y2="348.0"/>
+<line class="grid" x1="90" x2="720" y1="404.0" y2="404.0"/>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">T1 有問題才擋</text>
+<circle class="b" cx="226" cy="72" r="5"/><text x="237" y="76">T2 證明沒問題才放</text>
+<circle class="c" cx="426" cy="72" r="5"/><text x="437" y="76">T3 邊測邊判斷（平均次數）</text>
+<path class="line la" d="M118.6,125.0L255.3,125.1L341.5,126.5L405.0,126.0L491.2,126.3L541.6,126.7L627.8,126.2L691.4,126.4"/>
+<circle class="a ring" cx="118.6" cy="125.0" r="5"><title>T1, 1000: 99.6</title></circle>
+<circle class="a ring" cx="255.3" cy="125.1" r="5"><title>T1, 3000: 99.6</title></circle>
+<circle class="a ring" cx="341.5" cy="126.5" r="5"><title>T1, 6000: 99.1</title></circle>
+<circle class="a ring" cx="405.0" cy="126.0" r="5"><title>T1, 10000: 99.3</title></circle>
+<circle class="a ring" cx="491.2" cy="126.3" r="5"><title>T1, 20000: 99.2</title></circle>
+<circle class="a ring" cx="541.6" cy="126.7" r="5"><title>T1, 30000: 99.0</title></circle>
+<circle class="a ring" cx="627.8" cy="126.2" r="5"><title>T1, 60000: 99.2</title></circle>
+<circle class="a ring" cx="691.4" cy="126.4" r="5"><title>T1, 100000: 99.1</title></circle>
+<path class="line lb" d="M118.6,404.0L255.3,348.3L341.5,234.2L405.0,182.3L491.2,130.1L541.6,124.4L627.8,124.0L691.4,124.0"/>
+<circle class="b ring" cx="118.6" cy="404.0" r="5"><title>T2, 1000: 0.0</title></circle>
+<circle class="b ring" cx="255.3" cy="348.3" r="5"><title>T2, 3000: 19.9</title></circle>
+<circle class="b ring" cx="341.5" cy="234.2" r="5"><title>T2, 6000: 60.6</title></circle>
+<circle class="b ring" cx="405.0" cy="182.3" r="5"><title>T2, 10000: 79.2</title></circle>
+<circle class="b ring" cx="491.2" cy="130.1" r="5"><title>T2, 20000: 97.8</title></circle>
+<circle class="b ring" cx="541.6" cy="124.4" r="5"><title>T2, 30000: 99.8</title></circle>
+<circle class="b ring" cx="627.8" cy="124.0" r="5"><title>T2, 60000: 100.0</title></circle>
+<circle class="b ring" cx="691.4" cy="124.0" r="5"><title>T2, 100000: 100.0</title></circle>
+<circle class="c ring" cx="398.8" cy="126.2" r="7"><title>T3, 9515: 99.2</title></circle>
+<text x="405.0" y="478" text-anchor="middle">測試次數（對數軸）· Tests (log scale)</text></svg>

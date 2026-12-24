@@ -36,3 +36,9 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E23 Three designs × three versions × three fault levels, 100 shifts each.
 - [x] E24 One severe fault at a time.
 - [x] E25 Publish bilingual recovery findings in repo with plots and limitations.
+
+# Seventh sprint — W7 release testing
+- [x] E26 Three release rules with exact formulas; T1 equals the W5 stop rule.
+- [x] E27 Release curves for eight test lengths, a sequential rule and five versions.
+- [x] E28 Combine release chances with W5 rollout losses.
+- [x] E29 Publish bilingual release-testing findings in repo with plots and limitations.

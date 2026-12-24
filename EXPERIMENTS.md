@@ -112,3 +112,19 @@ Hand check, R2, one robot, one worker, every rollback fails, old version never f
 
 # E23 and E24 — Fault levels and single faults
 Install failure, rollback failure, offline share: none 0/0/0; normal 1%/1%/5%; severe 5%/5%/20%. E24 applies one severe fault at a time. Seeds 0–99. Designs are compared on same-seed shifts; margins are 95% intervals of the mean difference (normal approximation). R3 equals R2 whenever no link is lost. Regenerate with `python3 recovery_experiments.py` (about 75 seconds on four cores).
+
+# E26 — Release rules
+Tests are independent and fail at the version's field rate. The old rate, 0.1%, is known. The rate that must not be released is 0.2%.
+
+- T1: release unless the failures would have a probability below 1% at the old rate. Same rule as W5's stop check.
+- T2: release only if so few failures would have a probability below 5% at 0.2%. With fewer than 1,498 tests no result can qualify, so everything is blocked.
+- T3: Wald's sequential test of 0.1% against 0.2%, with target risks of 1% for blocking the old rate and 5% for releasing 0.2%. Undecided after 100,000 tests means blocked.
+
+Thresholds use the Poisson distribution, as in W5; exact release chances use the binomial.
+
+Hand check for T3: each failure adds ln 2 = 0.6931, each success subtracts 0.0010015. Block at ln(0.95/0.01) = 4.554, release at ln(0.05/0.99) = −2.986. Seven failures in a row block (4.852). No failures release after 2.98568 / 0.0010015 = 2,981.2, so 2,982 tests. One failure on the first test needs 3,673.3 successes after it, so release comes at test 3,675.
+
+# E27 and E28 — Release curves and combined loss
+Test lengths 1,000 to 100,000; versions 0.05%, 0.1%, 0.15%, 0.2% and 0.5%. 10,000 simulated flows per version, seeds 0–9,999; all rules judge the same flow. T3's exact release chance and mean length come from stepping the probability of each failure count through every test.
+
+Expected change = exact release chance × mean change in the W5 shift, for the gated rollout (30, 100, all, 120 minutes) and for updating everyone at once, seeds 0–99. A blocked version changes nothing. Regenerate with `python3 regression_experiments.py`.
