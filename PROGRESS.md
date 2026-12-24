@@ -39,3 +39,6 @@ E46–E49 completed on a review branch; owner approved the design first. 124 sce
 
 # 2026-12-24 — W13
 E50–E53 completed on a review branch; owner approved the design first. 11 assumption sets × 8 cases × seeds 0–29 = 2,640 shifts. All three W12 conclusions held in every set; the best fleet size moved from 80 to 100 robots with half the battery. plant.py gained optional handling, repair, walk and battery arguments; W12 regenerates identically. Evidence: `python3 reproduce.py` reran W1–W13 in 22 minutes on four cores with all 71 files and baseline.csv identical; tests check the report's main figures against the results. No external feedback or independent reproduction exists yet (no issues or comments on 2026-12-24). This completes the 90-day plan's experiments. Open questions are in BACKLOG.md.
+
+# 2026-12-24 — Tidy-up
+At the owner's request, files moved into docs/, factory/, experiments/ and tests/; experiments now run as `python3 -m experiments.wNN_name`. No model, seed or result changed. reliability.py, baseline.csv, cli.py, calculator.html and reproduce.py stay at the top level, so the commands in AGENTS.md still work. Old names are mapped in docs/README.md. Evidence: all 123 tests are found by `python3 -m unittest`, and `python3 reproduce.py` gives identical files.
