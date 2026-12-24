@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" role="img" aria-label="測不到的問題，要靠實機與分批更新 · Hidden faults need real robots and a gate">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">測不到的問題，要靠實機與分批更新 · Hidden faults need real robots and a gate</text>
+<text x="20" y="52">新問題完全測不到時的預期損失，之後分批更新 · Expected loss, all extra faults missed, gated rollout</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="380"/><text x="90.0" y="398" text-anchor="middle">0</text>
+<line class="grid" x1="188.4" x2="188.4" y1="90" y2="380"/><text x="188.4" y="398" text-anchor="middle">5</text>
+<line class="grid" x1="286.9" x2="286.9" y1="90" y2="380"/><text x="286.9" y="398" text-anchor="middle">10</text>
+<line class="grid" x1="385.3" x2="385.3" y1="90" y2="380"/><text x="385.3" y="398" text-anchor="middle">15</text>
+<line class="grid" x1="483.8" x2="483.8" y1="90" y2="380"/><text x="483.8" y="398" text-anchor="middle">20</text>
+<line class="grid" x1="582.2" x2="582.2" y1="90" y2="380"/><text x="582.2" y="398" text-anchor="middle">25</text>
+<line class="grid" x1="680.6" x2="680.6" y1="90" y2="380"/><text x="680.6" y="398" text-anchor="middle">30</text>
+<text class="v" x="74" y="129" text-anchor="end">不測試</text>
+<text class="v" x="74" y="185" text-anchor="end">模擬</text>
+<text class="v" x="74" y="241" text-anchor="end">並排 6 萬</text>
+<text class="v" x="74" y="297" text-anchor="end">+實機 3 千</text>
+<text class="v" x="74" y="353" text-anchor="end">+實機 1 萬</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">難判斷 · borderline</text>
+<circle class="b" cx="196" cy="72" r="5"/><text x="207" y="76">稍差 · worse</text>
+<circle class="c" cx="366" cy="72" r="5"/><text x="377" y="76">很差 · bad</text>
+<circle class="a" cx="646.9" cy="105.0" r="4.5"><title>難判斷 · borderline: 28.287</title></circle><text class="v" x="655.9" y="109.0" style="font-size:11px">28.3</text>
+<circle class="b" cx="352.5" cy="119.7" r="4.5"><title>稍差 · worse: 13.334</title></circle><text class="v" x="361.5" y="123.7" style="font-size:11px">13.3</text>
+<circle class="c" cx="164.0" cy="134.3" r="4.5"><title>很差 · bad: 3.761</title></circle><text class="v" x="173.0" y="138.3" style="font-size:11px">3.8</text>
+<circle class="a" cx="634.8" cy="161.0" r="4.5"><title>難判斷 · borderline: 27.670343399999997</title></circle><text class="v" x="643.8" y="165.0" style="font-size:11px">27.7</text>
+<circle class="b" cx="346.8" cy="175.7" r="4.5"><title>稍差 · worse: 13.0433188</title></circle><text class="v" x="355.8" y="179.7" style="font-size:11px">13.0</text>
+<circle class="c" cx="162.4" cy="190.3" r="4.5"><title>很差 · bad: 3.6790101999999996</title></circle><text class="v" x="171.4" y="194.3" style="font-size:11px">3.7</text>
+<circle class="a" cx="633.0" cy="217.0" r="4.5"><title>難判斷 · borderline: 27.5826537</title></circle><text class="v" x="642.0" y="221.0" style="font-size:11px">27.6</text>
+<circle class="b" cx="346.0" cy="231.7" r="4.5"><title>稍差 · worse: 13.0019834</title></circle><text class="v" x="355.0" y="235.7" style="font-size:11px">13.0</text>
+<circle class="c" cx="162.2" cy="246.3" r="4.5"><title>很差 · bad: 3.6673511000000003</title></circle><text class="v" x="171.2" y="250.3" style="font-size:11px">3.7</text>
+<circle class="a" cx="612.9" cy="273.0" r="4.5"><title>難判斷 · borderline: 26.561493000000002</title></circle><text class="v" x="621.9" y="277.0" style="font-size:11px">26.6</text>
+<circle class="b" cx="307.6" cy="287.7" r="4.5"><title>稍差 · worse: 11.053886</title></circle><text class="v" x="316.6" y="291.7" style="font-size:11px">11.1</text>
+<circle class="c" cx="92.7" cy="302.3" r="4.5"><title>很差 · bad: 0.1365243</title></circle><text class="v" x="101.7" y="306.3" style="font-size:11px">0.1</text>
+<circle class="a" cx="536.5" cy="329.0" r="4.5"><title>難判斷 · borderline: 22.680516600000004</title></circle><text class="v" x="545.5" y="333.0" style="font-size:11px">22.7</text>
+<circle class="b" cx="187.9" cy="343.7" r="4.5"><title>稍差 · worse: 4.973582</title></circle><text class="v" x="196.9" y="347.7" style="font-size:11px">5.0</text>
+<circle class="c" cx="90.0" cy="358.3" r="4.5"><title>很差 · bad: 0.0</title></circle><text class="v" x="99.0" y="362.3" style="font-size:11px">0.0</text>
+<text x="405.0" y="422" text-anchor="middle">預期損失（千次）· Expected loss (thousand)</text></svg>

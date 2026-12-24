@@ -1,0 +1,41 @@
+risk,defence,reduction_pct,grade
+bad,sim,100.0,strong
+bad,side60000,100.0,strong
+bad,real3000,96.3,strong
+bad,gated,99.5,strong
+bad,dual,4.5,weak
+worse,sim,95.7,strong
+worse,side60000,95.7,strong
+worse,real3000,15.3,weak
+worse,gated,95.6,strong
+worse,dual,7.2,weak
+borderline,sim,52.4,partial
+borderline,side60000,50.6,partial
+borderline,real3000,4.0,weak
+borderline,gated,83.5,strong
+borderline,dual,,untested
+"scale0.5, worse",sim,2.2,weak
+"scale0.5, worse",side60000,96.0,strong
+"scale0.5, worse",real3000,15.3,weak
+"scale0.5, worse",gated,95.6,strong
+"scale0.5, worse",dual,,untested
+"missed100, worse",sim,2.2,weak
+"missed100, worse",side60000,2.5,weak
+"missed100, worse",real3000,15.3,weak
+"missed100, worse",gated,95.6,strong
+"missed100, worse",dual,,untested
+"install fault, worse",sim,,untested
+"install fault, worse",side60000,,untested
+"install fault, worse",real3000,,untested
+"install fault, worse",gated,,untested
+"install fault, worse",dual,88.6,strong
+"rollback fault, worse",sim,,untested
+"rollback fault, worse",side60000,,untested
+"rollback fault, worse",real3000,,untested
+"rollback fault, worse",gated,,untested
+"rollback fault, worse",dual,-1.2,weak
+"offline fault, worse",sim,,untested
+"offline fault, worse",side60000,,untested
+"offline fault, worse",real3000,,untested
+"offline fault, worse",gated,,untested
+"offline fault, worse",dual,5.2,weak

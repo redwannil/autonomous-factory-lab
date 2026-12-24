@@ -128,3 +128,16 @@ Hand check for T3: each failure adds ln 2 = 0.6931, each success subtracts 0.001
 Test lengths 1,000 to 100,000; versions 0.05%, 0.1%, 0.15%, 0.2% and 0.5%. 10,000 simulated flows per version, seeds 0–9,999; all rules judge the same flow. T3's exact release chance and mean length come from stepping the probability of each failure count through every test.
 
 Expected change = exact release chance × mean change in the W5 shift, for the gated rollout (30, 100, all, 120 minutes) and for updating everyone at once, seeds 0–99. A blocked version changes nothing. Regenerate with `python3 regression_experiments.py`.
+
+# E30 — Simulation gap
+- G1, bias: every version fails at the test site at `scale` times its field rate; 0.5, 0.75, 1, 1.5, 2.
+- G2, missed: a share of the failures a new version adds over the old 0.1% never appears in testing; 0, 50, 90, 100%. Better and equal versions add none, so G2 leaves them unchanged.
+
+Simulated test: W7's T2 with 20,000 tests, which compares with the known field rate of the old version. Real-robot test: W7's T1 with 1,000, 3,000 or 10,000 tests at the field rate.
+
+Side by side: equal numbers of old and new tests at the same site, 20,000 or 60,000 each. If the new rate is twice the old, each failure belongs to the new version with probability 2/3 whatever the site scale. Release only if so few new failures would have a probability below 5%. Hand check: with 5 failures in total, at most 1 new failure passes, (1 + 10)/243 = 4.5%.
+
+# E31 to E33 — Release chances, plans and matrix
+Eight gap settings (none, four G1, three G2), five versions, nine plans, 10,000 flows each, seeds 0–9,999. Old, new and real-robot tests use separate random streams. Plans with two checks require both to pass. Simulated new-version flows without a gap are W7's own.
+
+Expected change = exact release chance × mean change in the W5 shift from results/w7_rollout.csv. Matrix: test cells show the chance of blocking; gated cells show 1 − gated loss / all-at-once loss; dual-system cells show 1 − R2 loss / R1 loss from results/w6_compare.csv, and for faults only the loss added by the severe fault. Regenerate with `python3 gap_experiments.py` after the W6 and W7 scripts.
