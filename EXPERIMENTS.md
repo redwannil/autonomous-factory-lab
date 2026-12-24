@@ -141,3 +141,19 @@ Side by side: equal numbers of old and new tests at the same site, 20,000 or 60,
 Eight gap settings (none, four G1, three G2), five versions, nine plans, 10,000 flows each, seeds 0–9,999. Old, new and real-robot tests use separate random streams. Plans with two checks require both to pass. Simulated new-version flows without a gap are W7's own.
 
 Expected change = exact release chance × mean change in the W5 shift from results/w7_rollout.csv. Matrix: test cells show the chance of blocking; gated cells show 1 − gated loss / all-at-once loss; dual-system cells show 1 − R2 loss / R1 loss from results/w6_compare.csv, and for faults only the loss added by the severe fault. Regenerate with `python3 gap_experiments.py` after the W6 and W7 scripts.
+
+# E34 — Many robots on one floor
+20 × 20 cells, one robot per cell. Even rows run right and odd rows left; even columns run up and odd columns down, so every cell can reach every other. One tick is 2 seconds, the time to cross a cell. Pickup and drop-off take 5 ticks each and block the cell. A run is 7,200 ticks (4 hours); the first 900 are not counted.
+
+- Jobs: pickup uniform over cells, drop-off uniform over the others. The same seed gives every rule the same jobs.
+- D1 sends the oldest job to a random idle robot, D2 to the nearest idle robot, D3 picks the closest pair of any waiting job and idle robot. Distance is along the one-way roads. Robots take no new job until the current one is done.
+- Traffic: a robot enters a cell only if it was empty when the tick began. Robots use shortest routes only, taking a free one where two are equal. The robot blocked longest goes first. Idle robots stay put and make way when asked, passing the request on if boxed in.
+- Deadlock: a set of robots in which each wants only cells held by others in the set. None can ever move again. Checked every 10 ticks.
+- Waits of jobs not yet picked up when the run ends count up to that moment, so overloaded waits are lower bounds.
+
+Hand check on a 4 × 4 floor: from cell 0, pickup at 3 takes 3 moves, drop at 7 takes 1, so a job arriving at tick 1 finishes at 1 + 3 + 5 + 1 + 5 = 15.
+
+# E35 and E36 — Load and fleet size
+Load: 20 robots at 50, 80, 95 and 110% of what random dispatch could just carry without traffic, 38.72 ticks per job from exact mean distances, or 929.7 jobs an hour. Run without traffic, with traffic and release, and with traffic stopping at the first deadlock.
+
+Fleet size: 5 to 150 robots with 50 jobs always waiting, with release and with stopping. Seeds 0–29 everywhere, 3,600 shifts in total. Regenerate with `python3 fleet_experiments.py`, about 3 minutes on four cores.
