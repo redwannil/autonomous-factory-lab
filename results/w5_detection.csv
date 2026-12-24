@@ -1,0 +1,7 @@
+first_batch,observe_min,version,seeds,stopped_pct,poisson_estimate_pct
+10,60,same,2000,0.25,0.34
+10,60,worse,2000,2.35,3.38
+10,60,bad,2000,31.3,35.28
+100,60,same,2000,0.5,0.88
+100,60,worse,2000,38.2,42.4
+100,60,bad,2000,99.95,99.98
