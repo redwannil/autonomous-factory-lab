@@ -56,3 +56,6 @@ E61–E62 completed. The owner asked for many scenarios and continuous work, so 
 E63–E64 completed. 2,900 runs with seeds 0–49 and 2,100 with seeds 0–299. On a normal site U4 to U7 update 1,000 robots without interrupting production as defined beforehand; only U7 also contains a bug that appears after 12 hours. With all scenarios none qualifies. The expected bias from updating whoever charges first was not found; the false stops came from an outdated nominal failure rate. Evidence: the side-by-side rule checked by hand, published runs reproduce, W15 and W16 rows unchanged. Findings in docs/findings/W17-update-strategies.md.
 
 From here on work runs in parallel at the owner's request: references, the dashboard, a second floor and an independent review of every week.
+
+# 2026-12-25 — Dashboard and references
+E65 completed: dashboard/index.html runs factory/site.py's model offline. Evidence: tests compare it with Python for every strategy, both systems and every scenario; 560 further random settings gave no difference. A single run is marked as such, and its hourly verdict can be "unclear" because hours are noisy. References for W1–W17 were added; all were seen only as search summaries.

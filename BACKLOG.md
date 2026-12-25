@@ -106,5 +106,5 @@ Question: how can 1,000 robots all get new software without interrupting product
 - [x] E62 All scenarios together against the sum of their separate effects.
 - [x] E63 Compare update strategies U1 to U7 against the three limits above.
 - [x] E64 Does updating at the next charge bias the first batch when old robots charge more often?
-- [ ] E65 Interactive offline dashboard with the same numbers as Python.
+- [x] E65 Interactive offline dashboard with the same numbers as Python.
 - [ ] E66 Bilingual report.

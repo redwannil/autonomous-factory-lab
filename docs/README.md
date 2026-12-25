@@ -8,6 +8,7 @@
 | 參考文獻 References | [W1–W8](references/W01-W08.md)、[W9–W17](references/W09-W17.md) |
 | 實驗設計與手算 Designs and hand checks | [EXPERIMENTS.md](EXPERIMENTS.md) |
 | 做過的決定 Decisions | [DECISIONS.md](DECISIONS.md) |
+| 互動式 Dashboard（下載後用瀏覽器開啟 open in a browser） | [dashboard/index.html](../dashboard/index.html) |
 | 試算器說明 Calculator guide | [CALCULATOR.md](CALCULATOR.md) |
 | 計畫、願景、指標 Roadmap, vision, scorecard | [project/](project) |
 | 進度與證據 Progress and evidence | [PROGRESS.md](../PROGRESS.md) |

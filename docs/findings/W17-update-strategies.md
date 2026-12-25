@@ -79,6 +79,10 @@ The guess was that old robots, with small batteries, charge and update first and
 - **真正的原因是比較標準過時。** 帳面失敗率是 0.10%，但這群機器人實際是 0.14%，超過 90% 的好版本因此被退掉。**The real cause is an outdated reference.** The nominal rate is 0.10% but this fleet really fails at 0.14%, and over 90% of good versions are rolled back for it.
 - 不知道實際失敗率時，和同時間的舊版機器人比（U6）最省事，但誤停率較高，8%。可能是最後一批更新時，剩下的舊版機器人多半電池較大、較年輕；這一點沒有另外驗證。When the real rate is unknown, comparing with robots still on the old version (U6) works, though it stops 8%. Possibly because those left in the last batch are the younger ones with larger batteries; this was not tested.
 
+## 自己試 · Try it
+
+下載專案後，用瀏覽器開啟 [dashboard/index.html](../../dashboard/index.html)，可以換策略、情境和人力，數字和 Python 完全相同。Download the repository and open the dashboard in a browser to change strategy, scenarios and staff; its numbers equal Python's.
+
 ## 相關研究 · Related work
 
 業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
