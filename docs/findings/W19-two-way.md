@@ -116,6 +116,10 @@ Every traffic finding from W9 to W14 came from one floor: 20 × 20 cells, all ro
 
 - **機器人故障和維修的時間不到 1%，產量卻少 13–21%（不繞路）。** 會避塞車時少 6–13%，仍是停機時間的 6–19 倍。**Robots are down for under 1% of the time, yet output falls 13–21% with fixed routes.** Avoiding queues cuts that to 6–13%, still 6–19 times the down time.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md) 的 W9 與 W12＋W14。What others do and how this differs: sections W9 and W12+W14.
+
 ## 限制 · Limitations
 
 - 只多測了一個場地。兩個場地都成立，不代表所有場地都成立。This adds one floor. Holding on two floors is not holding on all.

@@ -57,3 +57,6 @@ W17 adds two strategies to the approved five: U6 compares with robots still on t
 
 # D020
 W17's first version averaged the hourly limit over runs without saying that the approved limit was per run. The approved one is now the rule and the average has its own column. Verdicts are "unclear" when the 95% interval reaches the limit. U8, a group held back on the old version, was added because comparing with the time before the update stops good versions when conditions change; it is known practice.
+
+# D021
+The second floor uses separate lanes and one-way turning places, not cells open to all four sides. Reason: robots in one lane cannot swap places, so open cells would need an extra rule for head-on pairs, and that rule would decide the results. `size` in fleet.py, plant.py and detour.py may now be TWO_WAY; whole numbers give the old floor unchanged.
