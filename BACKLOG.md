@@ -95,3 +95,16 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 - [x] E55 Retest one person clearing first against two on site for three routes and fleet sizes.
 - [x] E56 Split blocked time by cause.
 - [x] E57 Bilingual findings; correct the report, W12 and the limitations.
+
+# Fleet reliability simulator — W15 to W18
+Question: how can 1,000 robots all get new software without interrupting production? "Without interrupting" means: no hour more than 2% below the same run without an update, 95% updated within 24 hours, and at most 2% of output lost when the new version fails twice as often.
+
+- [x] E58 One model for 1,000 robots with seven scenarios that switch on and off.
+- [x] E59 Identical to W1, W5 and W6 with the scenarios off.
+- [x] E60 Each scenario alone agrees with a formula.
+- [ ] E61 Effect of each scenario alone.
+- [ ] E62 All scenarios together against the sum of their separate effects.
+- [ ] E63 Compare update strategies U1 to U5 against the three limits above.
+- [ ] E64 Does updating at the next charge bias the first batch when old robots charge more often?
+- [ ] E65 Interactive offline dashboard with the same numbers as Python.
+- [ ] E66 Bilingual report.

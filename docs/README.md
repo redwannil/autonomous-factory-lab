@@ -31,6 +31,7 @@ W1 的結果沒有週次字首，是 `shifts.csv`、`summary.csv` 和 `e02_`–`
 | W12 | [W12-production-readiness](findings/W12-production-readiness.md) | plant | w12_plant | `w12_*` |
 | W13 | [REPORT](../REPORT.md) | plant | w13_robustness | `w13_*` |
 | W14 | [W14-detour](findings/W14-detour.md) | detour, plant | w14_detour | `w14_*` |
+| W15 | [W15-site-model](findings/W15-site-model.md) | site | w15_site | `w15_*` |
 
 W4 是 [calculator.html](../calculator.html) 和 `cli.py`。W4 is the calculator and `cli.py`.
 

@@ -33,6 +33,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W12 | [量產評估 Production readiness](docs/findings/W12-production-readiness.md) | `python3 -m experiments.w12_plant` |
 | W13 | [總結與耐用度檢查 Report and robustness](REPORT.md) | `python3 -m experiments.w13_robustness` |
 | W14 | [繞路 Detours](docs/findings/W14-detour.md) | `python3 -m experiments.w14_detour` |
+| W15 | [1,000 台完整模型 Site model](docs/findings/W15-site-model.md) | `python3 -m experiments.w15_site` |
 
 ## 重跑並比對 · Reproduce and compare
 

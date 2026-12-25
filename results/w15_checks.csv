@@ -1,0 +1,9 @@
+limit,shifts,expected_pct,simulated_pct,margin_pct,agrees
+charging,30,20.8133,20.7848,0.0192,yes
+aging,30,20.9669,20.9395,0.0169,yes
+false stops,30,0.05,0.05,0.0003,yes
+blind sensors,30,0.104,0.1045,0.0007,yes
+conflicts,30,0.995,0.9932,0.0026,yes
+lost links,30,3.75,3.7582,0.0273,yes
+lost areas,30,0.3125,0.2863,0.1029,yes
+failed installs,30,1.0,0.9867,0.1154,yes

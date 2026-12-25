@@ -216,3 +216,16 @@ Hand check on 4 × 4: from 1 to 10 the only shortest way is 1-5-9-10. With 5 clo
 40, 60 and 80 robots, one charger per 4, 0 to 2 staff, both ways of clearing, three routes, seeds 0–29. Rules fixed in the approved draft: "holds" if one person moving first is clearly better in all nine cases, "conditional" if in some, "overturned" if clearly worse in any. Pairs unclear with 30 seeds run with 100. The queue weight comes from seeds 1000–1009.
 
 Blocked time follows the robots in front to the first that is not waiting. If that one has failed, the cause is "not noticed" in the first 30 seconds, "at destination" if the robot right behind wants that very cell, and otherwise "no way round". Everything else is "other". Regenerate with `python3 -m experiments.w14_detour`, about 13 minutes on four cores.
+
+# E58 — Site of 1,000 robots
+One tick is a minute; runs last 48 hours, updates start at minute 120. W1's failures and crew (12 people), W2's charging (240 chargers, consumption ±10%, start at a random point of each robot's cycle), W5's and W6's update rules. Every scenario has its own random stream, so switching one on does not change the draws of another.
+
+- A robot goes to charge once its work minutes above 20% are used up. Capacity is uniform between 70 and 100% per robot; charging time shrinks with it.
+- A connection is lost for 60 minutes at a time, at random moments, so that each robot is without it 5% of the time. Ten areas of 100 robots lose it as a whole, together about once a day.
+- Robots without connection miss instructions and their jobs are missing from the checks.
+- A robot told to update while charging installs on the charger. If fewer than 10 minutes are left it stays until done. A dual system also falls back there without losing work.
+- A rollback never waits for a charge.
+- U4 and U5 check a batch when connected robots on the new version have done batch size × 120 jobs since it opened.
+
+# E59 and E60 — Checks
+E59 compares every count with W1, W5 and W6 for the same seeds. E60 runs each scenario alone for seeds 0–29 with failures off (on for blind sensors) and compares with: charging c/(w + c) averaged over consumption and capacity; false stops 1% × 5%; failures 0.1% × (1 + 1% × 4); conflicts 2p/(1 + p); connections share × 45/60; installs 1%. "Agrees" means within twice the 95% margin. Regenerate with `python3 -m experiments.w15_site`, about 15 seconds on four cores.
