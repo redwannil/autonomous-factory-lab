@@ -45,7 +45,7 @@ Simulation answers to questions about running a robot factory, W1 to W19. Every 
 ### 5. 台數一多，交通比派工重要 · In large fleets traffic beats dispatch
 - 任務不斷時，沒有解開互卡的方法，30 台以上每一班都會鎖死。On a busy floor with no way to undo deadlocks, every shift with 30 or more robots locks up. ([W9](docs/findings/W09-multi-robot.md))
 - 兩家廠牌共 40 台：只共享任務，完成約 37%；只共享交通資訊，全部完成。但 20 台以下，共享任務比較有用。Two vendors with 40 robots complete about 37% when sharing only jobs and everything when sharing only traffic. Up to 20 robots, sharing jobs helps more. ([W10](docs/findings/W10-interoperability.md))
-- 兩種場地都有台數上限，之後越加越少。Both floors have a largest useful fleet, after which output falls. ([W12](docs/findings/W12-production-readiness.md), [W19](docs/findings/W19-two-way.md))
+- 機器人必須等前一格空了才能進時，兩種場地都有台數上限，之後越加越少。允許緊跟前車時，高峰會延後很多。Where a robot must wait until the next cell is empty, both floors have a largest useful fleet, after which output falls. If robots may follow each other the peak comes much later. ([W12](docs/findings/W12-production-readiness.md), [W19](docs/findings/W19-two-way.md))
 
 ### 6. 看餘裕，不要只看單一問題 · Look at spare capacity, not single problems
 - 12 人的 1,000 台工廠，13 種問題單獨發生都只少不到 4% 的產量，一起發生卻少約 19%。On a 1,000-robot site with 12 people, 13 problems cost under 4% each alone and about 19% together. ([W16](docs/findings/W16-scenarios.md))
@@ -74,9 +74,9 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 ## 哪些是新的？· What is new?
 
 - **大多不是新發現。** 塞車限制台數、故障車拖累車隊、趁充電更新、用對照組檢查，都有既有研究、產品或專利。**Mostly nothing.** Traffic limiting fleets, failed vehicles holding up others, updating at the charger and checking against a control group all exist in research, products or patents.
-- **AGV 車隊早已用救援車拖走故障車**（Ebben 2001），故障、台數和鎖死策略也有人放在一起模擬（Müller 等人 2021）。**AGV fleets have long towed failed vehicles** (Ebben 2001), and failures, fleet size and deadlock strategy have been simulated together (Müller et al. 2021).
-- **道路交通早就在研究「先清車道」：** 美國已有快速清除的法規，研究也會一起計算拖車組數、清除速度和延誤。我們沒找到的，只是在機器人車隊中把先移開換算成維修人力（約 50 次搜尋），不代表首創。**Road traffic research has long studied clearing the lane first**: quick clearance is law in parts of the US, and models weigh tow crews, clearing speed and delay together. Not found in about 50 searches is only the same trade-off expressed as repair staff for a robot fleet. That is not a claim to be first.
-- 參考文獻都只看過搜尋摘要，清單見 [docs/references](docs/references/README.md)。All references were seen only as search summaries; the list is there.
+- **用救援車拖走故障 AGV 的模擬至少在 2001 年就有**（Ebben），故障、台數和鎖死策略也有人放在一起模擬（Müller 等人 2021）。**Towing failed AGVs was simulated by 2001** (Ebben), and failures, fleet size and deadlock strategy have been simulated together (Müller et al. 2021).
+- **「先移開還是原地修」在道路和地鐵都比較過：** 道路研究早已量過占住車道和移到路肩的差別；地鐵研究的搜尋摘要指出，修理夠快時原地處理較划算（原文還沒讀到）。我們沒找到的，只是人力有限的機器人車隊中的同一個比較，不代表首創。**Roads and metros have compared moving first with repairing in place.** Road studies measured a blocked lane against the shoulder, and search extracts of a metro study say that quick repairs are better done in place (original not read). What we did not find is the same comparison for a robot fleet with limited staff; that is not a claim to be first.
+- 主要論文已讀全文，其餘只看過摘要；專利只查了一部分。見 [docs/references](docs/references/README.md)。The main papers were read in full, the rest only as summaries; patents were searched only in part.
 
 ## 依問題找答案 · Find an answer
 
@@ -100,7 +100,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 ## 限制與外部回饋 · Limitations and feedback
 
 - **1,000 台的模型沒有地圖，** 故障車不會擋路；有地圖的模型最多約 80 到 120 台。兩者還沒有接在一起，所以更新出錯的代價可能被低估。**The 1,000-robot model has no map**, so failed robots block nobody; the models with a map hold about 80 to 120. They are not joined yet, so the cost of a bad update may be understated.
-- **我們的故障率可能太高。** 我們約每 17 小時一次。找到的倉儲與工廠數字從 78 小時到 3,000 小時以上，但「故障」的定義各不相同，只能粗略比較；斷線也比我們假設的短得多。故障越少，本報告中故障的代價和先清路的好處都會變小。見[公開數字對照](docs/references/published-numbers.md)。**Our failure rate may be too high.** Ours is about one per 17 hours. Figures found for warehouses and factories run from 78 to over 3,000 hours, though "failure" means different things in each, so the comparison is rough; lost connections are also far shorter than we assume. With fewer failures, both their cost and the gain from clearing first shrink.
+- **故障的樣子和實測不同。** 我們每 17 小時一次、每次修 10 分鐘。實測的小停頓約 22 小時一次，和我們接近，但硬體故障少得多、修得久，還會集中發生；斷線也短得多。這些還沒重測，可能改變 W16、W17 的排名和先清路的好處。見[全文筆記](docs/references/fulltext-reliability.md)。**Our failures do not look like measured ones.** Ours come every 17 hours and always take 10 minutes. Measured small stops, about one per 22 hours, are close to that, but hardware failures are far rarer, take longer and come in clusters, and links are lost for far shorter times. None of this has been rerun, and it may change the rankings in W16 and W17 and the gain from clearing first.
 - **路線規劃很簡單，** 還沒有和現有的多機路徑規劃方法比較。**Path planning is simple** and was not compared with established multi-robot planners.
 - 全部限制依「可能太樂觀、太悲觀、方向不明」整理在 [LIMITATIONS.md](docs/LIMITATIONS.md)。All limitations are sorted there by likely direction.
 - **外部回饋：尚無。** 截至 2026-12-25，沒有 issue、留言或已知的獨立重現。**External feedback: none.** No issues, comments or known independent reproductions as of 2026-12-25.

@@ -1,5 +1,7 @@
 # 文獻缺漏盤點 C：車隊更新、放行測試、模擬可信度 · Literature gaps C: fleet updates, release testing, trust in simulation
 
+> **更正（2026-12-25）：** 之後讀了許多論文的全文或部分全文，下文有些句子因此不正確。以各檔的「更正」表為準：[規劃](fulltext-planning.md)、[故障](fulltext-failures.md)、[可靠度](fulltext-reliability.md)、[更新](fulltext-updates.md)。**Correction:** many papers have since been read in full or in part, and some sentences below turned out wrong. The tables of corrections in those four files take precedence.
+
 **讀到什麼程度 · How much was read**：做了 39 次搜尋（2026-12-25）。試開 5 份原文（UN R156、Mirage、GAO、Gandalf、arXiv 2609.34878），全部被網路限制擋下。所以每一列都**只看過搜尋摘要**，標「摘要片段」的是摘要引用了原文的句子。引用數字前請先讀原文。
 
 39 searches were made. Five originals were tried (UN R156, Mirage, GAO, Gandalf, arXiv 2609.34878) and all were blocked by the network. Every row was therefore **seen only as a search summary**; "quoted lines" means the summary quoted the source. Read the original before citing a number.

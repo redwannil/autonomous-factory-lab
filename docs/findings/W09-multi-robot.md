@@ -48,7 +48,7 @@ A **deadlock** is a ring of robots each waiting for the next, forever. In sectio
 | 100 | 25 | 694 | 719 | 1,170 | 12 | 82% |
 | 150 | 37.5 | 435 | 456 | 761 | 5 | 92% |
 
-- **約 60 台（每 100 格 15 台）達到高峰，再多就減產。** 100 台的產量比 30 台還少。**Output peaks near 60 robots, 15 per 100 cells, then collapses**: 100 robots deliver less than 30.
+- **在這裡的規則下，約 60 台（每 100 格 15 台）達到高峰，再多就減產。** 這裡的機器人走固定最短路、停在路上裝卸，而且前一格空了才能進。允許緊跟前車並用較好的規劃時，高峰會延後很多，試跑到 260 台還在增加（[全文筆記](../references/fulltext-planning.md)，尚未正式實驗）。 100 台的產量比 30 台還少。**Under the rules used here output peaks near 60 robots, 15 per 100 cells, then collapses**; robots take fixed shortest routes, load on the road and enter a cell only once it is empty. If they may follow each other and plan better, the peak comes much later: in a trial output still rose at 260 (not yet a published experiment): 100 robots deliver less than 30.
 - 70 台很不穩定：D3 的 P5–P95 是每小時 2,694–3,377。高峰只能說在 60–70 台附近。Results at 70 vary widely, so the peak is only known to lie around 60–70.
 - **派工規則改變高度，沒有明顯改變崩潰的位置。** D3 省下空車路程，產量多約四成，但同樣在 80 台前垮掉。**Dispatch changes the height, not clearly the breaking point.** D3 saves empty travel and delivers about 40% more, but also collapses before 80.
 - **D3 的代價是不公平。** 60 台時最久等待約 20 分鐘，D2 約 6 分鐘。偏遠的任務會一直被插隊。**D3's price is fairness**: with 60 robots the longest wait is about 20 minutes against 6 for D2, because far-off jobs keep being passed over.

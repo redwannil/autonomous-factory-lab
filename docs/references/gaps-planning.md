@@ -1,5 +1,7 @@
 # 文獻缺漏盤點 B：車隊交通、派工、互通與警報 · Literature gaps B: fleet traffic, dispatching, interoperability and alarms
 
+> **更正（2026-12-25）：** 之後讀了許多論文的全文或部分全文，下文有些句子因此不正確。以各檔的「更正」表為準：[規劃](fulltext-planning.md)、[故障](fulltext-failures.md)、[可靠度](fulltext-reliability.md)、[更新](fulltext-updates.md)。**Correction:** many papers have since been read in full or in part, and some sentences below turned out wrong. The tables of corrections in those four files take precedence.
+
 **讀到什麼程度 · How much was read**：約 44 次搜尋。試開 5 個原文網址，全部連不到，所以**沒有讀到任何全文**。「搜尋摘要」是搜尋工具整理的內容；「只有書目」是只確認作者、題目、年份。引用前請讀原文。
 
 About 44 searches. Five attempts to open originals all failed, so **no full text was read**. "Search summary" is what the search tool reported; "record only" means only author, title and year were confirmed. Read the originals before citing.
@@ -107,7 +109,7 @@ About 44 searches. Five attempts to open originals all failed, so **no full text
 3. **不要把 "windowed" 叫做 RHCR。** 依序預約時，順序不好就有機器人找不到路。要換順序重試，並報告「找不到路」的比例。**Do not call "windowed" RHCR.** With reservations in a fixed order some robots find no path. Retry with other orders and report how often no path is found.
 4. **目標要接得上。** RHCR 讓機器人一直有事做；窗口內到了取貨點，應該接著規劃到卸貨點。**Plan past the pickup.** RHCR keeps robots busy; when the pickup falls inside the window, plan on towards the drop-off.
 5. **取送貨停在車道上要特別說明。** 文獻通常假設到達後馬上有新目標，不停留。這對兩種方法都不利。**State that robots stop in the lane.** The literature usually gives a new goal on arrival with no stop, so our floor is harder for both planners.
-6. **PIBT 的保證不能直接套用。** 所見的說明以無向圖為例；單行道、站著不動的機器人和只有一個出口的格子，都不符合。**Do not claim PIBT's guarantee.** The text seen covers undirected graphs; one-way roads, standing robots and single-exit cells fall outside it.
+6. **PIBT 的保證不能直接套用。** 所見的說明以無向圖為例；單行道和只有一個出口的格子符合條件；站著不動或故障的機器人不在保證之內。**Do not claim PIBT's guarantee.** The text seen covers undirected graphs; one-way roads and single-exit cells are covered, standing or failed robots are not.
 7. **知道的事要一樣多。** 故障 30 秒後才會被發現，規劃方法不應該更早知道。**Same knowledge.** A failure is noticed after 30 seconds; planners must not know sooner.
 8. **指標：** 每小時完成數、同種子差異、故障造成的損失、停滯時間、找不到路的比例、每步計算時間，以及 2 到 3 種以上的密度。**Measures:** jobs per hour, same-seed differences, loss to failures, time at a standstill, share of plans without a path, computing time per step, over several densities.
 

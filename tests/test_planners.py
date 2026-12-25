@@ -1,21 +1,15 @@
-import csv
 import unittest
 from math import ceil
-from pathlib import Path
 from random import Random
 
-from experiments.w20_planners import CREWS, FLOORS, MODES, WINDOW, run
 from factory.fleet import roads, routes
 from factory.plant import NOTICE, simulate_plant
-from factory.planners import FAR, PLANNERS, Windowed, distances, pibt, resolve
+from factory.planners import FAR, PLANNERS, WINDOW, Windowed, distances, pibt, resolve
 from factory.twoway import TWO_WAY
 
-RESULTS = Path(__file__).parent.parent / "results"
-
-
-def published(name):
-    with open(RESULTS / name, newline="") as f:
-        return list(csv.DictReader(f))
+FLOORS = {"one-way": 20, "two-way": TWO_WAY}
+MODES = ({"route": "queues"}, {"route": "fixed", "follow": True}, {"route": "queues", "follow": True},
+         *({"planner": p} for p in PLANNERS))
 
 
 class PlannersTest(unittest.TestCase):
@@ -84,7 +78,7 @@ class PlannersTest(unittest.TestCase):
     def test_one_robot_needs_no_planner(self):
         for size in FLOORS.values():
             done = {simulate_plant(1, None, seed=4, ticks=9000, size=size, **mode).done
-                    for mode in MODES.values()}
+                    for mode in MODES}
             self.assertEqual(len(done), 1)
 
     def test_nobody_knows_of_a_failure_before_the_alarm(self):
@@ -116,19 +110,6 @@ class PlannersTest(unittest.TestCase):
                 free, hit = (simulate_plant(n, staff, ceil(n / 4), seed=1, size=size, planner=planner,
                                             failure=.003).done for staff in (None, 1))
                 self.assertLess(hit, free)
-
-    def test_published(self):
-        rows = {tuple(list(r.values())[:7]): list(r.values())[7:] for r in published("w20_shifts.csv")}
-        for job in (("one-way", 60, *CREWS[1], .001, "pibt", 3), ("two-way", 38, *CREWS[2], .001, "windowed", 8),
-                    ("two-way", 51, *CREWS[1], .0001, "queues", 0)):
-            self.assertEqual(rows[tuple(map(str, job))], [str(v) for v in run((*job, WINDOW))])
-        w14 = {(r["robots"], r["staff"], r["clear"], r["seed"]): r["per_hour"]
-               for r in published("w14_shifts.csv") if r["route"] == "queues"}
-        same = [k for k in rows if k[0] == "one-way" and k[4] == "0.001" and k[5] == "queues, no following"
-                and (k[1], k[2], k[3], k[6]) in w14]
-        self.assertGreaterEqual(len(same), 300)
-        for k in same:
-            self.assertEqual(rows[k][0], w14[k[1], k[2], k[3], k[6]])
 
     def test_invalid(self):
         for arguments in ({"planner": "other"}, {"planner": "windowed", "window": 1}):

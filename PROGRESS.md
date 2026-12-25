@@ -75,3 +75,6 @@ E67–E69 completed. Second floor with two-way roads (factory/twoway.py, 256 roa
 
 # 2026-12-25 — E66
 REPORT.md now covers W1 to W19: the answer on updating 1,000 robots, six conclusions, which of them held under changed assumptions, detours and a second floor, what was overturned, and what is not new. Its main figures are checked against the results by tests/test_report.py. No external feedback exists yet.
+
+# 2026-12-25 — Literature
+8,251 works in 20 topics were collected from OpenAlex; of the 20 most cited in each topic we cited 0 to 6. The main papers were then read in full from open copies; each note says what was read. Consequences: conditions added to the claims on fleet size, clearing first, failure costs, W16 and W17, and a second version of the models planned in BACKLOG.md. No published result was changed. Patents were searched only in part.

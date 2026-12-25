@@ -1,5 +1,7 @@
 # 文獻缺漏檢查：維修、充電、瓶頸、故障擋路 · Literature gaps: staffing, charging, bottlenecks, blocked roads
 
+> **更正（2026-12-25）：** 之後讀了許多論文的全文或部分全文，下文有些句子因此不正確。以各檔的「更正」表為準：[規劃](fulltext-planning.md)、[故障](fulltext-failures.md)、[可靠度](fulltext-reliability.md)、[更新](fulltext-updates.md)。**Correction:** many papers have since been read in full or in part, and some sentences below turned out wrong. The tables of corrections in those four files take precedence.
+
 查詢日 2026-12-25，共 35 次搜尋。試開 5 個網站（Nottingham、FHWA、SAGE、arXiv、CORE），全部打不開，所以**沒有讀過任何全文**。「摘要」指搜尋結果中有引用原文摘要；「搜尋摘要」指只看到搜尋工具的整理。引用數字前請先讀原文。
 
 Searched 2026-12-25, 35 searches. Five sites were tried (Nottingham, FHWA, SAGE, arXiv, CORE) and none opened, so **no full text was read**. "Abstract" means the search result quoted the abstract; "search summary" means only the search tool's summary was seen. Read the original before citing a number.

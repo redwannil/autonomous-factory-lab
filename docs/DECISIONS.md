@@ -60,3 +60,6 @@ W17's first version averaged the hourly limit over runs without saying that the 
 
 # D021
 The second floor uses separate lanes and one-way turning places, not cells open to all four sides. Reason: robots in one lane cannot swap places, so open cells would need an extra rule for head-on pairs, and that rule would decide the results. `size` in fleet.py, plant.py and detour.py may now be TWO_WAY; whole numbers give the old floor unchanged.
+
+# D022
+Literature before simulation, at the owner's request. A planned comparison with established planners (first design in commit da16374) was not run: full texts showed that its fleet sizes, stops on the road and handling of goals held by failed robots would have favoured one side. The two planners stay in factory/planners.py with their tests; they are used by no published result yet.

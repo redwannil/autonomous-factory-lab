@@ -1,5 +1,7 @@
 # 假設與公開數字對照 · Our assumptions against published numbers
 
+> **更正（2026-12-25）：** 之後讀了許多論文的全文或部分全文，下文有些句子因此不正確。以各檔的「更正」表為準：[規劃](fulltext-planning.md)、[故障](fulltext-failures.md)、[可靠度](fulltext-reliability.md)、[更新](fulltext-updates.md)。**Correction:** many papers have since been read in full or in part, and some sentences below turned out wrong. The tables of corrections in those four files take precedence.
+
 **怎麼做的。** 2026-12-25 用中、英、日、德文做了 44 次公開網路搜尋，把找到的數字和我們的假設放在一起。數字只供對照，沒有拿來調整任何結果。
 
 **限制。**

@@ -995,7 +995,7 @@ function show() {
     : run.stop_batch ? ["沒有完成", "已停止並退回 Stopped and rolled back"] : ["沒有完成", "48 小時內 Not within the 48 hours"];
   put("#results", `<p class="verdict">${j.head[0] ? `<span class="${j.head[0]}" aria-hidden="true">${MARK[j.head[0]][0]}</span> ` : ""}${j.head[1]}</p><p class="soft">${j.head[2]}</p>
     <ul class="rules">${j.rules.map(([mark, name, en, text]) => `<li><span class="${mark || "soft"}">${mark ? MARK[mark].join(" ") : "不適用 n/a"}</span><span>${name} <small>${en}</small>${j.none ? "" : `<span class="soft">${text}</span>`}</span></li>`).join("")}</ul>
-    <p class="note">這只是一次模擬。W17 的結論來自每種設定的多次模擬；單次的每小時產量會隨機跳動。<br><small>This is one run. W17 averages many runs of each case, and the hours of a single run are noisy.</small></p>
+    <p class="note">這只是一次模擬。W17 的結論來自每種設定的多次模擬；單次的每小時產量會隨機跳動，所以這裡可能顯示「不確定」，W17 則直接判定每一班。<br><small>This is one run. W17 averages many runs of each case. The hours of a single run are noisy, so this page may say "unclear" where W17 judges every run outright.</small></p>
     <div class="tiles">${tile("少掉的產量", `${format(j.lost, 2)}%`, j.lost < 0 ? "負數是比較多，屬於隨機差異 More, by chance" : "48 小時 Output lost, 48 hours")}
       ${tile("最差的一小時", `${format(j.worst, 1)}%`, `第 ${worstAt}–${worstAt + 1} 小時 Worst hour, output lost`)}
       ${tile("95% 完成更新", ...updated)}

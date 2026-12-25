@@ -96,6 +96,7 @@ W16 的情境同時發生。「—」表示沒有意義：好版本也大多被�
 
 ## 限制 · Limitations
 
+- 檢查方法不是目前最好的：論文用累積證據的檢定，不清空計數，對照組也大得多。U6–U8 的排名可能因此改變，見[全文筆記](../references/fulltext-updates.md)。The checks are not state of the art: papers accumulate evidence instead of resetting it and keep far larger control groups. The order of U6 to U8 may change.
 - 沒有地圖，更新失敗的機器人不會擋路，見 [W12](W12-production-readiness.md)。No map, so a robot that fails an update blocks nobody, see W12.
 - 三個門檻、批次大小（30、100、全部）、觀察量和保留的 30 台都是自選的，沒有找最佳值。保留更多台會更快發現問題，但就達不到 95%。The limits, batch sizes, watching time and the 30 robots held back are chosen, not optimised. Holding back more would find problems sooner but miss the 95%.
 - 壞版本只有 50 班。Only 50 runs of each bad version.

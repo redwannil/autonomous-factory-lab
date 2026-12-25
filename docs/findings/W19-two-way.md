@@ -123,6 +123,8 @@ Every traffic finding from W9 to W14 came from one floor: 20 × 20 cells, all ro
 
 ## 限制 · Limitations
 
+- 人員走進場地時，沒有封閉周圍道路；移開的故障車也不占用道路。兩者都還沒測，可能改變「先移開」的結果。Roads around people on the floor stay open, and a failed robot being moved takes no road space. Neither was tested, and both may change the result for moving first.
+- 台數高峰只適用於「前一格空了才能進」的移動規則。論文中的規劃方法多半允許緊跟前車，高峰會延後很多。The peak in fleet size holds for robots that enter a cell only once it is empty. Planning papers mostly allow following, which moves the peak far out.
 - 只多測了一個場地。兩個場地都成立，不代表所有場地都成立。This adds one floor. Holding on two floors is not holding on all.
 - 兩個場地同時差在車道方向、格數、貨架和路程，無法說是哪一項造成差異。The floors differ in lanes, number of cells, storage and distances at once, so a difference cannot be put down to one of them.
 - 迴轉只在標示的格子、每處單向，是為了避免迎面互卡的假設。如果到處都能迴轉或能借對向車道超車，被關住的機器人會變少，C2 可能又變成打平。Turning only at marked cells, one way each, is an assumption that avoids head-on pairs. If robots could turn anywhere or overtake through the other lane, fewer would be trapped and C2 might be a tie again.
