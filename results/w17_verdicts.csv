@@ -1,0 +1,15 @@
+site,strategy,steady_hours,within_24h,bad_version_contained,without_interruption,hardware_bug_contained,late_bug_contained
+normal,U1,no,yes,no,no,no,no
+normal,U2,no,no,yes,no,yes,no
+normal,U3,yes,yes,no,no,no,no
+normal,U4,yes,yes,yes,yes,yes,no
+normal,U5,yes,yes,yes,yes,yes,no
+normal,U6,yes,yes,yes,yes,yes,no
+normal,U7,yes,yes,yes,yes,yes,yes
+all scenarios,U1,no,yes,no,no,no,no
+all scenarios,U2,no,no,yes,no,yes,no
+all scenarios,U3,yes,yes,no,no,no,no
+all scenarios,U4,no,no,yes,no,yes,yes
+all scenarios,U5,yes,no,yes,no,yes,yes
+all scenarios,U6,yes,no,yes,no,yes,no
+all scenarios,U7,yes,no,yes,no,yes,no
