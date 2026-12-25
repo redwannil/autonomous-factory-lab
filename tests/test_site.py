@@ -5,6 +5,7 @@ from random import Random
 
 from experiments.w15_site import CHECKS, SEEDS, charging_share, run
 from experiments.w16_scenarios import run as run16
+from experiments.w17_strategies import interval, often, small
 from experiments.w17_strategies import run as run17
 from factory.ota import simulate_ota
 from factory.recovery import simulate_recovery
@@ -185,9 +186,50 @@ class SiteTest(unittest.TestCase):
     def test_w17_published(self):
         with open(RESULTS / "w17_shifts.csv", newline="") as f:
             rows = {tuple(r.values())[:4]: list(r.values())[4:] for r in csv.DictReader(f)}
-        for job in (("normal", "good", "U7", 3), ("all scenarios", "twice", "U4", 11),
-                    ("normal", "late bug", "U7", 20)):
-            self.assertEqual(rows[(*job[:3], str(job[3]))], [str(v) for v in run17(job)[:-1]])
+        for job in (("normal", "good", "U7", 1003), ("all scenarios", "twice", "U4", 1011),
+                    ("normal", "late bug", "U8", 1020)):
+            self.assertEqual(rows[(*job[:3], str(job[3]))][:-1], [str(v) for v in run17(job)[:-1]])
+
+    def test_w17_verdicts_follow_from_the_runs(self):
+        # Worked out again from the single runs, for the limits that are shares of runs.
+        with open(RESULTS / "w17_shifts.csv", newline="") as f:
+            runs = [r for r in csv.DictReader(f) if r["version"] == "good"]
+        with open(RESULTS / "w17_verdicts.csv", newline="") as f:
+            for v in csv.DictReader(f):
+                mine = [r for r in runs if (r["site"], r["strategy"]) == (v["site"], v["strategy"])]
+                self.assertEqual(len(mine), 300)
+                steady = sum(float(r["worst_hour_pct"]) <= 2 for r in mine)
+                in_time = sum(0 < int(r["minutes_to_95pct"]) <= 1440 for r in mine)
+                self.assertEqual((v["steady_hours"], v["within_24h"]), (often(steady, 300), often(in_time, 300)))
+                parts = (v["steady_hours"], v["within_24h"], v["bad_version_contained"])
+                self.assertEqual(v["without_interruption"], "no" if "no" in parts else
+                                 "unclear" if "unclear" in parts else "yes")
+
+    def test_interval_by_hand(self):
+        # No failure in n runs: 1 - 0.025 ** (1 / n). One of two: from the binomial, 1.26 to 98.74%.
+        self.assertAlmostEqual(interval(50, 50)[0], .025 ** (1 / 50), places=9)
+        self.assertEqual(interval(50, 50)[1], 1)
+        self.assertAlmostEqual(interval(1, 2)[0], 1 - .975 ** .5, places=9)
+        self.assertAlmostEqual(interval(1, 2)[1], .975 ** .5, places=9)
+        self.assertEqual([often(k, 300) for k in (300, 294, 285, 270)], ["yes", "yes", "unclear", "no"])
+        self.assertEqual([small(*v) for v in ((1, .5), (1.8, .5), (3, .5))], ["yes", "unclear", "no"])
+
+    def test_who_goes_first(self):
+        # With nobody passed over, U4 takes the lowest numbers among about 200 robots on a charger.
+        site = Limits(charging=True)
+        one = dict(limits=site, failure=0, new_failure=1, minutes=150, seed=1)
+        usual, late = (simulate_site("U4", newcomers=n, **one).exposed for n in (False, True))
+        self.assertEqual(usual, 30)              # the batch is full at once
+        self.assertLess(late, usual + 1)
+
+    def test_held_robots_stay_and_watch(self):
+        site = Limits(charging=True)
+        for seed in range(3):
+            good = simulate_site("U8", 0, site, "R2", failure=0, seed=seed)
+            self.assertEqual((good.on_new, good.exposed, good.stop_batch), (970, 970, 0))
+            self.assertGreater(good.updated_at, 0)
+            late = simulate_site("U8", .001, site._replace(late=5), "R2", seed=seed)
+            self.assertEqual(late.stop_batch, 4)     # but perhaps too late to be back by the end
 
     def test_invalid(self):
         for arguments in (("other",), ("U3",), ("U1", 2), ("U1", 0, Limits(aging=.3)),

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" role="img" aria-label="壞版本會造成多少損失？ · What does a bad version cost?">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 604" role="img" aria-label="壞版本會造成多少損失？ · What does a bad version cost?">
 <style>
 text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
 .bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
@@ -10,12 +10,12 @@ text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',san
 <rect class="bg" width="100%" height="100%"/>
 <text class="t" x="20" y="30">壞版本會造成多少損失？ · What does a bad version cost?</text>
 <text x="20" y="52">正常工廠，48 小時 · Normal site, 48 hours</text>
-<line class="grid" x1="90.0" x2="90.0" y1="90" y2="492"/><text x="90.0" y="510" text-anchor="middle">0%</text>
-<line class="grid" x1="216.0" x2="216.0" y1="90" y2="492"/><text x="216.0" y="510" text-anchor="middle">10%</text>
-<line class="grid" x1="342.0" x2="342.0" y1="90" y2="492"/><text x="342.0" y="510" text-anchor="middle">20%</text>
-<line class="grid" x1="468.0" x2="468.0" y1="90" y2="492"/><text x="468.0" y="510" text-anchor="middle">30%</text>
-<line class="grid" x1="594.0" x2="594.0" y1="90" y2="492"/><text x="594.0" y="510" text-anchor="middle">40%</text>
-<line class="grid" x1="720.0" x2="720.0" y1="90" y2="492"/><text x="720.0" y="510" text-anchor="middle">50%</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="548"/><text x="90.0" y="566" text-anchor="middle">0%</text>
+<line class="grid" x1="216.0" x2="216.0" y1="90" y2="548"/><text x="216.0" y="566" text-anchor="middle">10%</text>
+<line class="grid" x1="342.0" x2="342.0" y1="90" y2="548"/><text x="342.0" y="566" text-anchor="middle">20%</text>
+<line class="grid" x1="468.0" x2="468.0" y1="90" y2="548"/><text x="468.0" y="566" text-anchor="middle">30%</text>
+<line class="grid" x1="594.0" x2="594.0" y1="90" y2="548"/><text x="594.0" y="566" text-anchor="middle">40%</text>
+<line class="grid" x1="720.0" x2="720.0" y1="90" y2="548"/><text x="720.0" y="566" text-anchor="middle">50%</text>
 <text class="v" x="74" y="129" text-anchor="end">U1</text>
 <text class="v" x="74" y="185" text-anchor="end">U2</text>
 <text class="v" x="74" y="241" text-anchor="end">U3</text>
@@ -23,20 +23,23 @@ text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',san
 <text class="v" x="74" y="353" text-anchor="end">U5</text>
 <text class="v" x="74" y="409" text-anchor="end">U6</text>
 <text class="v" x="74" y="465" text-anchor="end">U7</text>
+<text class="v" x="74" y="521" text-anchor="end">U8</text>
 <circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">失敗率加倍 twice as many failures</text>
 <circle class="b" cx="316" cy="72" r="5"/><text x="327" y="76">延遲錯誤 late bug</text>
-<circle class="a" cx="313.0" cy="105.0" r="4.5"><title>失敗率加倍 twice as many failures: 17.698577473661125</title></circle><text class="v" x="322.0" y="109.0" style="font-size:11px">17.7</text>
-<circle class="b" cx="626.8" cy="127.0" r="4.5"><title>延遲錯誤 late bug: 42.60031039397745</title></circle><text class="v" x="635.8" y="131.0" style="font-size:11px">42.6</text>
-<circle class="a" cx="92.2" cy="161.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.17426860891126908</title></circle><text class="v" x="101.2" y="165.0" style="font-size:11px">0.2</text>
-<circle class="b" cx="522.2" cy="183.0" r="4.5"><title>延遲錯誤 late bug: 34.30095937445681</title></circle><text class="v" x="531.2" y="187.0" style="font-size:11px">34.3</text>
-<circle class="a" cx="282.4" cy="217.0" r="4.5"><title>失敗率加倍 twice as many failures: 15.272366907946907</title></circle><text class="v" x="291.4" y="221.0" style="font-size:11px">15.3</text>
-<circle class="b" cx="545.7" cy="239.0" r="4.5"><title>延遲錯誤 late bug: 36.16618737295133</title></circle><text class="v" x="554.7" y="243.0" style="font-size:11px">36.2</text>
-<circle class="a" cx="90.6" cy="273.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.05145263739317274</title></circle><text class="v" x="99.6" y="277.0" style="font-size:11px">0.1</text>
-<circle class="b" cx="449.0" cy="295.0" r="4.5"><title>延遲錯誤 late bug: 28.490579412692117</title></circle><text class="v" x="458.0" y="299.0" style="font-size:11px">28.5</text>
-<circle class="a" cx="90.9" cy="329.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.06896038450451858</title></circle><text class="v" x="99.9" y="333.0" style="font-size:11px">0.1</text>
-<circle class="b" cx="337.0" cy="351.0" r="4.5"><title>延遲錯誤 late bug: 19.59983015232185</title></circle><text class="v" x="346.0" y="355.0" style="font-size:11px">19.6</text>
-<circle class="a" cx="90.8" cy="385.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.06556075987317889</title></circle><text class="v" x="99.8" y="389.0" style="font-size:11px">0.1</text>
-<circle class="b" cx="353.2" cy="407.0" r="4.5"><title>延遲錯誤 late bug: 20.88977841568574</title></circle><text class="v" x="362.2" y="411.0" style="font-size:11px">20.9</text>
-<circle class="a" cx="90.8" cy="441.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.06556075987317889</title></circle><text class="v" x="99.8" y="445.0" style="font-size:11px">0.1</text>
-<circle class="b" cx="94.5" cy="463.0" r="4.5"><title>延遲錯誤 late bug: 0.35455157421366246</title></circle><text class="v" x="103.5" y="467.0" style="font-size:11px">0.4</text>
-<text x="405.0" y="534" text-anchor="middle">少掉的產量 · Output lost</text></svg>
+<circle class="a" cx="311.2" cy="105.0" r="4.5"><title>失敗率加倍 twice as many failures: 17.554508786935006</title></circle><text class="v" x="320.2" y="109.0" style="font-size:11px">17.6</text>
+<circle class="b" cx="626.5" cy="127.0" r="4.5"><title>延遲錯誤 late bug: 42.57981424944754</title></circle><text class="v" x="635.5" y="131.0" style="font-size:11px">42.6</text>
+<circle class="a" cx="92.8" cy="161.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.21967174848658555</title></circle><text class="v" x="101.8" y="165.0" style="font-size:11px">0.2</text>
+<circle class="b" cx="540.4" cy="183.0" r="4.5"><title>延遲錯誤 late bug: 35.74650260537191</title></circle><text class="v" x="549.4" y="187.0" style="font-size:11px">35.7</text>
+<circle class="a" cx="281.4" cy="217.0" r="4.5"><title>失敗率加倍 twice as many failures: 15.1870771938566</title></circle><text class="v" x="290.4" y="221.0" style="font-size:11px">15.2</text>
+<circle class="b" cx="546.1" cy="239.0" r="4.5"><title>延遲錯誤 late bug: 36.19962575881293</title></circle><text class="v" x="555.1" y="243.0" style="font-size:11px">36.2</text>
+<circle class="a" cx="90.7" cy="273.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.055462353685662436</title></circle><text class="v" x="99.7" y="277.0" style="font-size:11px">0.1</text>
+<circle class="b" cx="434.6" cy="295.0" r="4.5"><title>延遲錯誤 late bug: 27.34582035750965</title></circle><text class="v" x="443.6" y="299.0" style="font-size:11px">27.3</text>
+<circle class="a" cx="90.8" cy="329.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.064785795782214</title></circle><text class="v" x="99.8" y="333.0" style="font-size:11px">0.1</text>
+<circle class="b" cx="354.4" cy="351.0" r="4.5"><title>延遲錯誤 late bug: 20.987412585378983</title></circle><text class="v" x="363.4" y="355.0" style="font-size:11px">21.0</text>
+<circle class="a" cx="91.0" cy="385.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.08047628620674964</title></circle><text class="v" x="100.0" y="389.0" style="font-size:11px">0.1</text>
+<circle class="b" cx="355.1" cy="407.0" r="4.5"><title>延遲錯誤 late bug: 21.043149359274306</title></circle><text class="v" x="364.1" y="411.0" style="font-size:11px">21.0</text>
+<circle class="a" cx="91.0" cy="441.0" r="4.5"><title>失敗率加倍 twice as many failures: 0.08047628620674964</title></circle><text class="v" x="100.0" y="445.0" style="font-size:11px">0.1</text>
+<circle class="b" cx="94.7" cy="463.0" r="4.5"><title>延遲錯誤 late bug: 0.3748601627518957</title></circle><text class="v" x="103.7" y="467.0" style="font-size:11px">0.4</text>
+<circle class="a" cx="115.0" cy="497.0" r="4.5"><title>失敗率加倍 twice as many failures: 1.9835524262229207</title></circle><text class="v" x="124.0" y="501.0" style="font-size:11px">2.0</text>
+<circle class="b" cx="204.1" cy="519.0" r="4.5"><title>延遲錯誤 late bug: 9.057094315074043</title></circle><text class="v" x="213.1" y="523.0" style="font-size:11px">9.1</text>
+<text x="405.0" y="590" text-anchor="middle">少掉的產量 · Output lost</text></svg>

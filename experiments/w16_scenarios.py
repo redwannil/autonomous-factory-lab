@@ -1,4 +1,4 @@
-"""Regenerate results/w16_* for E61-E62: python3 -m experiments.w16_scenarios (about 4 minutes).
+"""Regenerate results/w16_* for E61-E62: python3 -m experiments.w16_scenarios (about 7 minutes).
 
 What each scenario costs alone, what all cost together, and what removing one wins. The normal
 site charges new batteries and has W1's failures. Two levels of staff and chargers were chosen
@@ -43,6 +43,9 @@ CASES = {"normal": {}, **SCENARIOS, **EXTRA,
          "all": {k: v for change in SCENARIOS.values() for k, v in change.items()},
          **{f"all but {name}": {k: v for other, change in SCENARIOS.items() if other != name
                                 for k, v in change.items()} for name in SCENARIOS}}
+# When do problems that use the crew grow together? From too few people to plenty.
+CREWS = (8, 9, 10, 11, 12, 14, 16, 20)
+CREW_PROBLEMS = ("few staff at night", "old robots", "area hazards")
 LABEL = {"aging batteries": "電池老化", "bad sensors": "感測器", "job conflicts": "任務衝突",
          "lost links": "單台斷線", "lost areas": "整區斷線", "server cut": "伺服器斷",
          "broken chargers": "充電樁壞", "power cut": "停電", "few staff at night": "夜班減員",
@@ -97,7 +100,7 @@ def run(job):
     change = dict(CASES[case])
     failure, strategy = change.pop("failure", .001), change.pop("strategy", "none")
     s = simulate_site(strategy, failure, Limits(charging=True, **change), failure=failure, seed=seed,
-                      **SITES[site])
+                      **SITES.get(site) or {"staff": site, "chargers": 240})
     total = sum(s.used.values())
     return [s.successes, s.hourly, *(100 * s.used[state] / total for state in STATES)]
 
@@ -109,6 +112,8 @@ def mean(values):
 def main():
     checks = [(name, seed) for name in CHECKS for seed in SEEDS]
     jobs = [(site, case, seed) for site in SITES for case in CASES for seed in SEEDS]
+    crew_cases = ["normal", "all", *CREW_PROBLEMS, *(f"all but {name}" for name in CREW_PROBLEMS)]
+    jobs += [(crew, case, seed) for crew in CREWS for case in crew_cases for seed in SEEDS]
     with Pool() as pool:
         measured = dict(zip(checks, pool.map(check, checks, chunksize=2)))
         runs = dict(zip(jobs, pool.map(run, jobs, chunksize=4)))
@@ -157,6 +162,18 @@ def main():
                  *(round(v, 3) for v in paired(a, b))] for name, a, b in pairs]
     write_csv("w16_together.csv", ["site", "scenario", "alone_pct", "within_all_pct",
                                    "difference", "margin"], out)
+    crews = []
+    for crew in CREWS:
+        def cost(case, seed):
+            return 100 * (1 - runs[crew, case, seed][0] / runs[crew, "normal", seed][0])
+        for name in CREW_PROBLEMS:
+            alone = [cost(name, s) for s in SEEDS]
+            removed = [cost("all", s) - cost(f"all but {name}", s) for s in SEEDS]
+            crews.append([crew, name, round(mean(alone), 3), round(mean(removed), 3),
+                          *(round(v, 3) for v in paired(alone, removed)),
+                          round(mean([cost("all", s) for s in SEEDS]), 3)])
+    write_csv("w16_crews.csv", ["staff", "scenario", "alone_pct", "within_all_pct", "difference",
+                                "margin", "all_pct"], crews)
     value = {(r[0], r[1]): r[2:4] for r in out}
     names = sorted(SCENARIOS, key=lambda n: -value["ample", n][1])
     lane_plot("w16_scenarios.svg", "要靠人修的問題，合在一起會放大 · Problems that need people grow together",

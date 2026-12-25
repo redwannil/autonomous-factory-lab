@@ -16,12 +16,17 @@ from factory.recovery import FALLBACK, OUTAGE, REFLASH, ROLLBACK
 from factory.reliability import REPAIR
 
 # U1 everyone at once. U2 batches on a timetable with checks (W5's C). U3 each robot at its next
-# charge, no checks. U4 as U3 in batches with checks, whoever charges first. U5 as U4, but the
+# charge, no checks. U4 as U3 in batches with checks: robots already on a charger when a batch
+# opens, in order of their number, then whoever plugs in next. U5 as U4, but the
 # robots of each batch are chosen beforehand. U6 as U5, but compares with robots still on the old
 # version at the same time (W8's side by side) instead of the nominal rate. U7 as U6, and goes on
-# checking every WATCH minutes after the rollout, against the site before the update.
-STRATEGIES = ("none", "U1", "U2", "U3", "U4", "U5", "U6", "U7")
-AT_CHARGE = ("U3", "U4", "U5", "U6", "U7")
+# checking every WATCH minutes after the rollout, against the site before the update. U8 as U7, but
+# HELD robots chosen beforehand keep the old version for good; the last batch and all later checks
+# compare with them only.
+STRATEGIES = ("none", "U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8")
+AT_CHARGE = ("U3", "U4", "U5", "U6", "U7", "U8")
+SIDE_BY_SIDE = ("U6", "U7", "U8")
+HELD = 30
 WATCH = 120
 BUFFER = 15           # minutes of work a robot holds when it loses its connection
 AREAS = 10            # areas that lose their connection as a whole
@@ -120,14 +125,16 @@ def at_night(t):
 def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1", *,
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
                   buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None,
-                  trace=None):
+                  trace=None, newcomers=False):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
 
     nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
     trace: a list that receives the number of robots on the new version at the end of each hour.
+    newcomers: U4 passes over robots that were on a charger before their batch opened.
     """
-    checks = strategy in ("U2", "U4", "U5", "U6", "U7")
-    batches = [] if strategy == "none" else [*trial, robots] if checks else [robots]
+    checks = strategy in ("U2", "U4", "U5", *SIDE_BY_SIDE)
+    held = HELD if strategy == "U8" else 0       # the last ones: numbers say nothing about a robot
+    batches = [] if strategy == "none" else [*trial, robots - held] if checks else [robots]
     shares = (failure, new_failure, *limits[2:6], limits.night_staff, limits.parts, limits.variant,
               limits.swing)
     if (strategy not in STRATEGIES or design not in ("R1", "R2")
@@ -248,9 +255,15 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
         """Where jobs of robots of this kind are counted for the next check, if anywhere."""
         if k % 2:
             return seen if checks and batch and (check_at is None or t > check_at - observe) else None
-        if strategy in ("U6", "U7"):
+        if strategy in SIDE_BY_SIDE:
             return control if batch else before
         return None
+
+    def heard(k, t, members):
+        """How many of these robots count for the next check: connected, and fit to compare."""
+        if held and k % 2 == 0 and batch == len(batches):
+            members = [r for r in members if r >= robots - held]
+        return sum(dark_until[r] <= t for r in members) if lost or contact else len(members)
 
     def kind(robot):
         return version[robot] + 2 * (robot in blind)
@@ -463,12 +476,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             good += len(group) - len(hits)
             count = tally(k, t)
             if count is not None:
-                if lost or contact:              # robots without connection cannot report
-                    count[0] += sum(dark_until[r] <= t for r in group)
-                    count[1] += sum(dark_until[group[i]] <= t for _, i in hits)
-                else:
-                    count[0] += len(group)
-                    count[1] += len(hits)
+                count[0] += heard(k, t, group)
+                count[1] += heard(k, t, [group[i] for _, i in hits])
             failed += [(u / rate, group[i]) for u, i in hits]
             for _, i in reversed(hits):
                 group[i] = group[-1]
@@ -482,8 +491,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                         failed.append((u / rate, robot))
                         changed = True
                         count = tally(k, t)
-                        if count is not None and dark_until[robot] <= t:
-                            count[1] += 1
+                        if count is not None:
+                            count[1] += heard(k, t, [robot])
         if resting:
             active, changed = everyone, True
         hourly[(t - 1) // 60] += good
@@ -552,7 +561,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                              and not cleared
                              and seen[0] >= batches[batch - 1] * observe):
             check_at = None
-            if (worse_than(seen, control) if strategy in ("U6", "U7")
+            if (worse_than(seen, control) if strategy in SIDE_BY_SIDE
                     else looks_worse(*seen, failure if nominal is None else nominal)):
                 stop_batch, stop_minute = batch, t
                 roll_back(t)
@@ -560,21 +569,21 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             elif batch < len(batches):
                 order = True
             else:
-                cleared, watch_from, seen = True, t, [0, 0]
-        elif strategy == "U7" and cleared and not stop_batch and (t - watch_from) % WATCH == 0:
+                cleared, watch_from, seen, control = True, t, [0, 0], [0, 0]
+        elif strategy in ("U7", "U8") and cleared and not stop_batch and (t - watch_from) % WATCH == 0:
             # Many looks, so each may raise a false alarm only a share of ALPHA.
-            if worse_than(seen, before, ALPHA * WATCH / DAY):
+            if worse_than(seen, control if held else before, ALPHA * WATCH / DAY):
                 stop_batch, stop_minute = len(batches) + 1, t
                 roll_back(t)
                 changed = True
-            seen = [0, 0]
+            seen, control = [0, 0], [0, 0]
         if order and batch < len(batches):
             first, last = batches[batch - 1] if batch else 0, batches[batch]
             batch += 1
             seen, control = [0, 0], [0, 0]
             if strategy in ("U3", "U4"):
                 quota += last - first
-                for robot in sorted(plugged):
+                for robot in () if newcomers else sorted(plugged):
                     offer(robot, t)
             else:
                 for robot in range(first, last):

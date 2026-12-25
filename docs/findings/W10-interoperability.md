@@ -26,10 +26,12 @@ W9's floor with half the robots from each of two vendors. 30 shifts per scenario
 | 95% | 60/40 | 47 | 32 | 24 | 807 | 115 | 78 |
 | 95% | 70/30 | 146 | 32 | 24 | 1,581 | 105 | 78 |
 
+**「派最近的」I1 欄中，807 秒以上的格子代表其中一家已經忙不過來，數字會隨模擬時間越來越大，** 只能看出「撐不住」，不能當成等待時間。例如 80%、70/30，跑 4、8、12 小時分別約 920、1,630、2,360 秒（另外 8 個種子）。**In the nearest-robot I1 column, 807 seconds and more mean that one vendor cannot keep up, and the figure grows with the length of the run**: it shows overload, not a typical wait. At 80% and 70/30 it is about 920, 1,630 and 2,360 seconds after 4, 8 and 12 hours (8 seeds).
+
 - **各自派工怕的是任務不均。** 95% 工作量下，70/30 的等待是 50/50 的約 4 倍，因為一家塞滿，另一家卻有空。**Separate dispatch suffers from uneven work**: at 95% load a 70/30 split waits about four times as long as 50/50, with one vendor swamped and the other idle.
 - **互相支援能抹平不均。** I2 不管怎麼分配，等待都差不多。但任務各半時，它只補回 I1 與 I3 差距的約四分之一到三分之一（80% 與 95% 工作量）。**Lending evens this out**: I2 waits about the same for every split. With an even split it recovers only about a quarter to a third of the gap to I3 at 80–95% load.
 - **統一派工仍然最快，** 因為它總能挑到較近的機器人，不必等到忙不過來。**One dispatcher is still fastest**, since it can always pick the closer robot, not only under pressure.
-- 派工規則較弱時，不共享的代價更大：80% 工作量、70/30 時，「派最近的」要等 840 秒，「挑配對」只要 46 秒。A weaker rule makes not sharing far worse: 840 seconds for nearest-robot against 46 for closest-pair at 80% load, 70/30.
+- 派工規則較弱時，不共享的代價更大：80% 工作量、70/30 時，「派最近的」已經撐不住，等待無上限地增加，「挑配對」只要 46 秒。A weaker rule makes not sharing far worse: at 80% load and 70/30, nearest-robot cannot keep up and waits grow without limit, while closest-pair waits 46 seconds.
 
 ## 2. 共享交通 · Sharing traffic data (E40)
 

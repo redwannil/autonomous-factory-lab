@@ -65,7 +65,8 @@ U4、U5 等新版做滿和 U2 相同的任務數才檢查。U4 and U5 check once
 - **沒有地圖。** 沒有塞車，故障車也不會擋路，所以故障的代價可能被低估，見 [W12](W12-production-readiness.md)。**No map**: no traffic and no blocked roads, so failures may cost more than shown, see W12.
 - 老化只減少容量。真實電池也可能充得較慢，老機器人也可能較常故障。Aging only cuts capacity; old batteries may also charge slower, and old robots fail more often.
 - 感測器、任務衝突和斷線的數字都是自選的，沒有資料支持。The sensor, conflict and connection figures are chosen, with no data behind them.
-- 充電樁故障、人員輪班和需求起伏都沒有模擬。Charger faults, staff shifts and changing demand are not modelled.
+- 充電樁故障、夜班減員等情境在 [W16](W16-scenarios.md) 才加入。Charger faults, thin nights and others were added in W16.
+- 上表有些核對的檢驗力有限：整區斷線的誤差約為數值的三分之一，只能排除很大的錯誤。Some checks are weak: the margin for lost areas is a third of its value, so only large errors would show.
 
 ## 重現 · Reproduce
 

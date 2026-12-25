@@ -54,3 +54,6 @@ On 2026-12-25 the owner asked for work to continue without a question at each st
 
 # D019
 W17 adds two strategies to the approved five: U6 compares with robots still on the old version, U7 also keeps checking after the rollout. Trying out U1 to U5 showed that a nominal failure rate stops most good versions on a site whose robots really fail more often, and that a late bug passes every check that ends with the rollout. Both are known practice for web services.
+
+# D020
+W17's first version averaged the hourly limit over runs without saying that the approved limit was per run. The approved one is now the rule and the average has its own column. Verdicts are "unclear" when the 95% interval reaches the limit. U8, a group held back on the old version, was added because comparing with the time before the update stops good versions when conditions change; it is known practice.

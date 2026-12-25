@@ -81,6 +81,8 @@ W5–W8 的總結：哪道防線能擋住哪種風險。What each defence does a
 - **退版失敗和斷線沒有有效的防線。** 雙系統幾乎沒有幫助。W6 的自動退版（R3）對斷線可能有用，但證據還不夠。**Failed rollbacks and lost links have no strong defence here.** Dual systems barely help; W6's self-reverting design (R3) may help with lost links, but the evidence was not conclusive.
 - 「未測」表示沒有模擬過，不代表無效。Untested means not simulated, not ineffective.
 
+- 「強」和「部分」的界線是 80%，安裝失敗的 89% 只來自 100 班，實際可能低於界線。The line between strong and partial is 80%; the 89% for failed installs comes from 100 shifts and may really be below it.
+
 ## 相關研究 · Related work
 
 業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.

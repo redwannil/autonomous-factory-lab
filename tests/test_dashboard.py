@@ -19,13 +19,15 @@ from factory.site import AT_CHARGE, BUGS, MORE, NORMAL, STRATEGIES, Limits, simu
 PAGE = Path(__file__).parent.parent / "dashboard" / "index.html"
 HARNESS = """
 const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
-const {C, STRATEGIES, AT_CHARGE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS, RATE, SITES, VERSIONS, RULE} = Site;
+const {C, STRATEGIES, AT_CHARGE, SIDE_BY_SIDE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS, RATE, SITES,
+       VERSIONS, RULE} = Site;
 const refused = settings => {
   try { Site.simulate(settings); return false; } catch (e) { return e instanceof RangeError; }
 };
 const {code} = input, runs = [code.strategy, "none"].map(strategy => Site.simulate({...code, strategy}));
 console.log(JSON.stringify({
-  constants: {C, STRATEGIES, AT_CHARGE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS, RATE, SITES, VERSIONS, RULE},
+  constants: {C, STRATEGIES, AT_CHARGE, SIDE_BY_SIDE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS, RATE, SITES,
+              VERSIONS, RULE},
   runs: input.runs.map(settings => Site.simulate(settings)),
   code: [Site.python(code), ...runs],
   refused: input.refused.map(refused),
@@ -38,6 +40,7 @@ console.log(JSON.stringify({
 }));
 """
 SMALL = {"robots": 250, "staff": 3, "chargers": 60}
+HELD_STOP = 42         # a seed with which U8 notices the late bug after the rollout
 EVERYTHING = {**NORMAL._asdict(), **MORE, **BUGS, "swing": .3}
 
 
@@ -54,14 +57,20 @@ def cases():
                         limits={"charging": True, name: value}))
     out += [dict(strategy=s, limits={"offline": .05, "conflicts": 1.}, minutes=300, seed=next(seeds))
             for s in ("none", "U1", "U2")]                             # without charging
+    # U8 with its 30 held robots on a full site: the late bug stops it after the rollout.
+    late = w17.SITES["normal"]._replace(late=BUGS["late"])
+    out += [dict(strategy="U8", design="R2", seed=seed, limits=limits._asdict())
+            for seed, limits in ((HELD_STOP, late), (43, w17.SITES["all scenarios"]))]
+    out.append(dict(strategy="U4", newcomers=True, limits=NORMAL._asdict(), seed=next(seeds), **SMALL))
     rng = Random("dashboard-parity")
     for _ in range(24):
         limits = {name: value for name, value in EVERYTHING.items() if rng.random() < .5}
         limits["charging"] = True
         out.append(dict(strategy=rng.choice(STRATEGIES), design=rng.choice(("R1", "R2")), limits=limits,
-                        new_failure=rng.choice((.001, .002, .01)), robots=rng.randint(101, 300),
+                        new_failure=rng.choice((.001, .002, .01)), robots=rng.randint(131, 300),
                         staff=rng.randint(1, 8), chargers=rng.randint(20, 100), minutes=rng.randint(200, 2880),
-                        seed=rng.randrange(10**6), nominal=rng.choice((None, .002)), buffer=rng.randint(0, 30)))
+                        seed=rng.randrange(10**6), nominal=rng.choice((None, .002)), buffer=rng.randint(0, 30),
+                        newcomers=rng.random() < .5))
     return out
 
 
@@ -85,7 +94,8 @@ class DashboardTest(unittest.TestCase):
         cls.code = dict(strategy="U7", new_failure=.001, design="R2", staff=11, chargers=230, seed=3,
                         limits=NORMAL._replace(**MORE, late=5.)._asdict())
         cls.refused = [dict(strategy="U3"), dict(strategy="U8"), dict(staff=0), dict(design="R3"),
-                       dict(limits={"aging": .3}), dict(strategy="U2", robots=100)]
+                       dict(limits={"aging": .3}), dict(strategy="U2", robots=100),
+                       dict(strategy="U8", robots=130, limits={"charging": True})]
         # Sizes on both sides of the rule that chooses between a pool and a set.
         cls.samples = [("a", n, k) for n, k in ((21, 5), (22, 5), (85, 6), (86, 6), (1000, 20), (1000, 100),
                                                 (1000, 0), (277, 21), (278, 21), (700, 699))]
@@ -107,6 +117,13 @@ class DashboardTest(unittest.TestCase):
                 self.assertEqual(got, want)
         self.assertLessEqual({0, 1, 2, 3, 4}, stopped)    # every kind of check has stopped a run
 
+    def test_held_robots_and_a_stop_after_the_rollout(self):
+        runs = [run for settings, run in zip(self.cases, self.out["runs"])
+                if settings["strategy"] == "U8" and "robots" not in settings]
+        for run in runs:
+            self.assertLessEqual(max(run["trace"]), 1000 - site.HELD)
+        self.assertIn(4, [run["stop_batch"] for run in runs])
+
     def test_random_helpers_are_pythons(self):
         for (seed, n, k), got in zip(self.samples, self.out["samples"]):
             rng = Random(seed)
@@ -122,6 +139,7 @@ class DashboardTest(unittest.TestCase):
             want = getattr(module, name)
             self.assertEqual(value, {k: want[k] for k in value} if name == "ROLLBACK" else want, name)
         for name, want in (("STRATEGIES", list(STRATEGIES)), ("AT_CHARGE", list(AT_CHARGE)),
+                           ("SIDE_BY_SIDE", list(site.SIDE_BY_SIDE)),
                            ("STATES", list(site.STATES)), ("LIMITS", Limits()._asdict()),
                            ("NORMAL", NORMAL._asdict()), ("MORE", MORE), ("BUGS", BUGS), ("RATE", w17.RATE),
                            ("SITES", {k: v._asdict() for k, v in w17.SITES.items()}),
