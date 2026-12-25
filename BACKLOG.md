@@ -117,3 +117,11 @@ Question: how can 1,000 robots all get new software without interrupting product
 - [x] E69 A failure costs 15–35 times its down time with fixed routes.
 - [ ] Is it the cells with a single way out that break the tie? Same floor with turning at every cell.
 - [ ] Route "queues" above 80 robots on the one-way floor.
+
+# Second version of the models — after reading the literature
+Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
+
+- [ ] E70 Floors: movement with and without following; stops in bays as well as on the road; PIBT and windowed cooperative A*; reproduce a published PIBT curve first. Fleets at 70 and 100% of each method's own peak.
+- [ ] E71 Move first or repair on site: closed zone around people, tow trip on the road, failed moves, small stops and hardware failures. Find the break-even repair and moving times.
+- [ ] E72 1,000 robots: clustered failures, two failure types, repair times that vary, short link losses, faster charging. Repeat W1, W2 and W16.
+- [ ] E73 Updates: one cumulative test for the whole rollout, a 50% stage, a larger stratified control group, curves over many kinds of bad version. Repeat W17.

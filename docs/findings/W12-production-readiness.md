@@ -102,6 +102,9 @@ Earlier limits on one floor: W9's traffic and dispatch, W1's failures and staff,
 
 ## 限制 · Limitations
 
+- 人員走進場地時，沒有封閉周圍道路；移開的故障車也不占用道路。兩者都還沒測，可能改變「先移開」的結果。Roads around people on the floor stay open, and a failed robot being moved takes no road space. Neither was tested, and both may change the result for moving first.
+- 台數高峰只適用於「前一格空了才能進」的移動規則。論文中的規劃方法多半允許緊跟前車，高峰會延後很多。The peak in fleet size holds for robots that enter a cell only once it is empty. Planning papers mostly allow following, which moves the peak far out.
+- 移開的機器人不再影響交通；道路研究發現，停在路肩的車仍會降低容量。Moved robots no longer affect traffic, yet road studies find that vehicles on the shoulder still reduce capacity.
 - 所有數字只適用於這個 20×20 單行道場地、兩個出入口與這些假設。The figures hold only for this 20 × 20 one-way floor, its two doors and these assumptions.
 - 其他機器人不會事先繞開故障車。能繞路時，原地修理的損失會變小，見 [W14](W14-detour.md)。Robots do not plan around a failed one; W14 shows that on-site repair loses less when they do.
 - 維運人員不擋路、不休息，走到任何地方都是 2 分鐘。Staff never block roads or rest and always walk 2 minutes.

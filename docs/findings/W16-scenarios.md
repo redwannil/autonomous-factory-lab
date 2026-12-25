@@ -87,6 +87,7 @@ W15's model of 1,000 robots, extended to 16 scenarios: what each costs alone, an
 
 ## 限制 · Limitations
 
+- 讀過實測研究後，排名不可信：小停頓的頻率和我們相近，但斷線短得多、維修時間長短不一、故障會集中發生，見[全文筆記](../references/fulltext-reliability.md)。Measured studies show that the ranking cannot be trusted: small stops are about as frequent as ours, but links are lost for far shorter times, repairs vary in length and failures come in clusters.
 - **情境的嚴重程度都是自選的，排名會隨設定改變。** 可靠的是這個機制：幾種問題合起來超過某種資源的餘裕時會放大，早就超過時則彼此重疊。**The severity of each scenario is chosen, and the ranking would change with it.** What holds is the mechanism: problems grow together when they jointly use up the spare capacity of a resource, and overlap once it is already used up.
 - 沒有地圖，故障車不會擋路，見 [W12](W12-production-readiness.md)。No map, so failed robots block nobody, see W12.
 - 「最老的 20%」和電池老化用同一個年齡，容量最小的也最常故障。The oldest 20% are also those with the smallest batteries.

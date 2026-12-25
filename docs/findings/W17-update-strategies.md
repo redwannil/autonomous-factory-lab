@@ -96,11 +96,14 @@ W16 的情境同時發生。「—」表示沒有意義：好版本也大多被�
 
 ## 限制 · Limitations
 
+- 檢查方法不是目前最好的：論文用累積證據的檢定，不清空計數，對照組也大得多。U6–U8 的排名可能因此改變，見[全文筆記](../references/fulltext-updates.md)。The checks are not state of the art: papers accumulate evidence instead of resetting it and keep far larger control groups. The order of U6 to U8 may change.
 - 沒有地圖，更新失敗的機器人不會擋路，見 [W12](W12-production-readiness.md)。No map, so a robot that fails an update blocks nobody, see W12.
 - 三個門檻、批次大小（30、100、全部）、觀察量和保留的 30 台都是自選的，沒有找最佳值。保留更多台會更快發現問題，但就達不到 95%。The limits, batch sizes, watching time and the 30 robots held back are chosen, not optimised. Holding back more would find problems sooner but miss the 95%.
 - 壞版本只有 50 班。Only 50 runs of each bad version.
 - 假設充電樁上可以更新，而且不影響充電。Robots are assumed able to update while charging.
 - 雙系統的機器人，安裝與退版各 1% 失敗。Dual-system robots; 1% of installs and of rollbacks fail.
+- 假設新舊版可以並存，也不更新中央管理系統。有些產品要求全車隊同一版。Old and new versions are assumed to work together, and the central fleet software is not updated. Some products require one version for the whole fleet.
+- 每次檢查各允許 1% 誤判，U7、U8 的後續檢查只看最近兩小時，整個流程沒有設定總誤判率。Each check allows 1% error on its own, and the later checks of U7 and U8 use only the last two hours; no limit is set for the whole rollout.
 - 只看失敗次數，不看功能是否正確。Checks count failures only, not whether the robot does the right thing.
 - 八種策略都是業界已有的做法或簡單組合，不是新方法。All eight are known practice or simple combinations of it, not new methods.
 

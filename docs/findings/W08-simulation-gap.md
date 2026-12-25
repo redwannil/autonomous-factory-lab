@@ -77,7 +77,7 @@ W5–W8 的總結：哪道防線能擋住哪種風險。What each defence does a
 **The numbers have two meanings; do not compare across them.** The first three columns are the **chance of blocking**. The last two are **loss avoided**: gated against updating everyone at once, and dual against single system, where the last three rows count only the loss the fault adds. Strong is 80% or more, partial 20–80%, weak below 20%; these cut-offs are our own.
 
 - **沒有一道防線能擋住所有風險。** No single defence covers every risk.
-- **分批更新是唯一不受測試差距影響、對三種問題版本都有效的防線。** 但 W6 顯示，斷線和退版失敗會削弱它。**Gated rollout is the only defence that works on all three problem versions whatever the test gap**, though W6 shows lost links and failed rollbacks weaken it.
+- **在這裡測過的防線中，分批更新是唯一不受測試差距影響、對三種問題版本都有效的，前提是錯誤會在觀察時間內以失敗次數增加的形式出現（[W17](W17-update-strategies.md) 的延遲錯誤就會漏掉）。** 但 W6 顯示，斷線和退版失敗會削弱它。**Among the defences tested here, gated rollout is the only one that works on all three problem versions whatever the test gap, as long as the fault shows as more failures within the watching time (W17's late bug gets through)**, though W6 shows lost links and failed rollbacks weaken it.
 - **退版失敗和斷線沒有有效的防線。** 雙系統幾乎沒有幫助。W6 的自動退版（R3）對斷線可能有用，但證據還不夠。**Failed rollbacks and lost links have no strong defence here.** Dual systems barely help; W6's self-reverting design (R3) may help with lost links, but the evidence was not conclusive.
 - 「未測」表示沒有模擬過，不代表無效。Untested means not simulated, not ineffective.
 

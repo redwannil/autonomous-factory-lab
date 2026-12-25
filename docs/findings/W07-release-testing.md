@@ -85,6 +85,7 @@ Expected change in successes = chance of release × mean change in W5's gated ro
 - 每次測試互相獨立，只看失敗率，不看功能是否正確。Tests are independent and measure only the failure rate, not whether functions work.
 - 損失只算一班，低估壞版本的長期損失，也低估好版本的長期效益。Losses cover one shift, understating long-run harm and benefit.
 - 分批更新的平均值來自 100 班，仍有抽樣誤差。Rollout means come from 100 shifts and carry sampling error.
+- T3 的 100,000 次上限是自訂的。現成的可靠度驗收標準（IEC 61124）有自己的測試計畫和截止點，沒有拿來比較。T3's cap of 100,000 tests is our own. The standard for reliability acceptance tests (IEC 61124) has its own plans and stopping points, which were not compared.
 - 沒有計算測試本身的成本，也不可用於實際放行決策。Testing cost is not included; do not use for real release decisions.
 
 ## 重現 · Reproduce

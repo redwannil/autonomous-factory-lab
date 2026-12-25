@@ -91,7 +91,7 @@ An alarm is raised when a travelling robot has not moved for a set time. 40 robo
 - 人力沒有上限，誤報不會拖慢救援，實際會更糟。People are unlimited, so false alarms never slow real help; in practice they would.
 - 回報只會遺失，沒有延遲、錯誤或時鐘誤差。Reports are lost but never late, wrong or mistimed.
 - 每台的斷線互相獨立。真實的死角會讓同一區的機器人同時失聯。Outages are independent; a real dead zone would silence neighbours together.
-- 警報沒有合併。文獻提到的警報管理建議約為每人每小時 12 個，30 秒門檻的約 65 個遠高於此，必須先合併同一起事件。Alarms are not grouped. Guidance found in the [references](../references/W09-W17.md) is near 12 per person per hour; the 65 at a 30-second threshold are far above it, so alarms from one jam must be grouped first.
+- 警報沒有合併。警報管理標準的說明是每人每小時約 6 個可接受、約 12 個是上限，30 秒門檻的約 65 個遠高於此，必須先合併同一起事件。Alarms are not grouped. Guidance based on ISA-18.2 and IEC 62682 ([references](../references/gaps-planning.md)) calls about 6 an hour per person acceptable and about 12 the most that can be managed; the 65 at a 30-second threshold are far above both, so alarms from one jam must be grouped first.
 
 ## 重現 · Reproduce
 

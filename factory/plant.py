@@ -7,6 +7,7 @@ from factory.charging import DOCKING, FULL_CHARGE, LOW, RUNTIME
 from factory.detour import ROUTES, around, cheapest
 from factory.fleet import (CHECK, HANDLE, SIZE, TICKS, WARMUP, closest, draw_job, rings, roads, routes,
                    travel)
+from factory.planners import FAR, PLANNERS, WINDOW, Windowed, pibt, resolve
 from factory.reliability import REPAIR
 from factory.twoway import TWO_WAY, gates as two_way_gates
 
@@ -41,7 +42,7 @@ def doors(size=SIZE):
 def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *, failure=FAILURE,
                    handling=HANDLE, repair=REPAIR, walk=WALK, runtime=RUNTIME, route="fixed",
                    queue=QUEUE, ticks=TICKS, warmup=WARMUP, size=SIZE, trace=None, levels=None,
-                   causes=None):
+                   causes=None, follow=False, planner=None, window=WINDOW):
     """staff=None: nothing fails. chargers=None: batteries last for ever. Both None is W9.
 
     A robot goes to charge when it finishes a job at LOW or below. Rings of blocked robots are
@@ -51,8 +52,12 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
     known to have failed. "queues" also counts a standing robot as queue extra moves, and plans
     again when such a failure appears or ends and after every CHECK ticks of standing still.
     causes, a dictionary, collects blocked robot-ticks by CAUSES.
+    follow: a robot may enter a cell in the tick in which another leaves it, so rings move on by
+    themselves. planner: one of PLANNERS instead of a route; it always follows. With "windowed",
+    causes receives the number of plans and of those that found no path at all.
     """
-    if (clear not in CLEAR or route not in ROUTES or queue < 0 or not 0 < robots <= len(roads(size))
+    if (clear not in CLEAR or route not in ROUTES or queue < 0 or window < 2
+            or planner not in (None, *PLANNERS) or not 0 < robots <= len(roads(size))
             or not 0 <= warmup < ticks
             or min(handling, repair, walk, runtime) < 1
             or (staff is not None and staff < 1) or (chargers is not None and chargers < 1)):
@@ -151,6 +156,35 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
                 return routes(goal, size)[1][cell]
             plan = plans[r] = goal, failed_at, dict(zip(path, path[1:]))
         return (plan[2][cell],)
+
+    plans_ahead = Windowed(size, window, handling) if planner == "windowed" else None
+
+    def moves(now):
+        """One tick in which robots may follow each other."""
+        def rank(r):
+            return patience[r], -r
+
+        def order(r):
+            return now - since[r], -r
+
+        if planner == "pibt":
+            wants = pibt(target, position, owner, order, failed_at, size)
+        elif planner == "windowed":
+            def free_at(r):
+                if position[r] in failed_at:
+                    return FAR
+                return max(now + 1, since[r] + handling)    # looks like handling until it is known
+            wants = plans_ahead.next_cells(target, position, owner, order, failed_at, now, free_at,
+                                           going_out)
+        else:
+            wants = {}
+            for r, goal in target.items():
+                cells = ahead(r, goal)
+                wants[r] = next((c for c in cells if c not in owner), cells[0])
+        for gate, line in entering.items():
+            if line:
+                wants[line[0]] = gate
+        return resolve(wants, owner, rank, position)
 
     def cause(r):
         """Why the robot stands: follow the robots in front of it to the first that is not waiting."""
@@ -276,7 +310,7 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
             if rival is None or (patience[r], -r) > (patience[rival], -rival):
                 claims[cell] = r
 
-        for r, goal in target.items():
+        for r, goal in () if follow or planner else target.items():
             for cell in ahead(r, goal):
                 if cell not in owner:                    # longest-blocked robot goes first
                     claim(r, cell)
@@ -284,13 +318,13 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
         for gate, line in entering.items():
             if line and gate not in owner:
                 claim(line[0], gate)
-        steps = {r: c for c, r in claims.items()}
+        steps = moves(now) if follow or planner else {r: c for c, r in claims.items()}
         waiters = [r for r in target if r not in steps]
-        if waiters and now % CHECK == 0:
+        if waiters and now % CHECK == 0 and not (follow or planner):
             wants = {r: ahead(r, goal) for r, goal in target.items()}
             for ring in rings(wants, owner):
                 steps |= ring
-        if causes is not None and now >= warmup:
+        if causes is not None and now >= warmup and not planner:
             for r in waiters:
                 if r not in steps:
                     why = cause(r)
@@ -322,6 +356,8 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
                     start_travel(r, task[r][loaded[r]], now + 1)
             elif c == target[r]:
                 arrive(r, now + 1)
+    if causes is not None and plans_ahead:
+        causes["plans"], causes["no_path"] = plans_ahead.made, plans_ahead.failed
     for r in range(robots):
         become(r, state[r], ticks)
     used["working"] -= blocked

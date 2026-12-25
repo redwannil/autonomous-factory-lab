@@ -20,6 +20,7 @@ Every traffic finding from W9 to W14 came from one floor: 20 × 20 cells, all ro
 
 - 同樣是 20 × 20 格、兩個出入口在同樣位置。橫向四條路、縱向四條路，中間是 4 × 4 格的貨架區。Same 20 × 20 area and the same two doors. Four roads across and four down, with storage blocks of 4 × 4 cells between them.
 - **每條路有兩個方向相反的車道，靠右走。** 路口的四格是一個小圓環。可走的格子從 400 格變成 256 格。**Each road has two lanes in opposite directions; robots keep right.** The four cells of a crossing are a small roundabout. There are 256 road cells instead of 400.
+- 這裡的「雙向道」是兩條相反方向的單向車道，不是 AGV 文獻中的「雙向路網」（同一條車道可以對開）。"Two-way" here means two one-way lanes side by side, not the "bidirectional path" of the AGV literature, where one lane carries both directions.
 - **不會迎面相撞。** 兩台機器人不能在同一車道互換位置，所以每條車道只有一個方向。路段中間可以迴轉到對面車道，但只在標示的格子，每處只能單向。**Robots never meet head on.** Two robots cannot swap places in one lane, so each lane has one direction. Between crossings a robot may turn round into the other lane, but only at marked cells, each used one way.
 - 因此任何一圈互等的機器人至少四台，用 W9 的規則解開：每 20 秒檢查，整圈同時前進一格。So every ring of waiting robots has at least four, and W9's rule applies: at each 20-second check the whole ring moves on by one cell.
 - 選這個設計，是因為它像真實倉庫的走道，又能繞過故障車，而且模擬規則不用改。This design was chosen because it resembles warehouse aisles, lets robots go round a failed one, and needs no new traffic rules.
@@ -122,6 +123,8 @@ Every traffic finding from W9 to W14 came from one floor: 20 × 20 cells, all ro
 
 ## 限制 · Limitations
 
+- 人員走進場地時，沒有封閉周圍道路；移開的故障車也不占用道路。兩者都還沒測，可能改變「先移開」的結果。Roads around people on the floor stay open, and a failed robot being moved takes no road space. Neither was tested, and both may change the result for moving first.
+- 台數高峰只適用於「前一格空了才能進」的移動規則。論文中的規劃方法多半允許緊跟前車，高峰會延後很多。The peak in fleet size holds for robots that enter a cell only once it is empty. Planning papers mostly allow following, which moves the peak far out.
 - 只多測了一個場地。兩個場地都成立，不代表所有場地都成立。This adds one floor. Holding on two floors is not holding on all.
 - 兩個場地同時差在車道方向、格數、貨架和路程，無法說是哪一項造成差異。The floors differ in lanes, number of cells, storage and distances at once, so a difference cannot be put down to one of them.
 - 迴轉只在標示的格子、每處單向，是為了避免迎面互卡的假設。如果到處都能迴轉或能借對向車道超車，被關住的機器人會變少，C2 可能又變成打平。Turning only at marked cells, one way each, is an assumption that avoids head-on pairs. If robots could turn anywhere or overtake through the other lane, fewer would be trapped and C2 might be a tie again.

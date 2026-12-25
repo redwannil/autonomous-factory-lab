@@ -60,6 +60,6 @@ Compare stdout with [baseline.csv](baseline.csv).
     cli.py           命令列試算 command-line runs
     reproduce.py     重跑並比對 rerun and compare
 
-參考文獻 References: [W1–W8](docs/references/W01-W08.md) · [W9–W17](docs/references/W09-W17.md)
+[參考文獻 References](docs/references/README.md) · [假設與公開數字對照 Assumptions against published numbers](docs/references/published-numbers.md)
 
 更多 More: [文件地圖 where things are](docs/README.md) · [實驗設計 experiment design](docs/EXPERIMENTS.md) · [決策 decisions](docs/DECISIONS.md) · [計畫 roadmap](docs/project/ROADMAP.md) · [進度 progress](PROGRESS.md) · [工作清單 open work](BACKLOG.md). Apache-2.0.
