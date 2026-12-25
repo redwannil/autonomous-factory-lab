@@ -84,7 +84,7 @@ W12 found that one person moving failed robots first beats two repairing on site
 - 「排隊算 5 步」是用另一組種子（1000–1009）選出來的，挑對「2 人原地修理」最有利的值，也就是對原結論最嚴格。The weight of 5 was chosen on separate seeds for the largest output of two people on site, the strictest choice for the claim.
 - N2 和 N3 是簡單的規劃，不是現有的多機路徑規劃方法。更好的規劃可能讓原地修理反過來勝出。Both are simple planners, not established multi-robot path planning. A better one might put on-site repair ahead.
 - 派工不會避開目的地被擋的任務。Dispatch still hands out jobs whose cells are blocked.
-- 仍是同一個單行道場地；雙向道有更多路可繞。Same one-way floor; two-way roads offer more ways round.
+- 仍是同一個單行道場地。[W19](W19-two-way.md) 換成雙向道後，1 人先移開仍勝過 2 人原地，沒有打平。Same one-way floor. On two-way roads in W19 one person clearing first still beats two on site; there is no tie.
 - 各台前方原因只看第一條可走的路，是近似。Causes follow each robot's first choice of cell and are approximate.
 - 沒有重測 W13 的 10 種假設改變。W13's ten changed assumptions were not repeated with detours.
 

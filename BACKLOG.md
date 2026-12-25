@@ -108,3 +108,10 @@ Question: how can 1,000 robots all get new software without interrupting product
 - [x] E64 Does updating at the next charge bias the first batch when old robots charge more often?
 - [x] E65 Interactive offline dashboard with the same numbers as Python.
 - [ ] E66 Bilingual report.
+
+# Follow-up — W19 second floor
+- [x] E67 Fleet size on two-way roads: the peak remains.
+- [x] E68 Clearing first on two-way roads: wins 18 of 18; W14's tie does not hold.
+- [x] E69 A failure costs 15–35 times its down time with fixed routes.
+- [ ] Is it the cells with a single way out that break the tie? Same floor with turning at every cell.
+- [ ] Route "queues" above 80 robots on the one-way floor.

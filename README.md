@@ -38,11 +38,12 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W15 | [1,000 台完整模型 Site model](docs/findings/W15-site-model.md) | `python3 -m experiments.w15_site` |
 | W16 | [16 種情境 Sixteen scenarios](docs/findings/W16-scenarios.md) | `python3 -m experiments.w16_scenarios` |
 | W17 | [不中斷生產的更新 Updating without interruption](docs/findings/W17-update-strategies.md) | `python3 -m experiments.w17_strategies` |
+| W19 | [雙向道 Two-way roads](docs/findings/W19-two-way.md) | `python3 -m experiments.w19_two_way` |
 
 ## 重跑並比對 · Reproduce and compare
 
     python3 reproduce.py w3     # 一週 one week
-    python3 reproduce.py        # 全部，四核心約 70 分鐘 everything, about 70 minutes on four cores
+    python3 reproduce.py        # 全部，四核心約 80 分鐘 everything, about 80 minutes on four cores
 
 結果相同或不同都歡迎開 issue，假設和你的現場不同也是。Please open an issue whether or not it matches, or if an assumption differs from your site.
 

@@ -254,3 +254,16 @@ W15's site for 48 hours, dual-system robots, 1% failed installs and rollbacks, 1
 
 # E64 — Why good versions are stopped
 Normal site with aging batteries where the oldest 20% fail 3 times as often. The new version equals the old. Seeds 1000–1299, checks against 0.10%, against the fleet's real mean of 0.14%, and against robots on the old version. "Newcomers only": U4 gives places only to robots that plug in after the batch opened. Regenerate with `python3 -m experiments.w17_strategies`, about 25 minutes on four cores.
+
+# E67 — Two-way roads: the floor and fleet size
+Same 20 × 20 area and doors. Roads two lanes wide at rows and columns 0–1, 6–7, 12–13 and 18–19, storage of 4 × 4 cells between them, 256 road cells. Rows run left in the upper lane and right in the lower; columns run down in the left lane and up in the right. The four cells of a crossing form a small roundabout. Between crossings a robot may turn into the other lane at even positions from one lane and odd positions from the other, so no two cells lead to each other. Head-on pairs cannot arise and every ring has at least four robots; W9's release applies unchanged.
+
+20 to 120 robots, seeds 0–29, fixed routes: traffic only, with charging, and with failures and two staff for both ways of clearing. The best fleet must clearly beat 120 robots. Route "queues" with two staff is reported, not judged.
+
+Hand checks: (7, 7) to (7, 10) takes 3 moves; with (7, 9) failed it takes 19, round the block above. From (7, 8) there is then no way out. Four robots that fill a roundabout and each want to go halfway round turn at ticks 10 and 20 and are done at 26. One robot equals a job-by-job calculation, with and without failures.
+
+# E68 — Clearing first on two-way roads
+26, 38 and 51 robots, the density of W14's 40, 60 and 80, one charger per 4, W14's three routes and queue weight 5. Moving first against on site with the same staff: 18 comparisons, seeds 0–29. One person moving first against two on site: fixed routes, seeds 0–29, must be clearly better; route "queues", seeds 0–99, is a tie if the whole 95% interval lies within 3% of the output of two on site.
+
+# E69 — What a failure costs on two-way roads
+Two staff on site against no failures, same fleets. Output lost must be at least 5 times the share of time that robots are failed, waiting or in repair. Rules for E67–E69 are at the top of `experiments/w19_two_way.py`. Regenerate with `python3 -m experiments.w19_two_way`, about 8 minutes on four free cores.

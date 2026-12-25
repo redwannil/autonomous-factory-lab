@@ -36,8 +36,9 @@ W1 的結果沒有週次字首，是 `shifts.csv`、`summary.csv` 和 `e02_`–`
 | W15 | [W15-site-model](findings/W15-site-model.md) | site | w15_site | `w15_*` |
 | W16 | [W16-scenarios](findings/W16-scenarios.md) | site | w16_scenarios | `w16_*` |
 | W17 | [W17-update-strategies](findings/W17-update-strategies.md) | site | w17_strategies | `w17_*` |
+| W19 | [W19-two-way](findings/W19-two-way.md) | twoway, plant, detour | w19_two_way | `w19_*` |
 
-W4 是 [calculator.html](../calculator.html) 和 `cli.py`。W4 is the calculator and `cli.py`.
+W18 是 [Dashboard](../dashboard/index.html)。W18 is the dashboard. W4 是 [calculator.html](../calculator.html) 和 `cli.py`。W4 is the calculator and `cli.py`.
 
 ## 舊檔名 · Old names
 

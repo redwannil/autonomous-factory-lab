@@ -69,3 +69,6 @@ A separate reviewer went through W1–W17 and found 1 critical, 7 major and 16 m
 - W1, W5, W8, W12, W15: intervals and wording. W6: two columns had the same name. CI now also runs on pull requests.
 
 Not changed: "agrees" in W15 and W16 still means within twice the 95% margin, now with a note on weak checks; most tests on published rows still compare the code with its own output; the owner's address in old commits is for the owner to decide.
+
+# 2026-12-25 — W19
+E67–E69 completed. Second floor with two-way roads (factory/twoway.py, 256 road cells). 3,390 shifts, seeds 0–29, and 0–99 for the tie; layout and rules tried out on seeds 1000 and up only. A, B, C1 and D hold; C2, the tie when robots avoid queues, does not (one person moving first +3.3, +4.9 and +7.1%). At 26 robots that gain only just passes the 3% limit. Evidence: the full run was made twice and all jobs, blocked and down times were identical; the second run skipped finding causes where they are not used, which only saves time. Earlier results and baseline.csv unchanged. Findings in docs/findings/W19-two-way.md.

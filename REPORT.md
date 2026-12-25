@@ -91,6 +91,6 @@ A summary of twelve weeks of simulation and a follow-up on detours (W14). Every 
 需要 Python 3.11 以上，不用安裝套件。Python 3.11 or later, no packages.
 
     python3 reproduce.py w3     # 只跑一週 one week
-    python3 reproduce.py        # 全部，四核心約 70 分鐘 everything, about 70 minutes on four cores
+    python3 reproduce.py        # 全部，四核心約 80 分鐘 everything, about 80 minutes on four cores
 
 程式在暫存資料夾重跑，再逐檔和 `results/` 比對，不會改動專案。It reruns in a temporary folder and compares every file with `results/`; the project is not changed.
