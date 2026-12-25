@@ -119,8 +119,11 @@ def at_night(t):
 
 def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1", *,
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
-                  buffer=BUFFER, minutes=2880, start=START, seed=42):
-    """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes."""
+                  buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None):
+    """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
+
+    nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
+    """
     checks = strategy in ("U2", "U4", "U5", "U6", "U7")
     batches = [] if strategy == "none" else [*trial, robots] if checks else [robots]
     shares = (failure, new_failure, *limits[2:6], limits.night_staff, limits.parts, limits.variant,
@@ -548,7 +551,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                              and seen[0] >= batches[batch - 1] * observe):
             check_at = None
             if (worse_than(seen, control) if strategy in ("U6", "U7")
-                    else looks_worse(*seen, failure)):
+                    else looks_worse(*seen, failure if nominal is None else nominal)):
                 stop_batch, stop_minute = batch, t
                 roll_back(t)
                 changed, batch = True, len(batches)

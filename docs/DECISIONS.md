@@ -51,3 +51,6 @@ A robot that loses its connection works on for 15 minutes and then stops. In W6 
 
 # D018
 On 2026-12-25 the owner asked for work to continue without a question at each step, for enough scenarios to be built first, and for Claude to merge the pull requests. W16 therefore grew from seven to sixteen scenarios without a separate draft. Defaults chosen this way are listed in the findings.
+
+# D019
+W17 adds two strategies to the approved five: U6 compares with robots still on the old version, U7 also keeps checking after the rollout. Trying out U1 to U5 showed that a nominal failure rate stops most good versions on a site whose robots really fail more often, and that a late bug passes every check that ends with the rollout. Both are known practice for web services.

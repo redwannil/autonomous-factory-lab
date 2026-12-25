@@ -5,11 +5,12 @@ from random import Random
 
 from experiments.w15_site import CHECKS, SEEDS, charging_share, run
 from experiments.w16_scenarios import run as run16
+from experiments.w17_strategies import run as run17
 from factory.ota import simulate_ota
 from factory.recovery import simulate_recovery
 from factory.reliability import simulate_shift
 from factory.site import (BUFFER, BUGS, MORE, NORMAL, OUTAGE, STRATEGIES, Limits, outages,
-                          simulate_site)
+                          simulate_site, worse_than)
 
 RESULTS = Path(__file__).parent.parent / "results"
 SHIFT = dict(staff=10, minutes=1200)
@@ -156,6 +157,37 @@ class SiteTest(unittest.TestCase):
             rows = {(r["site"], r["case"], r["seed"]): r["successes"] for r in csv.DictReader(f)}
         for job in (("ample", "all", 3), ("tight", "old robots", 8), ("ample", "update, late bug", 0)):
             self.assertEqual(rows[job[0], job[1], str(job[2])], str(run16(job)[0]))
+
+    def test_side_by_side_rule_by_hand(self):
+        # Equal numbers of jobs, 6 of 6 failures on the new version: 1/64, not below 1%. 7 of 7 is.
+        self.assertFalse(worse_than((100, 6), (100, 0)))
+        self.assertTrue(worse_than((100, 7), (100, 0)))
+        # A tenth of the jobs, 3 of 4 failures: 4 x 0.001 x 0.9 + 0.0001 = 0.37%.
+        self.assertTrue(worse_than((10, 3), (90, 1)))
+        self.assertFalse(worse_than((10, 3), (90, 1), alpha=.0036))
+        self.assertFalse(worse_than((0, 0), (100, 9)))
+
+    def test_only_watching_on_finds_a_late_bug(self):
+        late = Limits(charging=True, late=5)
+        for seed in range(3):
+            u6, u7 = (simulate_site(s, .001, late, "R2", seed=seed) for s in ("U6", "U7"))
+            self.assertEqual((u6.stop_batch, u7.stop_batch), (0, 4))
+            self.assertEqual((u6.on_new, u7.on_new), (1000, 0))
+            self.assertGreater(u7.successes, 1.1 * u6.successes)
+
+    def test_nominal_rate_only_matters_to_checks_against_it(self):
+        site = Limits(charging=True, aging=.3, old=3)
+        for strategy, same in (("U2", False), ("U4", False), ("U6", True)):
+            strict, loose = ([simulate_site(strategy, .001, site, seed=s, nominal=n).stop_batch
+                              for s in range(4)] for n in (.0001, .01))
+            self.assertEqual(strict == loose, same)
+
+    def test_w17_published(self):
+        with open(RESULTS / "w17_shifts.csv", newline="") as f:
+            rows = {tuple(r.values())[:4]: list(r.values())[4:] for r in csv.DictReader(f)}
+        for job in (("normal", "good", "U7", 3), ("all scenarios", "twice", "U4", 11),
+                    ("normal", "late bug", "U7", 20)):
+            self.assertEqual(rows[(*job[:3], str(job[3]))], [str(v) for v in run17(job)[:-1]])
 
     def test_invalid(self):
         for arguments in (("other",), ("U3",), ("U1", 2), ("U1", 0, Limits(aging=.3)),
