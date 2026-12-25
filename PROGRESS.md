@@ -72,3 +72,6 @@ Not changed: "agrees" in W15 and W16 still means within twice the 95% margin, no
 
 # 2026-12-25 — W19
 E67–E69 completed. Second floor with two-way roads (factory/twoway.py, 256 road cells). 3,390 shifts, seeds 0–29, and 0–99 for the tie; layout and rules tried out on seeds 1000 and up only. A, B, C1 and D hold; C2, the tie when robots avoid queues, does not (one person moving first +3.3, +4.9 and +7.1%). At 26 robots that gain only just passes the 3% limit. Evidence: the full run was made twice and all jobs, blocked and down times were identical; the second run skipped finding causes where they are not used, which only saves time. Earlier results and baseline.csv unchanged. Findings in docs/findings/W19-two-way.md.
+
+# 2026-12-25 — E66
+REPORT.md now covers W1 to W19: the answer on updating 1,000 robots, six conclusions, which of them held under changed assumptions, detours and a second floor, what was overturned, and what is not new. Its main figures are checked against the results by tests/test_report.py. No external feedback exists yet.
