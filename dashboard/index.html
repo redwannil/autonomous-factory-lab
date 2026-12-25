@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機器人更新模擬器 · Robot update simulator</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--ink:#191919;--soft:#666;--rule:#dededb;--a:#257de0;--b:#f47230;--bad:#b3261e;--tint:#eef4fc;--good:#006c10;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;--c8:#ec4647;--c9:#8a8a86;--c10:#c9c9c4;--on:#fff;--on10:#0b0b0b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--soft:#a3a3a3;--rule:#363636;--a:#338ced;--b:#e76624;--bad:#ff8a80;--tint:#1b2737;--good:#53c556;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;--c8:#eb6263;--c9:#8c8c8c;--c10:#4f4f4f;--on:#0b0b0b;--on10:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 4px}p{margin:0}
+small,.soft{color:var(--soft);font-size:14px}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:16px;min-width:0}
+.card+.card{margin-top:16px}
+.field{margin-top:12px}.field label{display:block;font-size:14px}.field small{display:block;font-size:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+input,select{width:100%;margin-top:4px;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+[aria-invalid=true]{border-color:var(--bad)}
+.error{color:var(--bad);font-size:13px}.error:empty{display:none}
+button.act{padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+button.act:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stale{opacity:.45}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600}td small{display:block;font-size:12px}
+pre{margin:8px 0 0;padding:10px;background:var(--tint);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+ul{margin:8px 0 0;padding-left:20px;font-size:14px}summary{cursor:pointer}
+svg{display:block;touch-action:pan-y}svg text{font-size:12px;fill:var(--soft)}
+#tip{position:fixed;z-index:2;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;padding:6px 10px;border-radius:4px;display:none;white-space:pre-line;max-width:260px}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.presets button[aria-pressed=true]{border-color:var(--a);background:var(--tint);font-weight:600}
+.presets small,.field label small{display:inline}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--a)}.check small{display:block;font-size:12px}
+.check:has(:disabled){opacity:.5;cursor:default}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+details{margin-top:16px}#settings{margin:0}#settings>summary{font-size:18px}dt{font-weight:600;font-size:14px;margin-top:8px}dd{margin:0;font-size:14px}
+.verdict{font-size:22px;font-weight:600;line-height:1.35;margin-top:8px}
+.rules{list-style:none;padding:0;margin:12px 0 0}.rules li{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--rule)}
+.rules small{display:block}.pass,.fail,.unsure{font-weight:600}.pass{color:var(--good)}.fail{color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.tiles div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:14px}.tiles strong{display:block;font-size:24px;line-height:1.3}.tiles small{display:block;font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.legend i.key{height:3px;width:18px;vertical-align:4px}
+.note{background:var(--tint);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14px}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}input,select,button.act{min-height:44px}.check input{min-height:0}.check{min-height:36px}.rules li{grid-template-columns:88px 1fr}th,td{padding:8px 4px}.tiles{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>更新 1,000 台機器人，能不能不中斷生產？</h1>
+<p class="soft">Can 1,000 robots get new software without interrupting production? · 模擬 48 小時 48 simulated hours</p>
+<p class="note"><strong>所有輸入都是假設，也沒有地圖和交通，不可用於實際決策。</strong><br><small>Synthetic inputs, no map or traffic. Not for real decisions.</small></p>
+<div class="presets" role="group" aria-label="常用情況 Presets"></div>
+<div class="layout">
+  <form class="card" novalidate></form>
+  <div>
+    <section class="card" aria-label="結果 Result"><p id="status" class="soft" role="status">計算中 · Running</p><div id="results"></div></section>
+    <section class="card"><h2>每小時完成的工作 <small>Jobs done per hour</small></h2><div class="chart" id="hourly"></div></section>
+    <section class="card"><h2>已使用新版本的機器人 <small>Robots on the new version</small></h2><div class="chart" id="share"></div></section>
+    <section class="card"><h2>機器人的時間用在哪裡 <small>Where robot time goes</small></h2><div class="chart" id="used"></div><div id="states"></div></section>
+    <section class="card"><div class="bar"><h2>用 Python 重現 <small>Repeat it in Python</small></h2><button type="button" class="act" id="copy">複製 · Copy</button></div>
+      <p class="hint">在專案根目錄開啟 python3 後貼上，結果應完全相同。Paste into python3 in the project root; the numbers must be the same.</p>
+      <pre id="command" tabindex="0" aria-label="Python"></pre><p class="hint" id="expect"></p></section>
+    <section class="card"><h2>假設與限制 <small>Assumptions</small></h2><ul>
+      <li>每台機器人每分鐘做一件工作，每件有 0.1% 機會失敗；維修 10 分鐘。<br><small>One job a minute, 0.1% fail, 10-minute repairs.</small></li>
+      <li>第 2 小時下令更新，每台安裝 10 分鐘。<br><small>The update is ordered at hour 2 and takes 10 minutes per robot.</small></li>
+      <li>比較對象是同一個種子、同樣情境但不更新的工廠。<br><small>Compared with the same seed and scenarios without an update.</small></li>
+      <li>沒有地圖、交通，以及擋路的故障機器人。<br><small>No map, no traffic, no broken robots in the way.</small></li>
+      <li>一次模擬不是 50 次的研究；結論請看 W17。<br><small>One run is not the 50-run study; see W17 for the findings.</small></li></ul></section>
+  </div>
+</div>
+</main>
+<div id="tip"></div><div id="spoken" class="hidden" aria-live="polite"></div>
+
+<!-- Mirrors factory/site.py. tests/test_dashboard.py runs this block in Node and requires exactly
+     the same numbers as Python. The random numbers are copied from calculator.html. -->
+<script id="models">
+const Site = (() => {
+  // --- Python's random.Random: MT19937 plus its seeding rules. ---
+  const K = (() => {        // SHA-512 constants from the first 80 primes
+    const primes = [];
+    for (let n = 2; primes.length < 80; n++) if (primes.every(p => n % p)) primes.push(n);
+    const root = (n, k) => {  // integer k-th root by bisection
+      let lo = 0n, hi = 1n << 80n;
+      while (hi - lo > 1n) { const m = (lo + hi) >> 1n; if (m ** k <= n) lo = m; else hi = m; }
+      return lo;
+    };
+    const low = (1n << 64n) - 1n;
+    return {round: primes.map(p => root(BigInt(p) << 192n, 3n) & low),
+            start: primes.slice(0, 8).map(p => root(BigInt(p) << 128n, 2n) & low)};
+  })();
+
+  function sha512(bytes) {
+    const low = (1n << 64n) - 1n, rot = (x, n) => ((x >> n) | (x << (64n - n))) & low;
+    const data = [...bytes, 128];
+    while (data.length % 128 !== 112) data.push(0);
+    for (let i = 15; i >= 0; i--) data.push(Number((BigInt(bytes.length * 8) >> BigInt(8 * i)) & 255n));
+    const h = [...K.start];
+    for (let at = 0; at < data.length; at += 128) {
+      const w = [];
+      for (let i = 0; i < 16; i++) w.push(data.slice(at + 8 * i, at + 8 * i + 8).reduce((v, b) => v << 8n | BigInt(b), 0n));
+      for (let i = 16; i < 80; i++) {
+        const x = w[i - 15], y = w[i - 2];
+        w.push((w[i - 16] + (rot(x, 1n) ^ rot(x, 8n) ^ x >> 7n) + w[i - 7] + (rot(y, 19n) ^ rot(y, 61n) ^ y >> 6n)) & low);
+      }
+      let [a, b, c, d, e, f, g, z] = h;
+      for (let i = 0; i < 80; i++) {
+        const t1 = z + (rot(e, 14n) ^ rot(e, 18n) ^ rot(e, 41n)) + ((e & f) ^ (~e & low & g)) + K.round[i] + w[i];
+        const t2 = (rot(a, 28n) ^ rot(a, 34n) ^ rot(a, 39n)) + ((a & b) ^ (a & c) ^ (b & c));
+        [z, g, f, e, d, c, b, a] = [g, f, e, (d + t1) & low, c, b, a, (t1 + t2) & low];
+      }
+      [a, b, c, d, e, f, g, z].forEach((v, i) => { h[i] = (h[i] + v) & low; });
+    }
+    return h.flatMap(v => Array.from({length: 8}, (_, i) => Number(v >> BigInt(56 - 8 * i) & 255n)));
+  }
+
+  class Random {
+    constructor(seed) {     // a non-negative integer or a string, as in Python
+      let value = 0n;
+      if (typeof seed === "string") {
+        const bytes = [...new TextEncoder().encode(seed)];
+        for (const b of [...bytes, ...sha512(bytes)]) value = value << 8n | BigInt(b);
+      } else value = BigInt(seed);
+      const key = [];
+      do { key.push(Number(value & 0xffffffffn)); value >>= 32n; } while (value);
+      const mt = this.mt = new Uint32Array(624);
+      mt[0] = 19650218;
+      for (let i = 1; i < 624; i++) mt[i] = Math.imul(1812433253, mt[i - 1] ^ mt[i - 1] >>> 30) + i;
+      let i = 1, j = 0;
+      for (let k = Math.max(624, key.length); k; k--) {
+        mt[i] = (mt[i] ^ Math.imul(mt[i - 1] ^ mt[i - 1] >>> 30, 1664525)) + key[j] + j;
+        if (++i > 623) { mt[0] = mt[623]; i = 1; }
+        if (++j >= key.length) j = 0;
+      }
+      for (let k = 623; k; k--) {
+        mt[i] = (mt[i] ^ Math.imul(mt[i - 1] ^ mt[i - 1] >>> 30, 1566083941)) - i;
+        if (++i > 623) { mt[0] = mt[623]; i = 1; }
+      }
+      mt[0] = 0x80000000;
+      this.at = 624;
+    }
+    word() {
+      const mt = this.mt;
+      if (this.at > 623) {
+        for (let k = 0; k < 624; k++) {
+          const y = mt[k] & 0x80000000 | mt[(k + 1) % 624] & 0x7fffffff;
+          mt[k] = mt[(k + 397) % 624] ^ y >>> 1 ^ (y & 1 ? 0x9908b0df : 0);
+        }
+        this.at = 0;
+      }
+      let y = mt[this.at++];
+      y ^= y >>> 11; y ^= y << 7 & 0x9d2c5680; y ^= y << 15 & 0xefc60000;
+      return (y ^ y >>> 18) >>> 0;
+    }
+    random() { const a = this.word() >>> 5, b = this.word() >>> 6; return (a * 67108864 + b) / 9007199254740992; }
+    uniform(a, b) { return a + (b - a) * this.random(); }
+    bits(k) { return this.word() >>> 32 - k; }          // getrandbits, 0 < k <= 32
+    below(n) {
+      const k = 32 - Math.clz32(n);
+      let r = this.bits(k);
+      while (r >= n) r = this.bits(k);
+      return r;
+    }
+    randint(a, b) { return a + this.below(b - a + 1); }
+    sample(population, k) {
+      const n = population.length, result = [];
+      let size = 21, table = 1;
+      if (k > 5) { while (table < 3 * k) table *= 4; size += table; }
+      if (n <= size) {
+        const pool = [...population];
+        for (let i = 0; i < k; i++) {
+          const j = this.below(n - i);
+          result.push(pool[j]);
+          pool[j] = pool[n - i - 1];
+        }
+      } else {
+        const chosen = new Set();
+        for (let i = 0; i < k; i++) {
+          let j = this.below(n);
+          while (chosen.has(j)) j = this.below(n);
+          chosen.add(j);
+          result.push(population[j]);
+        }
+      }
+      return result;
+    }
+  }
+
+  // --- Python helpers. ---
+  function round(x) {               // to a whole number, exact ties go to the even one
+    const low = Math.floor(x), rest = x - low;
+    return rest < .5 || rest === .5 && low % 2 === 0 ? low : low + 1;
+  }
+  // Binary heap of numbers: replace the smallest value.
+  function replaceMin(heap, value) {
+    const n = heap.length;
+    let i = 0;
+    for (;;) {
+      let child = 2 * i + 1;
+      if (child >= n) break;
+      if (child + 1 < n && heap[child + 1] < heap[child]) child++;
+      if (heap[child] >= value) break;
+      heap[i] = heap[child];
+      i = child;
+    }
+    heap[i] = value;
+  }
+  const range = (a, b) => Array.from({length: Math.max(0, b - a)}, (_, i) => a + i);
+  const add = (map, key, item) => { const list = map.get(key); if (list) list.push(item); else map.set(key, [item]); };
+  const take = (map, key, none = []) => { const value = map.get(key); map.delete(key); return value === undefined ? none : value; };
+
+  // --- Constants of factory/site.py and the modules it uses. ---
+  const C = {REPAIR: 10, UPDATE: 10, START: 120, ALPHA: .01, REFLASH: 30, FALLBACK: 5, OUTAGE: 60,
+             ROLLBACK: {R1: 10, R2: 2}, RUNTIME: 480, FULL_CHARGE: 120, DOCKING: 5, LOW: .2,
+             WATCH: 120, BUFFER: 15, AREAS: 10, CONFLICT: 2, FALSE_STOP: .05, BLIND: 5, DAY: 1440,
+             CHARGER_REPAIR: 240, PART: 240, OLDEST: .2, HAZARD: 120, HAZARD_RATE: 20, BUG: 20, LATE: 720, BUSY: .7};
+  const STRATEGIES = ["none", "U1", "U2", "U3", "U4", "U5", "U6", "U7"];
+  const AT_CHARGE = ["U3", "U4", "U5", "U6", "U7"], CHECKS = ["U2", "U4", "U5", "U6", "U7"];
+  const STATES = ["working", "waiting_for_staff", "in_repair", "updating", "charging", "charger_queue",
+                  "offline", "conflict", "false_stop", "waiting_for_part", "idle"];
+  const LIMITS = {charging: false, aging: 0, sensors: 0, conflicts: 0, install_fail: 0, rollback_fail: 0, offline: 0,
+                  area_offline: 0, server_cuts: 0, chargers_out: 0, power_cut: 0, night_staff: 0, parts: 0, old: 1,
+                  hazard: 0, variant: 0, late: 1, swing: 0};
+  const NORMAL = {...LIMITS, charging: true, aging: .3, sensors: .02, conflicts: .005, install_fail: .01,
+                  rollback_fail: .01, offline: .05, area_offline: C.OUTAGE / (C.AREAS * C.DAY)};
+  const MORE = {server_cuts: 1, chargers_out: .05, power_cut: 60, night_staff: .5, parts: .1, old: 3,
+                hazard: C.HAZARD / (C.AREAS * C.DAY)};
+  const BUGS = {variant: .1, late: 5};
+  const DEFAULTS = {strategy: "none", new_failure: .001, limits: LIMITS, design: "R1", trial: [30, 100], observe: 120,
+                    robots: 1000, staff: 12, chargers: 240, failure: .001, buffer: C.BUFFER, minutes: 2880,
+                    start: C.START, seed: 42, nominal: null};
+
+  // --- factory/ota.py, factory/gap.py and the helpers of factory/site.py ---
+  function looksWorse(attempts, failures, old) {
+    if (!failures) return false;
+    const mean = attempts * old;
+    let term = Math.exp(-mean), below = 0;
+    for (let k = 0; k < failures; k++) { below += term; term *= mean / (k + 1); }
+    return Math.max(0, 1 - below) < C.ALPHA;
+  }
+  const logFactorial = [0];
+  function binomial(n, k, p) {
+    for (let i = logFactorial.length; i <= n; i++) logFactorial.push(logFactorial[i - 1] + Math.log(i));
+    return Math.exp(logFactorial[n] - logFactorial[k] - logFactorial[n - k] + k * Math.log(p) + (n - k) * Math.log1p(-p));
+  }
+  function worseThan(now, old, alpha = C.ALPHA) {
+    const total = now[1] + old[1], share = now[0] / Math.max(1, now[0] + old[0]);
+    if (!now[1] || !(0 < share && share < 1)) return false;
+    let tail = 0;
+    for (let k = now[1]; k <= total; k++) tail += binomial(total, k, share);
+    return tail < alpha;
+  }
+  function outages(rng, share, minutes, length = C.OUTAGE) {
+    const starts = [], mean = length * (1 - share) / share;
+    let t = rng.random() < share ? -rng.random() * length : -Math.log(1 - rng.random()) * mean;
+    while (t < minutes) {
+      starts.push(Math.max(1, Math.ceil(t)));
+      t += length - Math.log(1 - rng.random()) * mean;
+    }
+    return starts;
+  }
+  const atNight = t => t % C.DAY >= C.DAY / 2;
+
+  function check({strategy, new_failure, limits: l, design, robots, staff, chargers, failure, buffer, minutes, start, observe}, batches) {
+    const share = [failure, new_failure, l.sensors, l.conflicts, l.install_fail, l.rollback_fail, l.night_staff, l.parts, l.variant, l.swing];
+    if (!STRATEGIES.includes(strategy) || !["R1", "R2"].includes(design)
+        || Math.min(robots, staff, chargers, minutes, observe, start) < 1 || buffer < 0
+        || !share.every(p => 0 <= p && p <= 1)
+        || ![l.aging, l.offline, l.area_offline, l.chargers_out, l.hazard].every(p => 0 <= p && p < 1)
+        || Math.min(l.old, l.late) < 1 || Math.min(l.server_cuts, l.power_cut) < 0
+        || !l.charging && (l.aging || l.chargers_out || l.power_cut)
+        || AT_CHARGE.includes(strategy) && !l.charging
+        || batches.some((b, i) => (i ? batches[i - 1] : 0) >= b)) {
+      throw new RangeError("Check strategy, design, limits, batches, fleet, staff and duration");
+    }
+  }
+
+  // simulate_site(). Same names and order as in Python, since the order decides who gets which draw.
+  function simulate(settings = {}) {
+    const p = {...DEFAULTS, ...settings, limits: {...LIMITS, ...settings.limits}};
+    const {strategy, new_failure, limits, design, trial, observe, robots, staff, chargers, failure, buffer, minutes,
+           start, seed, nominal} = p;
+    const checks = CHECKS.includes(strategy), atCharge = AT_CHARGE.includes(strategy);
+    const beside = strategy === "U6" || strategy === "U7", offers = strategy === "U3" || strategy === "U4";
+    const batches = strategy === "none" ? [] : checks ? [...trial, robots] : [robots];
+    check(p, batches);
+    const stream = name => new Random(`${name}-${seed}`);
+    const draw = new Random(seed), fault = stream("fault"), nervousDraw = stream("nervous"), clash = stream("conflict");
+    const everyRobot = range(0, robots);
+
+    const bad = stream("sensor").sample(everyRobot, round(robots * limits.sensors));
+    const nervous = bad.filter((_, i) => i % 2 === 0).sort((a, b) => a - b);
+    const blind = new Uint8Array(robots);
+    bad.forEach((r, i) => { if (i % 2) blind[r] = 1; });
+    const rates = [failure, new_failure, Math.min(1, failure * C.BLIND), Math.min(1, new_failure * C.BLIND)];
+
+    let active = [[], [], [], []];
+    const zeros = () => Array(robots).fill(0);
+    const version = zeros(), want = zeros(), target = zeros(), told = zeros(), stamp = zeros(), started = zeros();
+    const up = Array(robots).fill(true), inside = Array(robots).fill(false), gaveUp = Array(robots).fill(false);
+    const job = Array(robots).fill(null), state = Array(robots).fill("working"), since = zeros();
+    let clock = 0;
+    const back = new Map(), done = new Map(), low = new Map();
+    const used = Object.fromEntries(STATES.map(s => [s, 0]));
+    const hourly = Array(Math.ceil(minutes / 60)).fill(0), trace = [], workers = Array(staff).fill(0), waits = [];
+    let attempts = 0, failures = 0, waiting = 0, inRepair = 0, reflashes = 0;
+    let stopBatch = 0, stopMinute = 0, updatedAt = 0, onNew = 0;
+    let seen = [0, 0], control = [0, 0], batch = 0, checkAt = null, quota = 0, cleared = false, watchFrom = 0;
+    const before = [0, 0];
+
+    const full = zeros(), fuel = zeros(), refill = zeros(), activeFrom = zeros();
+    const line = [], plugged = new Map();
+    let head = 0, free = chargers;
+
+    const darkFrom = zeros(), darkUntil = zeros(), lost = new Map(), strand = new Map(), contact = new Map();
+    if (limits.offline) for (const r of everyRobot) {
+      for (const t of outages(new Random(`link-${seed}-${r}`), limits.offline, minutes)) add(lost, t, r);
+    }
+    if (limits.area_offline) for (let a = 0; a < C.AREAS; a++) {
+      for (const t of outages(new Random(`area-${seed}-${a}`), limits.area_offline, minutes)) {
+        for (let r = a; r < robots; r += C.AREAS) add(lost, t, r);
+      }
+    }
+    const cuts = stream("server");
+    for (let i = 0; i < limits.server_cuts; i++) {
+      const t = cuts.randint(1, minutes);
+      for (const r of everyRobot) add(lost, t, r);
+    }
+
+    const ages = stream("age"), age = everyRobot.map(() => ages.random());
+    const old = new Set(limits.old > 1 ? [...everyRobot].sort((a, b) => age[a] - age[b]).slice(round(robots * (1 - C.OLDEST))) : []);
+    const unsuited = new Set(stream("variant").sample(everyRobot, round(robots * limits.variant)));
+    const hazards = new Map();
+    if (limits.hazard) for (let a = 0; a < C.AREAS; a++) {
+      for (const t of outages(new Random(`hazard-${seed}-${a}`), limits.hazard, minutes, C.HAZARD)) {
+        for (let m = t; m < Math.min(t + C.HAZARD, minutes + 1); m++) add(hazards, m, a);
+      }
+    }
+    const more = stream("more"), part = stream("part"), installed = zeros();
+    const newBug = limits.late > 1 || unsuited.size > 0;
+
+    function added(robot, t, hazard) {
+      let rate = old.has(robot) ? failure * (limits.old - 1) : 0;
+      if (hazard && hazard.includes(robot % C.AREAS)) rate += failure * (C.HAZARD_RATE - 1);
+      if (version[robot]) {
+        if (unsuited.has(robot)) rate += new_failure * (C.BUG - 1);
+        if (limits.late > 1 && t - installed[robot] > C.LATE) rate += new_failure * (limits.late - 1);
+      }
+      return rate;
+    }
+
+    const away = round(staff * limits.night_staff);
+    function nextHuman(t) {
+      let who = 0, first = Infinity;
+      for (let k = 0; k < staff; k++) {
+        const at = Math.max(t, workers[k]);
+        const begin = k < away && atNight(at) ? Math.ceil((at + 1) / C.DAY) * C.DAY : at;
+        if (begin < first) { first = begin; who = k; }
+      }
+      return [who, first];
+    }
+
+    const broken = new Map(), mended = new Map(), count1 = (map, key) => map.set(key, (map.get(key) || 0) + 1);
+    if (limits.chargers_out) for (let c = 0; c < chargers; c++) {
+      for (const t of outages(new Random(`charger-${seed}-${c}`), limits.chargers_out, minutes, C.CHARGER_REPAIR)) {
+        count1(broken, t);
+        count1(mended, t + C.CHARGER_REPAIR);
+      }
+    }
+    const deadFrom = limits.power_cut ? stream("power").randint(1, minutes) : minutes + 1;
+    const paused = new Map(), restDraw = stream("rest");
+    let backlog = 0;
+
+    function tally(k, t) {
+      if (k % 2) return checks && batch && (checkAt === null || t > checkAt - observe) ? seen : null;
+      return beside ? batch ? control : before : null;
+    }
+    const kind = robot => version[robot] + 2 * blind[robot];
+
+    function enter(robot, next, t) {
+      used[state[robot]] += Math.max(0, Math.min(t, minutes) - Math.min(since[robot], minutes));
+      state[robot] = next;
+      since[robot] = t;
+    }
+    function goDown(robot, reason, next, t, finish = null) {
+      if (inside[robot]) {
+        inside[robot] = false;
+        fuel[robot] -= t - activeFrom[robot] + 1;
+      }
+      up[robot] = false;
+      job[robot] = reason;
+      enter(robot, next, t);
+      if (finish !== null) add(done, finish, robot);
+    }
+    function callHuman(robot, reason, t, length) {
+      let begin;
+      if (away) {
+        let k;
+        [k, begin] = nextHuman(t);
+        workers[k] = begin + length;
+      } else {
+        begin = Math.max(t, workers[0]);
+        replaceMin(workers, begin + length);
+      }
+      waits.push(begin - t);
+      if (begin > minutes) waiting++;
+      if (begin <= minutes && minutes < begin + length) inRepair++;
+      stamp[robot] = ++clock;
+      goDown(robot, reason, "waiting_for_staff", t, begin + length);
+      enter(robot, "in_repair", begin);
+    }
+    const begins = (robot, t) => { if (t < minutes) started[robot] = 1; };
+    function reconcile(robot, t) {
+      if (want[robot] === version[robot] || want[robot] && atCharge) return false;
+      if (want[robot]) {
+        begins(robot, t);
+        goDown(robot, "install", "updating", t, t + C.UPDATE);
+      } else goDown(robot, "rollback", "updating", t, t + C.ROLLBACK[design]);
+      return true;
+    }
+    function instruct(robot, t, value) {
+      stamp[robot] = ++clock;
+      want[robot] = value && !gaveUp[robot] ? 1 : 0;
+      told[robot] = t;
+      if (plugged.has(robot) && want[robot] > version[robot]) begins(robot, t);
+      if (up[robot]) reconcile(robot, t);
+    }
+    function offer(robot, t) {
+      if (quota && offers && !target[robot] && darkUntil[robot] <= t) {
+        quota--;
+        target[robot] = 1;
+        instruct(robot, t, 1);
+      }
+    }
+    function rollBack(t) {
+      quota = 0;
+      for (const robot of everyRobot) if (target[robot]) {
+        target[robot] = 0;
+        if (darkUntil[robot] <= t) instruct(robot, t, 0);
+      }
+    }
+    function change(robot, value, t) {      // switch() in Python
+      onNew += value - version[robot];
+      version[robot] = value;
+      installed[robot] = t;
+    }
+    function finishCharge(robot, t) {
+      const begun = plugged.get(robot), held = take(paused, robot, 0);
+      if (held) { add(done, t + held, robot); return false; }
+      const differs = want[robot] !== version[robot];
+      if (differs) {
+        const ready = Math.max(begun, told[robot]) + (want[robot] ? C.UPDATE : C.ROLLBACK[design]);
+        if (ready > t) { add(done, ready, robot); return false; }
+      }
+      plugged.delete(robot);
+      free++;
+      fuel[robot] = full[robot];
+      if (differs) {
+        const chance = want[robot] ? limits.install_fail : limits.rollback_fail;
+        if (chance && fault.random() < chance) {
+          if (want[robot]) { gaveUp[robot] = true; want[robot] = 0; }
+          if (design === "R1" || version[robot]) {
+            reflashes++;
+            callHuman(robot, "reflash", t, C.REFLASH);
+            return false;
+          }
+        } else change(robot, want[robot], t);
+      }
+      return true;
+    }
+    function release(robot, t) {
+      job[robot] = null;
+      if (reconcile(robot, t)) return;
+      if (limits.charging && fuel[robot] <= 0) {
+        line.push(robot);
+        goDown(robot, "charge", "charger_queue", t);
+      } else if (darkUntil[robot] > t && t >= darkFrom[robot] + buffer) goDown(robot, "offline", "offline", t);
+      else {
+        up[robot] = true;
+        enter(robot, "working", t);
+        add(back, t + 1, robot);
+      }
+    }
+    function plugIn(t) {
+      while (head < line.length && free > 0 && !(deadFrom <= t && t < deadFrom + limits.power_cut)) {
+        const robot = line[head++];
+        free--;
+        plugged.set(robot, t);
+        enter(robot, "charging", t);
+        const share = 1 - Math.max(0, fuel[robot]) / full[robot];
+        add(done, t + Math.max(1, round((t ? C.DOCKING : 0) + refill[robot] * share)), robot);
+        offer(robot, t);
+        if (want[robot] > version[robot]) begins(robot, t);
+      }
+    }
+
+    if (limits.charging) {
+      const wear = stream("battery");
+      for (const r of everyRobot) {
+        const capacity = 1 - limits.aging * age[r];
+        full[r] = (1 - C.LOW) * C.RUNTIME * capacity / wear.uniform(.9, 1.1);
+        refill[r] = (1 - C.LOW) * C.FULL_CHARGE * capacity;
+        const at = wear.random() * (full[r] + C.DOCKING + refill[r]);
+        fuel[r] = at < full[r] ? full[r] - at : full[r] * Math.max(0, at - full[r] - C.DOCKING) / refill[r];
+        if (at >= full[r]) {
+          line.push(r);
+          goDown(r, "charge", "charger_queue", 0);
+        }
+      }
+      free -= take(broken, 1, 0);
+      plugIn(0);
+    }
+    back.set(1, everyRobot.filter(r => up[r]));
+    let idleMinutes = 0;
+    const gap = () => Math.trunc(Math.log(1 - clash.random()) / Math.log(1 - limits.conflicts));
+    let skip = 0 < limits.conflicts && limits.conflicts < 1 ? gap() : 0;
+
+    for (let t = 1; t <= minutes; t++) {
+      for (const robot of take(back, t).sort((a, b) => stamp[a] - stamp[b])) {
+        if (up[robot] && !inside[robot]) {
+          active[kind(robot)].push(robot);
+          inside[robot] = true;
+          activeFrom[robot] = t;
+          if (limits.charging) add(low, t + Math.max(1, Math.ceil(fuel[robot])) - 1, robot);
+        }
+      }
+
+      let resting = new Set();
+      if (limits.swing) {
+        backlog += robots * C.BUSY * (1 + (atNight(t - 1) ? -1 : 1) * limits.swing);
+        const present = active.flat(), jobs = Math.trunc(backlog);
+        if (present.length > jobs) resting = new Set(restDraw.sample(present, present.length - jobs));
+        backlog -= present.length - resting.size;
+      }
+
+      const aside = [];
+      for (const r of nervous) if (inside[r] && nervousDraw.random() < C.FALSE_STOP) aside.push([r, "false_stop", t]);
+      if (limits.conflicts) {
+        const present = active[0].length + active[1].length + active[2].length + active[3].length;
+        const taken = new Set(aside.map(a => a[0]));
+        while (skip < present) {
+          let k = skip, g = 0;
+          while (k >= active[g].length) k -= active[g++].length;
+          const robot = active[g][k];
+          if (!taken.has(robot) && !resting.has(robot)) aside.push([robot, "conflict", t + C.CONFLICT - 1]);
+          skip += 1 + (limits.conflicts < 1 ? gap() : 0);
+        }
+        skip -= present;
+      }
+      for (const [robot, why, finish] of aside) {
+        const group = active[kind(robot)];
+        group.splice(group.indexOf(robot), 1);
+        goDown(robot, why, why, t - 1, finish);
+        fuel[robot] -= finish - t + 1;
+        if (why === "false_stop") resting.delete(robot);
+      }
+
+      const failed = [];
+      let good = 0, changed = false, everyone = null;
+      if (resting.size) {
+        idleMinutes += resting.size;
+        everyone = active;
+        active = active.map(group => group.filter(r => !resting.has(r)));
+      }
+      for (let k = 0; k < 4; k++) {
+        const group = active[k], rate = rates[k], size = group.length, hits = [];
+        for (let i = 0; i < size; i++) {
+          const u = draw.random();
+          if (u < rate) hits.push([u, i]);
+        }
+        attempts += size;
+        good += size - hits.length;
+        const count = tally(k, t);
+        if (count) {
+          if (lost.size || contact.size) {
+            for (const r of group) if (darkUntil[r] <= t) count[0]++;
+            for (const [, i] of hits) if (darkUntil[group[i]] <= t) count[1]++;
+          } else {
+            count[0] += size;
+            count[1] += hits.length;
+          }
+        }
+        for (const [u, i] of hits) failed.push([u / rate, group[i]]);
+        for (let h = hits.length - 1; h >= 0; h--) {
+          group[hits[h][1]] = group.at(-1);
+          group.pop();
+        }
+      }
+      const hazard = hazards.get(t);
+      if (old.size || hazard || newBug && onNew) {
+        for (let k = 0; k < 4; k++) for (const robot of active[k]) {
+          const rate = added(robot, t, hazard);
+          if (!rate) continue;
+          const u = more.random();
+          if (u < rate) {
+            good--;
+            failed.push([u / rate, robot]);
+            changed = true;
+            const count = tally(k, t);
+            if (count && darkUntil[robot] <= t) count[1]++;
+          }
+        }
+      }
+      if (everyone) { active = everyone; changed = true; }
+      hourly[Math.floor((t - 1) / 60)] += good;
+      for (const [, robot] of failed.sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+        failures++;
+        if (limits.parts && part.random() < limits.parts) goDown(robot, "part", "waiting_for_part", t, t + C.PART);
+        else callHuman(robot, "repair", t, C.REPAIR);
+      }
+
+      for (const robot of take(done, t)) {
+        const reason = job[robot];
+        if (reason === "part") {
+          callHuman(robot, "repair", t, C.REPAIR);
+          continue;
+        }
+        if (reason === "charge") {
+          if (!finishCharge(robot, t)) continue;
+        } else if (reason === "install") {
+          if (limits.install_fail && fault.random() < limits.install_fail) {
+            gaveUp[robot] = true;
+            want[robot] = 0;
+            if (design === "R1") {
+              reflashes++;
+              callHuman(robot, "reflash", t, C.REFLASH);
+            } else goDown(robot, "fallback", "updating", t, t + C.FALLBACK);
+            continue;
+          }
+          change(robot, 1, t);
+        } else if (reason === "rollback") {
+          if (limits.rollback_fail && fault.random() < limits.rollback_fail) {
+            reflashes++;
+            callHuman(robot, "reflash", t, C.REFLASH);
+            continue;
+          }
+          change(robot, 0, t);
+        } else if (reason === "reflash") change(robot, 0, t);
+        release(robot, t);
+      }
+
+      for (const robot of take(lost, t)) {
+        if (darkUntil[robot] < t) darkFrom[robot] = t;
+        darkUntil[robot] = t + C.OUTAGE;
+        add(strand, t + buffer, robot);
+        add(contact, t + C.OUTAGE, robot);
+      }
+      for (const robot of take(contact, t)) {
+        if (darkUntil[robot] !== t) continue;
+        if (want[robot] !== target[robot]) {
+          instruct(robot, t, target[robot]);
+          changed = true;
+        }
+        if (job[robot] === "offline") release(robot, t);
+        else if (plugged.has(robot)) offer(robot, t);
+      }
+      for (const robot of take(strand, t)) {
+        if (up[robot] && darkUntil[robot] > t && t >= darkFrom[robot] + buffer) {
+          goDown(robot, "offline", "offline", t);
+          changed = true;
+        }
+      }
+      for (const robot of take(low, t)) {
+        if (inside[robot] && fuel[robot] - (t - activeFrom[robot] + 1) <= 0) {
+          line.push(robot);
+          goDown(robot, "charge", "charger_queue", t);
+          changed = true;
+        }
+      }
+
+      let order = t === start;
+      if (checkAt === t || atCharge && checks && batch && !stopBatch && !cleared && seen[0] >= batches[batch - 1] * observe) {
+        checkAt = null;
+        if (beside ? worseThan(seen, control) : looksWorse(...seen, nominal === null ? failure : nominal)) {
+          stopBatch = batch;
+          stopMinute = t;
+          rollBack(t);
+          changed = true;
+          batch = batches.length;
+        } else if (batch < batches.length) order = true;
+        else {
+          cleared = true;
+          watchFrom = t;
+          seen = [0, 0];
+        }
+      } else if (strategy === "U7" && cleared && !stopBatch && (t - watchFrom) % C.WATCH === 0) {
+        if (worseThan(seen, before, C.ALPHA * C.WATCH / C.DAY)) {
+          stopBatch = batches.length + 1;
+          stopMinute = t;
+          rollBack(t);
+          changed = true;
+        }
+        seen = [0, 0];
+      }
+      if (order && batch < batches.length) {
+        const first = batch ? batches[batch - 1] : 0, last = batches[batch];
+        batch++;
+        seen = [0, 0];
+        control = [0, 0];
+        if (offers) {
+          quota += last - first;
+          for (const robot of [...plugged.keys()].sort((a, b) => a - b)) offer(robot, t);
+        } else {
+          for (let robot = first; robot < last; robot++) {
+            target[robot] = 1;
+            if (darkUntil[robot] <= t) instruct(robot, t, 1);
+          }
+          if (strategy === "U2") checkAt = t + C.UPDATE + observe;
+        }
+        changed = true;
+      }
+      if (t === deadFrom) for (const robot of plugged.keys()) paused.set(robot, (paused.get(robot) || 0) + limits.power_cut);
+      free += take(mended, t, 0) - take(broken, t + 1, 0);
+      plugIn(t);
+      if (!updatedAt && onNew >= .95 * robots) updatedAt = t;
+      if (changed) active = active.map(group => group.filter(r => up[r]));
+      if (t % 60 === 0 || t === minutes) trace.push(onNew);
+    }
+    for (const robot of everyRobot) enter(robot, null, minutes);
+    used.working -= idleMinutes;
+    used.idle = idleMinutes;
+    return {attempts, failures, waits, waiting, in_repair: inRepair, exposed: started.reduce((a, b) => a + b, 0),
+            stop_batch: stopBatch, stop_minute: stopMinute, reflashes, on_new: onNew, updated_at: updatedAt,
+            hourly, used, successes: attempts - failures, trace};
+  }
+
+  // --- Settings of experiments/w17_strategies.py ---
+  const RATE = .001, faults = {install_fail: NORMAL.install_fail, rollback_fail: NORMAL.rollback_fail};
+  const SITES = {"normal": {...LIMITS, charging: true, ...faults}, "all scenarios": {...NORMAL, ...MORE}};
+  const VERSIONS = {"good": [RATE, {}], "twice": [2 * RATE, {}], "hardware bug": [RATE, {variant: BUGS.variant}],
+                    "late bug": [RATE, {late: BUGS.late}]};
+  const RULE = {MOST_LOST: 2, DAY_MINUTES: 1440};
+
+  // Python code that repeats a run and its baseline, and prints the same five numbers.
+  function python({strategy, new_failure, limits, design, staff, chargers, seed}) {
+    const text = v => v === true ? "True" : v === false ? "False" : String(v);
+    const set = Object.keys(LIMITS).filter(k => limits[k] !== LIMITS[k]).map(k => `${k}=${text(limits[k])}`);
+    return `from factory.site import Limits, simulate_site
+
+settings = dict(limits=Limits(${set.join(", ")}),
+                design="${design}", staff=${staff}, chargers=${chargers}, seed=${seed})
+run = simulate_site("${strategy}", ${new_failure}, **settings)
+plain = simulate_site("none", **settings)
+print(run.successes, plain.successes, run.updated_at, run.stop_minute, run.exposed)`;
+  }
+  return {simulate, python, round, binomial, Random, C, STRATEGIES, AT_CHARGE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS,
+          RATE, SITES, VERSIONS, RULE};
+})();
+</script>
+
+<script>
+"use strict";
+const $ = (selector, root = document) => root.querySelector(selector);
+const START_HOUR = Site.C.START / 60, HOURS = Site.DEFAULTS.minutes / 60, ROBOTS = Site.DEFAULTS.robots;
+
+const STRATEGIES = {
+  none: ["不更新", "No update", "維持舊版本，用來比較。", "Keep the old version."],
+  U1: ["一次全部更新", "Everyone at once", "同一分鐘全部停下來安裝，沒有檢查。", "All robots stop and install in the same minute, no checks."],
+  U2: ["分批，按時間表", "Batches on a timetable", "先 30 台、再 100 台、再全部；每批觀察 2 小時才繼續。", "30, then 100, then all; each batch is watched for 2 hours."],
+  U3: ["趁充電更新", "While charging", "每台在下次充電時安裝，沒有檢查。", "Each robot installs at its next charge, no checks."],
+  U4: ["趁充電分批", "While charging, in batches", "同 U3 但分批檢查，先充電的先更新。", "As U3 in checked batches; whoever charges first."],
+  U5: ["趁充電分批，先選好", "Batches chosen beforehand", "同 U4，但每批的機器人事先選定。", "As U4, but each batch is chosen beforehand."],
+  U6: ["和舊版本同時比較", "Compared side by side", "同 U5，和同一時間仍用舊版的機器人比較。", "As U5, compared with robots still on the old version."],
+  U7: ["趁充電更新並持續檢查", "And checked afterwards", "同 U6，全部更新後每 2 小時再檢查一次。", "As U6, and checked every 2 hours after the rollout."],
+};
+const VERSIONS = {
+  "good": ["正常", "Good", "失敗率和舊版一樣。", "Fails as often as the old version."],
+  "twice": ["失敗率加倍", "Fails twice as often", "每件工作的失敗機會是舊版的 2 倍。", "Each job is twice as likely to fail."],
+  "hardware bug": ["硬體不合", "Hardware bug", "在 10% 的機器人上，失敗率是 20 倍。", "Fails 20 times as often on 10% of the robots."],
+  "late bug": ["延遲錯誤", "Late bug", "安裝 12 小時後，失敗率變成 5 倍。", "Fails 5 times as often from 12 hours after installation."],
+};
+const SITES = {"normal": ["正常工廠", "Normal"], "all scenarios": ["所有情境一起發生", "All scenarios"], "custom": ["自訂", "Custom"]};
+const SWITCHES = [
+  ["charging", "充電", "Charging, about 6.4 hours of work each time"],
+  ["install_fail", "安裝失敗 1%", "1% of installs fail"],
+  ["rollback_fail", "退回失敗 1%", "1% of rollbacks fail"],
+  ["aging", "電池老化，最多少 30%", "Batteries lose up to 30%"],
+  ["sensors", "2% 感測器不良", "2% bad sensors"],
+  ["conflicts", "0.5% 工作重複指派", "0.5% of jobs given twice"],
+  ["offline", "單台斷線，5% 的時間", "Each robot offline 5% of the time"],
+  ["area_offline", "整區斷線，平均每天一次", "An area offline, about once a day"],
+  ["server_cuts", "全廠斷線一次，1 小時", "Whole site offline once, 1 hour"],
+  ["chargers_out", "5% 充電樁故障", "5% of chargers broken"],
+  ["power_cut", "充電樁停電一次，1 小時", "Chargers without power once, 1 hour"],
+  ["night_staff", "夜班只有一半人力", "Half the crew at night"],
+  ["parts", "10% 維修要等零件 4 小時", "10% of repairs wait 4 hours for a part"],
+  ["old", "最老的 20% 失敗率 3 倍", "The oldest 20% fail 3 times as often"],
+  ["hazard", "環境異常，平均每天一區 2 小時", "Dust or heat in one area, 2 hours a day"],
+];
+const NEEDS_CHARGING = ["aging", "chargers_out", "power_cut"];
+const ON = {...Site.NORMAL, ...Site.MORE};
+const NUMBERS = [["staff", "維修人數", "repair staff", 1, 200], ["chargers", "充電樁數", "chargers", 1, 1000], ["seed", "隨機種子", "random seed", 0, 1000000]];
+const DEFAULT = {strategy: "U7", version: "good", design: "R2", site: "normal", staff: "" + Site.DEFAULTS.staff,
+                 chargers: "" + Site.DEFAULTS.chargers, seed: "" + Site.DEFAULTS.seed};
+const PRESETS = [
+  ["趁充電更新並持續檢查 (U7)", "Charge time, checked", {}],
+  ["一次全部更新 (U1)", "Everyone at once", {strategy: "U1"}],
+  ["壞版本，沒有檢查 (U1)", "Bad version, no checks", {strategy: "U1", version: "twice"}],
+  ["壞版本，有檢查 (U7)", "Bad version, checked", {version: "twice"}],
+  ["延遲錯誤 (U7)", "Late bug", {version: "late bug"}],
+  ["所有情境一起發生 (U7)", "All scenarios", {site: "all scenarios"}],
+];
+// Bar order and colours. The 8 colours are only ever next to each other in this order.
+const STATES = [
+  ["working", "工作", "Working", "a"], ["charging", "充電", "Charging", "b"], ["charger_queue", "等充電樁", "Waiting for a charger", "c3"],
+  ["waiting_for_staff", "等維修人員", "Waiting for staff", "c4"], ["in_repair", "維修中", "In repair", "c5"], ["updating", "安裝或退回", "Installing or rolling back", "c6"],
+  ["offline", "斷線停工", "Stopped, no connection", "c7"], ["waiting_for_part", "等零件", "Waiting for a part", "c8"],
+  ["conflict", "重複指派", "Job given twice", "c9"], ["false_stop", "誤停", "False stop", "c10"], ["idle", "沒有工作", "No job", "c10"]];
+
+const format = (value, digits = 0) => (Math.abs(value) < .5 * 10 ** -digits ? 0 : value).toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+const at = minute => `第 ${format(minute / 60, 1)} 小時`;
+const input = {};
+let shown = null;               // the run on the page: {settings, version, run, plain, ms}
+
+function apply(change) {
+  Object.assign(input, DEFAULT, change);
+  input.on = switches(input.site);
+}
+const switches = site => Object.fromEntries(SWITCHES.map(([k]) => [k, Site.SITES[site][k] !== Site.LIMITS[k]]));
+function siteName() {
+  for (const site of Object.keys(Site.SITES)) {
+    const want = switches(site);
+    if (SWITCHES.every(([k]) => want[k] === input.on[k])) return site;
+  }
+  return "custom";
+}
+function read() {
+  const errors = {}, [new_failure, bug] = Site.VERSIONS[input.version], limits = {...Site.LIMITS, ...bug};
+  for (const [key] of SWITCHES) {
+    if (input.on[key] && (input.on.charging || !NEEDS_CHARGING.includes(key))) limits[key] = ON[key];
+  }
+  const settings = {strategy: input.strategy, new_failure, limits, design: input.design};
+  for (const [key, , , min, max] of NUMBERS) {
+    const text = input[key].trim(), value = Number(text);
+    if (text === "" || !Number.isInteger(value) || value < min || value > max) errors[key] = `請輸入 ${min} 到 ${max} 的整數 · A whole number from ${min} to ${max}`;
+    settings[key] = value;
+  }
+  if (!limits.charging && Site.AT_CHARGE.includes(input.strategy)) errors.strategy = "這種方式在充電時安裝，請開啟充電 · Needs charging switched on";
+  return {settings, errors};
+}
+
+// --- Running: a worker when the browser allows one, otherwise this page itself. ---
+let worker = null, timer = 0, ticket = 0, blocked = false;
+const plainRuns = new Map();
+const workerUrl = URL.createObjectURL(new Blob([$("#models").textContent,
+  `onmessage = ({data}) => postMessage({ticket: data.ticket, run: Site.simulate(data.settings)});`], {type: "text/javascript"}));
+const waitingFor = new Map();
+function simulate(settings) {
+  const mine = ++ticket;
+  const here = () => new Promise(done => setTimeout(() => done(Site.simulate(settings)), 20));
+  if (blocked) return here();
+  return new Promise(done => {
+    try {
+      if (!worker) {
+        worker = new Worker(workerUrl);
+        worker.onmessage = ({data}) => { const got = waitingFor.get(data.ticket); waitingFor.delete(data.ticket); if (got) got.done(data.run); };
+        worker.onerror = event => {
+          event.preventDefault();
+          blocked = true;
+          const left = [...waitingFor.values()];
+          stop();
+          left.forEach(({done, here}) => here().then(done));
+        };
+      }
+      waitingFor.set(mine, {done, here});
+      worker.postMessage({ticket: mine, settings});
+    } catch {
+      blocked = true;
+      waitingFor.delete(mine);
+      here().then(done);
+    }
+  });
+}
+function stop() { clearTimeout(timer); if (worker) worker.terminate(); worker = null; waitingFor.clear(); }
+
+let latest = 0;
+async function start() {
+  stop();
+  const mine = ++latest, {settings, errors} = read(), version = input.version;
+  showErrors(errors);
+  const bad = Object.keys(errors).length > 0;
+  $("#copy").disabled = bad;
+  $("#expect").textContent = "";
+  $("#command").textContent = bad ? "—" : Site.python(settings);
+  stale(true);
+  if (bad) { $("#status").textContent = "請先修正輸入 · Fix the inputs first"; return; }
+  $("#status").textContent = "計算中 · Running";
+  const key = JSON.stringify([settings.limits, settings.design, settings.staff, settings.chargers, settings.seed]);
+  const began = performance.now();
+  try {
+    const plain = plainRuns.get(key) || await simulate({...settings, strategy: "none", new_failure: Site.RATE});
+    if (mine !== latest) return;
+    if (plainRuns.size > 20) plainRuns.clear();
+    plainRuns.set(key, plain);
+    const run = settings.strategy === "none" ? plain : await simulate(settings);
+    if (mine !== latest) return;
+    shown = {settings, version, run, plain, ms: performance.now() - began};
+    show();
+  } catch (error) {
+    if (mine === latest) $("#status").textContent = `計算失敗 · Failed: ${error.message}`;
+  }
+}
+const stale = on => document.querySelectorAll("#results, .chart, #states").forEach(e => e.classList.toggle("stale", on));
+
+// --- The form ---
+const option = (value, [name, en], now) => `<option value="${value}"${value === now ? " selected" : ""}>${name} · ${en}</option>`;
+const select = (key, label, en, options) => `<div class="field"><label for="f-${key}">${label} <small>${en}</small></label><select id="f-${key}" aria-describedby="h-${key} e-${key}">${options}</select><p class="hint" id="h-${key}"></p><div class="error" id="e-${key}" role="alert"></div></div>`;
+function renderForm() {
+  $(".presets").innerHTML = PRESETS.map(([name, en], i) => `<button type="button" class="act" data-preset="${i}">${name} <small>${en}</small></button>`).join("");
+  $("form").innerHTML = `<details id="settings"><summary><strong>設定 <small>Settings</small></strong></summary>` +
+    select("strategy", "更新方式", "update strategy", Object.entries(STRATEGIES).map(([k, v]) => option(k, [k === "none" ? v[0] : `${k} ${v[0]}`, v[1]])).join("")) +
+    select("version", "新版本", "new version", Object.entries(VERSIONS).map(([k, v]) => option(k, v)).join("")) +
+    select("design", "機器人系統", "robot system", option("R2", ["雙系統，退回 2 分鐘", "Dual, 2 min back"]) + option("R1", ["單系統，退回 10 分鐘", "Single, 10 min back"])) +
+    select("site", "工廠情況", "site", Object.entries(SITES).map(([k, v]) => option(k, v)).join("")) +
+    `<div class="pair">${NUMBERS.map(([key, label, en]) => `<div class="field"><label for="f-${key}">${label} <small>${en}</small></label><input id="f-${key}" inputmode="numeric" autocomplete="off" aria-describedby="e-${key}"><div class="error" id="e-${key}" role="alert"></div></div>`).join("")}</div>
+    <details id="scenarios"><summary>情境開關 <small>Scenarios</small> <span id="count"></span></summary>${SWITCHES.map(([key, label, en]) => `<label class="check"><input type="checkbox" data-switch="${key}"><span>${label}<small>${en}</small></span></label>`).join("")}</details>
+    <details><summary>八種更新方式 <small>All strategies</small></summary><dl>${Object.entries(STRATEGIES).map(([k, [name, , text, en]]) => `<dt>${k === "none" ? "" : k} ${name}</dt><dd>${text} <small>${en}</small></dd>`).join("")}</dl></details></details>`;
+  // On a phone the settings start closed, so that the result is in sight.
+  $("#settings").open = $("#scenarios").open = innerWidth > 800;
+}
+function fill() {
+  input.site = siteName();
+  for (const key of ["strategy", "version", "design", "site", ...NUMBERS.map(n => n[0])]) if ($(`#f-${key}`).value !== input[key]) $(`#f-${key}`).value = input[key];
+  $("#f-site option[value=custom]").disabled = input.site !== "custom";
+  for (const [key, list] of [["strategy", STRATEGIES], ["version", VERSIONS]]) $(`#h-${key}`).innerHTML = `${list[input[key]][2]}<br>${list[input[key]][3]}`;
+  for (const box of document.querySelectorAll("[data-switch]")) {
+    const off = NEEDS_CHARGING.includes(box.dataset.switch) && !input.on.charging;
+    box.disabled = off;
+    box.checked = input.on[box.dataset.switch] && !off;
+  }
+  $("#count").textContent = `${document.querySelectorAll("[data-switch]:checked").length}/${SWITCHES.length}`;
+  document.querySelectorAll("[data-preset]").forEach((button, i) => {
+    const want = {...DEFAULT, ...PRESETS[i][2]};
+    button.setAttribute("aria-pressed", Object.keys(want).every(k => want[k] === input[k]));
+  });
+}
+function showErrors(errors) {
+  for (const key of ["strategy", ...NUMBERS.map(n => n[0])]) {
+    $(`#e-${key}`).textContent = errors[key] || "";
+    $(`#f-${key}`).setAttribute("aria-invalid", key in errors);
+  }
+}
+
+// --- Results ---
+const loss = (got, plain) => plain ? 100 * (1 - got / plain) : 0;
+function judge({settings, version, run, plain}) {
+  const lost = loss(run.successes, plain.successes), hours = run.hourly.map((v, h) => loss(v, plain.hourly[h]));
+  const worst = Math.max(...hours), noise = Math.max(0, -Math.min(...hours)), most = Site.RULE.MOST_LOST;
+  const took = run.updated_at && !run.stop_batch ? run.updated_at - Site.C.START : null;
+  const good = version === "good", none = settings.strategy === "none";
+  // An equally good version cannot raise output, so gains show how much an hour moves by chance.
+  const hour = worst <= most ? "pass" : worst > most + noise ? "fail" : "unsure";
+  const rules = [
+    [!none && good ? hour : null, `沒有一小時的產量少超過 ${most}%`, `No hour loses more than ${most}%`,
+      !good ? "用正常版本才檢查 · Checked with a good version"
+        : `最差的一小時 worst hour ${format(worst, 1)}%${hour === "unsure" ? `；但也有一小時多 ${format(noise, 1)}%，單次看不出來 · another hour gained ${format(noise, 1)}%, so one run cannot tell` : ""}`],
+    [!none && good ? took !== null && took <= Site.RULE.DAY_MINUTES ? "pass" : "fail" : null, "24 小時內 95% 完成更新", "95% updated within 24 hours",
+      !good ? "用正常版本才檢查 · Checked with a good version" : took === null ? "沒有達成 · Not reached" : `${format(took / 60, 1)} 小時 hours`],
+    [!none && version === "twice" ? lost <= most ? "pass" : "fail" : null, `壞版本讓產量少不超過 ${most}%`, `A bad version costs at most ${most}%`,
+      version === "twice" ? `少了 lost ${format(lost, 2)}%` : "用失敗率加倍的版本才檢查 · Checked with a version that fails twice as often"],
+  ];
+  const marks = rules.map(r => r[0]).filter(Boolean);
+  let head;
+  if (none) head = ["", "沒有更新，這就是比較的基準", "No update: this is the baseline"];
+  else if (!marks.length) head = lost <= most ? ["pass", `這次的錯誤造成的損失在 ${most}% 以內`, `This bug cost at most ${most}% in this run; bugs are not part of the rule`]
+    : ["fail", `這次的錯誤讓產量少了 ${format(lost, 1)}%`, `This bug cost ${format(lost, 1)}% in this run; bugs are not part of the rule`];
+  else if (version === "twice") head = marks[0] === "pass" ? ["pass", "這次擋住了壞版本", "The bad version was contained in this run"] : ["fail", "這次沒有擋住壞版本", "The bad version was not contained in this run"];
+  else if (marks.includes("fail")) head = rules[0][0] === "fail" ? ["fail", "這次更新中斷了生產", "The update interrupted production in this run"] : ["fail", "這次沒有及時完成更新", "The update did not finish in time in this run"];
+  else head = marks.includes("unsure") ? ["unsure", "只看這一次，無法判斷有沒有中斷生產", "One run cannot tell whether production was interrupted"] : ["pass", "這次更新沒有中斷生產", "The update did not interrupt production in this run"];
+  return {lost, hours, worst, took, rules, head, none};
+}
+const MARK = {pass: ["✓", "通過 Pass"], fail: ["✕", "未通過 Fail"], unsure: ["?", "不確定 Unclear"]};
+const stopText = run => run.stop_batch > 3 ? "全部更新後的檢查 · Check after the rollout" : `第 ${run.stop_batch} 批的檢查 · Check of batch ${run.stop_batch}`;
+function show() {
+  const {settings, run, plain, ms} = shown, j = judge(shown), worstAt = j.hours.indexOf(j.worst);
+  $("#status").textContent = `和同一種子、不更新的工廠比較 · Compared with seed ${settings.seed} without an update（${format(ms / 1000, 1)} 秒 s）`;
+  const tile = (label, value, en) => `<div>${label}<strong>${value}</strong><small>${en}</small></div>`;
+  const updated = j.none ? ["—", "沒有更新 No update"] : j.took !== null ? [`${format(j.took / 60, 1)} 小時`, "下令後 Hours after the order"]
+    : run.stop_batch ? ["沒有完成", "已停止並退回 Stopped and rolled back"] : ["沒有完成", "48 小時內 Not within the 48 hours"];
+  put("#results", `<p class="verdict">${j.head[0] ? `<span class="${j.head[0]}" aria-hidden="true">${MARK[j.head[0]][0]}</span> ` : ""}${j.head[1]}</p><p class="soft">${j.head[2]}</p>
+    <ul class="rules">${j.rules.map(([mark, name, en, text]) => `<li><span class="${mark || "soft"}">${mark ? MARK[mark].join(" ") : "不適用 n/a"}</span><span>${name} <small>${en}</small>${j.none ? "" : `<span class="soft">${text}</span>`}</span></li>`).join("")}</ul>
+    <p class="note">這只是一次模擬。W17 的結論來自每種設定 50 次的平均；單次的每小時產量會隨機跳動。<br><small>This is one run. W17 averages 50 runs of each case, and the hours of a single run are noisy.</small></p>
+    <div class="tiles">${tile("少掉的產量", `${format(j.lost, 2)}%`, j.lost < 0 ? "負數是比較多，屬於隨機差異 More, by chance" : "48 小時 Output lost, 48 hours")}
+      ${tile("最差的一小時", `${format(j.worst, 1)}%`, `第 ${worstAt}–${worstAt + 1} 小時 Worst hour, output lost`)}
+      ${tile("95% 完成更新", ...updated)}
+      ${tile("檢查後停止", run.stop_batch ? at(run.stop_minute) : "沒有", run.stop_batch ? stopText(run) : "Not stopped by a check")}
+      ${tile("裝過新版本", `${format(run.exposed)} 台`, `共 ${format(ROBOTS)} 台 Robots exposed`)}
+      ${tile("維修工作", format(run.waits.length), `不更新時 ${format(plain.waits.length)} Human jobs`)}</div>
+    <details><summary>全部數字 <small>All numbers</small></summary>${numbers(run, plain)}</details>`);
+  const five = [run.successes, plain.successes, run.updated_at, run.stop_minute, run.exposed];
+  $("#expect").textContent = `應該印出 Should print: ${five.join(" ")}`;
+  charts();
+  stale(false);
+}
+const mean = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
+// Replaces the content, but keeps the details that the reader has opened.
+function put(selector, html) {
+  const place = $(selector), open = [...place.querySelectorAll("details")].map(d => d.open);
+  place.innerHTML = html;
+  place.querySelectorAll("details").forEach((d, i) => { d.open = Boolean(open[i]); });
+}
+const table = (head, rows) => `<div class="scroll" tabindex="0" role="group" aria-label="表格 Table"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function numbers(run, plain) {
+  const rows = [["完成的工作", "Jobs done", r => r.successes], ["嘗試", "Attempts", r => r.attempts], ["失敗", "Failures", r => r.failures],
+    ["平均等候維修（分）", "Mean wait for staff, min", r => mean(r.waits), 2], ["重灌台數", "Reflashes by staff", r => r.reflashes],
+    ["結束時用新版本", "On the new version at closing", r => r.on_new], ["結束時等維修人員", "Waiting for staff at closing", r => r.waiting], ["結束時維修中", "In repair at closing", r => r.in_repair]];
+  return table(["指標 Metric", "這次 Run", "不更新 None"], rows.map(([n, en, get, d = 0]) => [`${n} <small>${en}</small>`, format(get(run), d), format(get(plain), d)]));
+}
+
+// --- Charts: each has stops (x, or a marked part) that the pointer and the arrow keys share. ---
+const chartStops = {};
+function niceStep(span) {
+  const base = 10 ** Math.floor(Math.log10(span / 4));
+  return [1, 2, 5, 10].map(m => m * base).find(s => span / s <= 5);
+}
+const label = (x, y, text, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>`;
+const legend = items => `<div class="legend">${items.map(([name, color, line]) => `<span><i class="${line ? "key" : ""}" style="background:var(--${color})"></i>${name}</span>`).join("")}</div>`;
+function frame(id, aria, lowest, highest, step, unit, series, marks, tips, limit) {
+  const W = Math.max(280, $(`#${id}`).clientWidth), H = 236, L = 50, R = W - 10, T = 34, B = H - 40;
+  const x = h => L + (R - L) * h / HOURS, y = v => B - (B - T) * (v - lowest) / (highest - lowest);
+  let out = "";
+  if (shown.settings.limits.night_staff) for (const h of [12, 36]) out += `<rect x="${x(h)}" y="${T}" width="${x(h + 12) - x(h)}" height="${B - T}" fill="var(--rule)" fill-opacity=".45"/>${label(x(h + 6), B - 6, "夜 night")}`;
+  for (let v = lowest; v <= highest + step / 2; v += step) out += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/>${label(L - 6, y(v) + 4, unit(v), "end")}`;
+  for (let h = 0; h <= HOURS; h += W < 480 ? 12 : 6) out += label(x(h), B + 16, h, h === HOURS ? "end" : "middle");
+  out += label((L + R) / 2, H - 6, "小時 Hours");
+  if (limit) out += `<line x1="${L}" x2="${R}" y1="${y(limit[0])}" y2="${y(limit[0])}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  marks.forEach(([h, text], i) => {
+    const px = x(h), end = px > (L + R) / 2;
+    out += `<line x1="${px}" x2="${px}" y1="${T - 16}" y2="${B}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="2 3"/>${label(px + (end ? -4 : 4), T - 8 - 14 * i, text, end ? "end" : "start")}`;
+  });
+  for (const [points, color, width, area] of series) {
+    const path = points.map(([h, v]) => `${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    if (area) out += `<polygon points="${x(points[0][0])},${B} ${path} ${x(points.at(-1)[0])},${B}" fill="var(--${color})" fill-opacity=".1"/>`;
+    out += `<polyline points="${path}" fill="none" stroke="var(--${color})" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  chartStops[id] = {now: -1, stops: tips.map(([h, text]) => ({x: x(h), text})), from: T, to: B};
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" tabindex="0" data-chart="${id}" aria-label="${aria}">${out}<line class="cross" y1="${T}" y2="${B}" stroke="var(--ink)" visibility="hidden"/></svg>`;
+}
+function charts() {
+  const {settings, run, plain} = shown, none = settings.strategy === "none", j = judge(shown);
+  const marks = none ? [] : [[START_HOUR, "下令更新 Order"], ...(run.stop_batch ? [[run.stop_minute / 60, "停止並退回 Stopped"]] : [])];
+  const keys = "左右鍵看每小時的數值 arrow keys read each hour";
+  const all = [...run.hourly, ...plain.hourly], top = Math.max(...all, 1), bottom = Math.min(...all);
+  const zero = bottom < top / 2, step = niceStep(zero ? top : Math.max(top - bottom, top / 20));
+  const low = zero ? 0 : Math.floor(bottom / step) * step, high = Math.ceil(top / step) * step, mid = v => v.map((n, h) => [h + .5, n]);
+  put("#hourly", (none ? "" : legend([["這次更新 This update", "a", 1], ["不更新 No update", "c9", 1]])) +
+    frame("hourly", `每小時產量，${keys}`, low, high, step, v => format(v), none ? [[mid(plain.hourly), "c9", 2]] : [[mid(plain.hourly), "c9", 2], [mid(run.hourly), "a", 2]], marks,
+      run.hourly.map((v, h) => [h + .5, none ? `第 ${h}–${h + 1} 小時\n${format(v)} 件 jobs` : `第 ${h}–${h + 1} 小時 hour\n${format(v)} 這次更新 this update\n${format(plain.hourly[h])} 不更新 no update\n${format(-j.hours[h], 1)}% 差異 change`])) +
+    (zero ? "" : `<p class="hint">縱軸不是從 0 開始，差異看起來會比較大。The vertical axis does not start at 0.</p>`) +
+    `<details><summary>每小時數值 <small>Values per hour</small></summary>${table(["小時 Hour", "這次 Run", "不更新 None", "差異 Change", "新版本 New version"], run.hourly.map((v, h) => [`${h}–${h + 1}`, format(v), format(plain.hourly[h]), `${format(-j.hours[h], 1)}%`, format(run.trace[h])]))}</details>`);
+  const part = [[0, 0], ...run.trace.map((n, h) => [h + 1, 100 * n / ROBOTS])];
+  $("#share").innerHTML = (none ? `<p class="hint">沒有更新，所以一直是 0。No update, so always 0.</p>` : "") + frame("share", `使用新版本的比例，${keys}`, 0, 100, 25, v => `${v}%`, [[part, "a", 2, true]], marks,
+    part.map(([h, v]) => [h, `第 ${h} 小時結束 end of hour\n${format(v, 1)}% 用新版本 on the new version`]), [95]) +
+    `<p class="hint">虛線是 95%。每小時記錄一次。The dashed line is 95%. One value an hour.</p>`;
+  bars(run, plain, none);
+}
+function bars(run, plain, none) {
+  const lanes = none ? [["不更新 No update", plain]] : [["這次更新 This update", run], ["不更新 No update", plain]];
+  const W = Math.max(280, $("#used").clientWidth), total = Object.values(plain.used).reduce((a, b) => a + b, 0), stops = [];
+  const drawn = STATES.filter(([key]) => lanes.some(([, r]) => r.used[key]));
+  const group = (title, states, scale) => lanes.map(([name, r], i) => {
+    let x = 0, out = "";
+    for (const [key, zh, en, color] of states) {
+      const share = 100 * r.used[key] / total, w = W * share / scale;
+      if (!w) continue;
+      const text = `${format(share, share < 10 ? 1 : 0)}%`, box = Math.max(.5, w - 2);
+      out += `<rect x="${x}" y="0" width="${box}" height="28" rx="${Math.min(4, box / 2)}" fill="var(--${color})" data-stop="${stops.length}"/>`;
+      if (w > 46) out += `<text x="${x + 8}" y="19" style="fill:${["a", "c6", "c7"].includes(color) ? "var(--on)" : color === "c10" ? "var(--on10)" : "#0b0b0b"};pointer-events:none">${text}</text>`;
+      stops.push({text: `${format(share, 2)}% ${zh} ${en}\n${name}\n平均 ${format(share * ROBOTS / 100, 1)} 台 robots on average`});
+      x += w;
+    }
+    return `${i ? "" : `<p style="margin-top:12px;font-size:14px">${title}</p>`}<p class="hint">${name}</p><svg viewBox="0 0 ${W} 28" width="100%" height="28" role="img" tabindex="0" data-chart="used" data-first="${stops.length - (out.match(/data-stop/g) || []).length}" data-last="${stops.length - 1}" aria-label="${name}：${states.filter(s => r.used[s[0]]).map(s => `${s[1]} ${format(100 * r.used[s[0]] / total, 1)}%`).join("、")}">${out}</svg>`;
+  }).join("");
+  const rest = drawn.filter(([key]) => key !== "working" && key !== "charging");
+  const most = Math.max(...lanes.map(([, r]) => rest.reduce((v, [key]) => v + 100 * r.used[key] / total, 0)));
+  $("#used").innerHTML = legend(drawn.map(([, zh, en, color]) => [`${zh} ${en}`, color])) + group("全部時間 All robot time", drawn, 100) +
+    (rest.length ? group(`放大：工作和充電以外 Zoom: all but working and charging（全長 full width = ${format(most, 1)}%）`, rest, most) : "");
+  chartStops.used = {now: -1, stops};
+  const share = (r, key) => 100 * r.used[key] / total;
+  put("#states", `<details><summary>每種狀態的比例 <small>Share of each state</small></summary>${table(["狀態 State", "這次 Run", "不更新 None", "差異 Change"],
+    STATES.map(([key, zh, en]) => [`${zh} <small>${en}</small>`, `${format(share(run, key), 2)}%`, `${format(share(plain, key), 2)}%`, `${format(share(run, key) - share(plain, key), 2)}`]))}</details>`);
+}
+
+// --- Events ---
+let spoken = 0;
+function point(svg, index, x, y, say) {
+  const chart = chartStops[svg.dataset.chart], stop = chart && chart.stops[index], tip = $("#tip");
+  hide();
+  if (!stop) return;
+  chart.now = index;
+  const cross = $(".cross", svg), mark = $(`[data-stop="${index}"]`, svg), box = svg.getBoundingClientRect();
+  if (cross) { cross.setAttribute("x1", stop.x); cross.setAttribute("x2", stop.x); cross.setAttribute("visibility", "visible"); }
+  if (mark) { mark.setAttribute("stroke", "var(--ink)"); mark.setAttribute("stroke-width", 2); }
+  if (x === undefined) {
+    const from = mark ? mark.getBoundingClientRect() : null;
+    x = from ? from.left : box.left + stop.x;
+    y = box.top + (mark ? 28 : 40);
+  }
+  tip.textContent = stop.text;
+  tip.style.display = "block";
+  tip.style.left = `${Math.max(4, Math.min(x + 14, innerWidth - tip.offsetWidth - 8))}px`;
+  tip.style.top = `${Math.max(4, Math.min(y + 14, innerHeight - tip.offsetHeight - 8))}px`;
+  if (say) { clearTimeout(spoken); spoken = setTimeout(() => { $("#spoken").textContent = stop.text; }, 200); }
+}
+function hide() {
+  $("#tip").style.display = "none";
+  document.querySelectorAll(".cross").forEach(e => e.setAttribute("visibility", "hidden"));
+  document.querySelectorAll("[data-stop][stroke]").forEach(e => e.removeAttribute("stroke"));
+}
+document.addEventListener("pointermove", e => {
+  const svg = e.target.closest && e.target.closest("[data-chart]");
+  if (!svg) { if (e.pointerType === "mouse") hide(); return; }
+  if (e.target.dataset.stop) return point(svg, Number(e.target.dataset.stop), e.clientX, e.clientY);
+  const {stops} = chartStops[svg.dataset.chart];
+  if (!stops.length || stops[0].x === undefined) return hide();
+  const x = e.clientX - svg.getBoundingClientRect().left;
+  point(svg, stops.reduce((best, s, i) => Math.abs(s.x - x) < Math.abs(stops[best].x - x) ? i : best, 0), e.clientX, e.clientY);
+});
+document.addEventListener("pointerdown", e => { if (!e.target.closest("[data-chart]")) hide(); });
+document.addEventListener("focusout", hide);
+addEventListener("scroll", hide, {passive: true});
+document.addEventListener("keydown", e => {
+  const svg = e.target.closest("[data-chart]");
+  if (e.key === "Escape") return hide();
+  if (!svg || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  e.preventDefault();
+  const chart = chartStops[svg.dataset.chart], first = Number(svg.dataset.first || 0), last = Number(svg.dataset.last || chart.stops.length - 1);
+  const inside = chart.now >= first && chart.now <= last;
+  const next = e.key === "Home" ? first : e.key === "End" ? last : !inside ? first : Math.max(first, Math.min(last, chart.now + (e.key === "ArrowRight" ? 1 : -1)));
+  point(svg, next, undefined, undefined, true);
+});
+
+const later = delay => { stop(); latest++; stale(true); $("#status").textContent = "計算中 · Running"; timer = setTimeout(start, delay); };
+document.addEventListener("input", e => {
+  if (e.target.dataset.switch) input.on[e.target.dataset.switch] = e.target.checked;
+  else if (e.target.id === "f-site") input.on = switches(e.target.value);
+  else if (e.target.id.startsWith("f-")) input[e.target.id.slice(2)] = e.target.value;
+  else return;
+  fill();
+  later(e.target.inputMode === "numeric" ? 400 : 50);
+});
+document.addEventListener("submit", e => { e.preventDefault(); start(); });
+document.addEventListener("click", async e => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  if (button.dataset.preset) { apply(PRESETS[button.dataset.preset][2]); fill(); later(0); }
+  else if (button.id === "copy") {
+    try { await navigator.clipboard.writeText($("#command").textContent + "\n"); button.textContent = "已複製 · Copied"; }
+    catch { getSelection().selectAllChildren($("#command")); button.textContent = "已選取，請按複製鍵 · Selected"; }
+    setTimeout(() => { button.textContent = "複製 · Copy"; }, 2000);
+  }
+});
+let width = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== width && shown) charts(); width = innerWidth; });
+apply({});
+renderForm();
+fill();
+start();
+</script>
+</body>
+</html>
