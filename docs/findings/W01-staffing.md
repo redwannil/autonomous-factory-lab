@@ -14,9 +14,9 @@
 | 10 | 1,178,605 | 1,184,181 | 7.60 | 21.79 |
 | 12 | 1,186,066 | 1,187,148 | 0.87 | 1.69 |
 
-十人時各班差異很大：平均等候從 2.89 到 34.83 分鐘。E01 的種子 42（5.04 分鐘）比中位數樂觀，30 班中只有 7 班更短。人力剛好等於平均需求時，單一班次不足以代表表現。
+十人時各班差異很大：平均等候從 2.89 到 34.83 分鐘。E01 的種子 42（5.04 分鐘）比中位數樂觀，30 班中只有 7 班更短。人力剛好等於平均需求時，單一班次不足以代表表現，30 班的中位數也只是粗估：真正的中位數大約落在 5.8 到 11.1 分鐘之間（95%，由第 10 與第 21 個值推得）。
 
-Ten staff gives very uneven shifts: mean waits range from 2.89 to 34.83 minutes. The E01 reference, seed 42 (5.04 minutes), was better than typical; only 7 of 30 shifts were shorter. When capacity just equals average demand, one shift says little.
+Ten staff gives very uneven shifts: mean waits range from 2.89 to 34.83 minutes. The E01 reference, seed 42 (5.04 minutes), was better than typical; only 7 of 30 shifts were shorter. When capacity just equals average demand, one shift says little, and the median of 30 is rough too: the true one lies between about 5.8 and 11.1 minutes (95%, from the 10th and 21st values).
 
 ## 2. 收班積壓與個別事件 · Closing backlog and incidents (E03)
 

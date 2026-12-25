@@ -74,7 +74,7 @@ details{margin-top:16px}#settings{margin:0}#settings>summary{font-size:18px}dt{f
       <li>第 2 小時下令更新，每台安裝 10 分鐘。<br><small>The update is ordered at hour 2 and takes 10 minutes per robot.</small></li>
       <li>比較對象是同一個種子、同樣情境但不更新的工廠。<br><small>Compared with the same seed and scenarios without an update.</small></li>
       <li>沒有地圖、交通，以及擋路的故障機器人。<br><small>No map, no traffic, no broken robots in the way.</small></li>
-      <li>一次模擬不是 50 次的研究；結論請看 W17。<br><small>One run is not the 50-run study; see W17 for the findings.</small></li></ul></section>
+      <li>一次模擬不是完整的研究；W17 每種設定都模擬多次。<br><small>One run is not the study; W17 averages many runs of each case.</small></li></ul></section>
   </div>
 </div>
 </main>
@@ -221,9 +221,10 @@ const Site = (() => {
   const C = {REPAIR: 10, UPDATE: 10, START: 120, ALPHA: .01, REFLASH: 30, FALLBACK: 5, OUTAGE: 60,
              ROLLBACK: {R1: 10, R2: 2}, RUNTIME: 480, FULL_CHARGE: 120, DOCKING: 5, LOW: .2,
              WATCH: 120, BUFFER: 15, AREAS: 10, CONFLICT: 2, FALSE_STOP: .05, BLIND: 5, DAY: 1440,
-             CHARGER_REPAIR: 240, PART: 240, OLDEST: .2, HAZARD: 120, HAZARD_RATE: 20, BUG: 20, LATE: 720, BUSY: .7};
-  const STRATEGIES = ["none", "U1", "U2", "U3", "U4", "U5", "U6", "U7"];
-  const AT_CHARGE = ["U3", "U4", "U5", "U6", "U7"], CHECKS = ["U2", "U4", "U5", "U6", "U7"];
+             CHARGER_REPAIR: 240, PART: 240, OLDEST: .2, HELD: 30, HAZARD: 120, HAZARD_RATE: 20, BUG: 20, LATE: 720, BUSY: .7};
+  const STRATEGIES = ["none", "U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8"];
+  const AT_CHARGE = ["U3", "U4", "U5", "U6", "U7", "U8"], SIDE_BY_SIDE = ["U6", "U7", "U8"];
+  const CHECKS = ["U2", "U4", "U5", ...SIDE_BY_SIDE];
   const STATES = ["working", "waiting_for_staff", "in_repair", "updating", "charging", "charger_queue",
                   "offline", "conflict", "false_stop", "waiting_for_part", "idle"];
   const LIMITS = {charging: false, aging: 0, sensors: 0, conflicts: 0, install_fail: 0, rollback_fail: 0, offline: 0,
@@ -236,7 +237,7 @@ const Site = (() => {
   const BUGS = {variant: .1, late: 5};
   const DEFAULTS = {strategy: "none", new_failure: .001, limits: LIMITS, design: "R1", trial: [30, 100], observe: 120,
                     robots: 1000, staff: 12, chargers: 240, failure: .001, buffer: C.BUFFER, minutes: 2880,
-                    start: C.START, seed: 42, nominal: null};
+                    start: C.START, seed: 42, nominal: null, newcomers: false};
 
   // --- factory/ota.py, factory/gap.py and the helpers of factory/site.py ---
   function looksWorse(attempts, failures, old) {
@@ -287,10 +288,11 @@ const Site = (() => {
   function simulate(settings = {}) {
     const p = {...DEFAULTS, ...settings, limits: {...LIMITS, ...settings.limits}};
     const {strategy, new_failure, limits, design, trial, observe, robots, staff, chargers, failure, buffer, minutes,
-           start, seed, nominal} = p;
+           start, seed, nominal, newcomers} = p;
     const checks = CHECKS.includes(strategy), atCharge = AT_CHARGE.includes(strategy);
-    const beside = strategy === "U6" || strategy === "U7", offers = strategy === "U3" || strategy === "U4";
-    const batches = strategy === "none" ? [] : checks ? [...trial, robots] : [robots];
+    const beside = SIDE_BY_SIDE.includes(strategy), offers = strategy === "U3" || strategy === "U4";
+    const held = strategy === "U8" ? C.HELD : 0;
+    const batches = strategy === "none" ? [] : checks ? [...trial, robots - held] : [robots];
     check(p, batches);
     const stream = name => new Random(`${name}-${seed}`);
     const draw = new Random(seed), fault = stream("fault"), nervousDraw = stream("nervous"), clash = stream("conflict");
@@ -382,6 +384,13 @@ const Site = (() => {
     function tally(k, t) {
       if (k % 2) return checks && batch && (checkAt === null || t > checkAt - observe) ? seen : null;
       return beside ? batch ? control : before : null;
+    }
+    function heard(k, t, members) {
+      if (held && k % 2 === 0 && batch === batches.length) members = members.filter(r => r >= robots - held);
+      if (!lost.size && !contact.size) return members.length;
+      let connected = 0;
+      for (const r of members) if (darkUntil[r] <= t) connected++;
+      return connected;
     }
     const kind = robot => version[robot] + 2 * blind[robot];
 
@@ -580,13 +589,8 @@ const Site = (() => {
         good += size - hits.length;
         const count = tally(k, t);
         if (count) {
-          if (lost.size || contact.size) {
-            for (const r of group) if (darkUntil[r] <= t) count[0]++;
-            for (const [, i] of hits) if (darkUntil[group[i]] <= t) count[1]++;
-          } else {
-            count[0] += size;
-            count[1] += hits.length;
-          }
+          count[0] += heard(k, t, group);
+          count[1] += heard(k, t, hits.map(([, i]) => group[i]));
         }
         for (const [u, i] of hits) failed.push([u / rate, group[i]]);
         for (let h = hits.length - 1; h >= 0; h--) {
@@ -605,7 +609,7 @@ const Site = (() => {
             failed.push([u / rate, robot]);
             changed = true;
             const count = tally(k, t);
-            if (count && darkUntil[robot] <= t) count[1]++;
+            if (count) count[1] += heard(k, t, [robot]);
           }
         }
       }
@@ -690,15 +694,17 @@ const Site = (() => {
           cleared = true;
           watchFrom = t;
           seen = [0, 0];
+          control = [0, 0];
         }
-      } else if (strategy === "U7" && cleared && !stopBatch && (t - watchFrom) % C.WATCH === 0) {
-        if (worseThan(seen, before, C.ALPHA * C.WATCH / C.DAY)) {
+      } else if ((strategy === "U7" || strategy === "U8") && cleared && !stopBatch && (t - watchFrom) % C.WATCH === 0) {
+        if (worseThan(seen, held ? control : before, C.ALPHA * C.WATCH / C.DAY)) {
           stopBatch = batches.length + 1;
           stopMinute = t;
           rollBack(t);
           changed = true;
         }
         seen = [0, 0];
+        control = [0, 0];
       }
       if (order && batch < batches.length) {
         const first = batch ? batches[batch - 1] : 0, last = batches[batch];
@@ -707,7 +713,7 @@ const Site = (() => {
         control = [0, 0];
         if (offers) {
           quota += last - first;
-          for (const robot of [...plugged.keys()].sort((a, b) => a - b)) offer(robot, t);
+          for (const robot of newcomers ? [] : [...plugged.keys()].sort((a, b) => a - b)) offer(robot, t);
         } else {
           for (let robot = first; robot < last; robot++) {
             target[robot] = 1;
@@ -751,7 +757,7 @@ run = simulate_site("${strategy}", ${new_failure}, **settings)
 plain = simulate_site("none", **settings)
 print(run.successes, plain.successes, run.updated_at, run.stop_minute, run.exposed)`;
   }
-  return {simulate, python, round, binomial, Random, C, STRATEGIES, AT_CHARGE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS,
+  return {simulate, python, round, binomial, Random, C, STRATEGIES, AT_CHARGE, SIDE_BY_SIDE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS,
           RATE, SITES, VERSIONS, RULE};
 })();
 </script>
@@ -766,10 +772,11 @@ const STRATEGIES = {
   U1: ["一次全部更新", "Everyone at once", "同一分鐘全部停下來安裝，沒有檢查。", "All robots stop and install in the same minute, no checks."],
   U2: ["分批，按時間表", "Batches on a timetable", "先 30 台、再 100 台、再全部；每批觀察 2 小時才繼續。", "30, then 100, then all; each batch is watched for 2 hours."],
   U3: ["趁充電更新", "While charging", "每台在下次充電時安裝，沒有檢查。", "Each robot installs at its next charge, no checks."],
-  U4: ["趁充電分批", "While charging, in batches", "同 U3 但分批檢查，先充電的先更新。", "As U3 in checked batches; whoever charges first."],
+  U4: ["趁充電分批", "While charging, in batches", "同 U3 但分批檢查；已在充電的先更新，依編號順序，之後是接著來充電的。", "As U3 in checked batches: robots already charging go first, in order of their number, then whoever plugs in next."],
   U5: ["趁充電分批，先選好", "Batches chosen beforehand", "同 U4，但每批的機器人事先選定。", "As U4, but each batch is chosen beforehand."],
   U6: ["和舊版本同時比較", "Compared side by side", "同 U5，和同一時間仍用舊版的機器人比較。", "As U5, compared with robots still on the old version."],
   U7: ["趁充電更新並持續檢查", "And checked afterwards", "同 U6，全部更新後每 2 小時再檢查一次。", "As U6, and checked every 2 hours after the rollout."],
+  U8: ["保留 30 台對照", "30 robots held back", "同 U7，但 30 台一直用舊版做比較：較少誤報，但較慢發現壞版本。", "As U7, but 30 robots stay on the old version for comparison: fewer false alarms, slower to notice a bad version."],
 };
 const VERSIONS = {
   "good": ["正常", "Good", "失敗率和舊版一樣。", "Fails as often as the old version."],
@@ -922,7 +929,7 @@ function renderForm() {
     select("site", "工廠情況", "site", Object.entries(SITES).map(([k, v]) => option(k, v)).join("")) +
     `<div class="pair">${NUMBERS.map(([key, label, en]) => `<div class="field"><label for="f-${key}">${label} <small>${en}</small></label><input id="f-${key}" inputmode="numeric" autocomplete="off" aria-describedby="e-${key}"><div class="error" id="e-${key}" role="alert"></div></div>`).join("")}</div>
     <details id="scenarios"><summary>情境開關 <small>Scenarios</small> <span id="count"></span></summary>${SWITCHES.map(([key, label, en]) => `<label class="check"><input type="checkbox" data-switch="${key}"><span>${label}<small>${en}</small></span></label>`).join("")}</details>
-    <details><summary>八種更新方式 <small>All strategies</small></summary><dl>${Object.entries(STRATEGIES).map(([k, [name, , text, en]]) => `<dt>${k === "none" ? "" : k} ${name}</dt><dd>${text} <small>${en}</small></dd>`).join("")}</dl></details></details>`;
+    <details><summary>所有更新方式 <small>All strategies</small></summary><dl>${Object.entries(STRATEGIES).map(([k, [name, , text, en]]) => `<dt>${k === "none" ? "" : k} ${name}</dt><dd>${text} <small>${en}</small></dd>`).join("")}</dl></details></details>`;
   // On a phone the settings start closed, so that the result is in sight.
   $("#settings").open = $("#scenarios").open = innerWidth > 800;
 }
@@ -978,7 +985,8 @@ function judge({settings, version, run, plain}) {
   return {lost, hours, worst, took, rules, head, none};
 }
 const MARK = {pass: ["✓", "通過 Pass"], fail: ["✕", "未通過 Fail"], unsure: ["?", "不確定 Unclear"]};
-const stopText = run => run.stop_batch > 3 ? "全部更新後的檢查 · Check after the rollout" : `第 ${run.stop_batch} 批的檢查 · Check of batch ${run.stop_batch}`;
+const held = settings => settings.strategy === "U8" ? Site.C.HELD : 0;
+const stopText = run => run.stop_batch > 3 ? "更新完成後的檢查 · Check after the rollout" : `第 ${run.stop_batch} 批的檢查 · Check of batch ${run.stop_batch}`;
 function show() {
   const {settings, run, plain, ms} = shown, j = judge(shown), worstAt = j.hours.indexOf(j.worst);
   $("#status").textContent = `和同一種子、不更新的工廠比較 · Compared with seed ${settings.seed} without an update（${format(ms / 1000, 1)} 秒 s）`;
@@ -987,12 +995,12 @@ function show() {
     : run.stop_batch ? ["沒有完成", "已停止並退回 Stopped and rolled back"] : ["沒有完成", "48 小時內 Not within the 48 hours"];
   put("#results", `<p class="verdict">${j.head[0] ? `<span class="${j.head[0]}" aria-hidden="true">${MARK[j.head[0]][0]}</span> ` : ""}${j.head[1]}</p><p class="soft">${j.head[2]}</p>
     <ul class="rules">${j.rules.map(([mark, name, en, text]) => `<li><span class="${mark || "soft"}">${mark ? MARK[mark].join(" ") : "不適用 n/a"}</span><span>${name} <small>${en}</small>${j.none ? "" : `<span class="soft">${text}</span>`}</span></li>`).join("")}</ul>
-    <p class="note">這只是一次模擬。W17 的結論來自每種設定 50 次的平均；單次的每小時產量會隨機跳動。<br><small>This is one run. W17 averages 50 runs of each case, and the hours of a single run are noisy.</small></p>
+    <p class="note">這只是一次模擬。W17 的結論來自每種設定的多次模擬；單次的每小時產量會隨機跳動。<br><small>This is one run. W17 averages many runs of each case, and the hours of a single run are noisy.</small></p>
     <div class="tiles">${tile("少掉的產量", `${format(j.lost, 2)}%`, j.lost < 0 ? "負數是比較多，屬於隨機差異 More, by chance" : "48 小時 Output lost, 48 hours")}
       ${tile("最差的一小時", `${format(j.worst, 1)}%`, `第 ${worstAt}–${worstAt + 1} 小時 Worst hour, output lost`)}
       ${tile("95% 完成更新", ...updated)}
       ${tile("檢查後停止", run.stop_batch ? at(run.stop_minute) : "沒有", run.stop_batch ? stopText(run) : "Not stopped by a check")}
-      ${tile("裝過新版本", `${format(run.exposed)} 台`, `共 ${format(ROBOTS)} 台 Robots exposed`)}
+      ${tile("裝過新版本", `${format(run.exposed)} 台`, `共 ${format(ROBOTS)} 台 Robots exposed${held(settings) ? `，${held(settings)} 台刻意保留舊版 held back on purpose` : ""}`)}
       ${tile("維修工作", format(run.waits.length), `不更新時 ${format(plain.waits.length)} Human jobs`)}</div>
     <details><summary>全部數字 <small>All numbers</small></summary>${numbers(run, plain)}</details>`);
   const five = [run.successes, plain.successes, run.updated_at, run.stop_minute, run.exposed];
@@ -1059,7 +1067,7 @@ function charts() {
   const part = [[0, 0], ...run.trace.map((n, h) => [h + 1, 100 * n / ROBOTS])];
   $("#share").innerHTML = (none ? `<p class="hint">沒有更新，所以一直是 0。No update, so always 0.</p>` : "") + frame("share", `使用新版本的比例，${keys}`, 0, 100, 25, v => `${v}%`, [[part, "a", 2, true]], marks,
     part.map(([h, v]) => [h, `第 ${h} 小時結束 end of hour\n${format(v, 1)}% 用新版本 on the new version`]), [95]) +
-    `<p class="hint">虛線是 95%。每小時記錄一次。The dashed line is 95%. One value an hour.</p>`;
+    `<p class="hint">虛線是 95%。每小時記錄一次。The dashed line is 95%. One value an hour.${held(settings) ? `<br>${held(settings)} 台刻意保留舊版，所以最多到 ${format(100 - 100 * held(settings) / ROBOTS)}%；95% 仍以全部 ${format(ROBOTS)} 台計算。${held(settings)} robots keep the old version on purpose, so the most is ${format(100 - 100 * held(settings) / ROBOTS)}%; the 95% still counts all ${format(ROBOTS)}.` : ""}</p>`;
   bars(run, plain, none);
 }
 function bars(run, plain, none) {

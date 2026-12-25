@@ -50,7 +50,7 @@ E54–E57 completed on a review branch; owner approved the design first. 45 scen
 E58–E60 completed on a review branch; owner approved the design first. factory/site.py combines W1, W2, W5 and W6 for 1,000 robots with seven scenarios and update strategies U1–U5. 240 runs, seeds 0–29. Fixed before publishing: after the last check passed, places left in the final batch were dropped, so about 100 robots never got a good version under U4; a test covers it. Evidence: identical to W1, W5 and W6 for the same seeds with scenarios off, every robot-minute has exactly one state, all eight formulas agree, lost links match a minute-by-minute count for 30 seeds. Earlier results and baseline.csv unchanged. Findings in docs/findings/W15-site-model.md. The research question is not answered yet; next W16.
 
 # 2026-12-25 — W16
-E61–E62 completed. The owner asked for many scenarios and continuous work, so nine scenarios were added to the seven planned. 62 cases × seeds 0–29 = 1,860 runs, plus 210 for checks. Main result: scenarios that use the repair crew multiply each other; the rest overlap. All 13 together cost 18.945% with ample staff against 13.303% when multiplied. Evidence: seven formulas agree; one first did not, because it ignored that robots with a hardware bug spend much time in repair, and the formula was corrected, not the model. W15 regenerates identically. baseline.csv unchanged. Findings in docs/findings/W16-scenarios.md. Next W17, update strategies.
+E61–E62 completed. The owner asked for many scenarios and continuous work, so nine scenarios were added to the seven planned. 62 cases × seeds 0–29 = 1,860 runs, plus 210 for checks. Main result: with 12 people, scenarios that use the repair crew make each other worse; the rest overlap (corrected after review, see below). All 13 together cost 18.945% with ample staff against 13.303% when multiplied. Evidence: seven formulas agree; one first did not, because it ignored that robots with a hardware bug spend much time in repair, and the formula was corrected, not the model. W15 regenerates identically. baseline.csv unchanged. Findings in docs/findings/W16-scenarios.md. Next W17, update strategies.
 
 # 2026-12-25 — W17
 E63–E64 completed. 2,900 runs with seeds 0–49 and 2,100 with seeds 0–299. On a normal site U4 to U7 update 1,000 robots without interrupting production as defined beforehand; only U7 also contains a bug that appears after 12 hours. With all scenarios none qualifies. The expected bias from updating whoever charges first was not found; the false stops came from an outdated nominal failure rate. Evidence: the side-by-side rule checked by hand, published runs reproduce, W15 and W16 rows unchanged. Findings in docs/findings/W17-update-strategies.md.
@@ -59,3 +59,13 @@ From here on work runs in parallel at the owner's request: references, the dashb
 
 # 2026-12-25 — Dashboard and references
 E65 completed: dashboard/index.html runs factory/site.py's model offline. Evidence: tests compare it with Python for every strategy, both systems and every scenario; 560 further random settings gave no difference. A single run is marked as such, and its hourly verdict can be "unclear" because hours are noisy. References for W1–W17 were added; all were seen only as search summaries.
+
+# 2026-12-25 — Independent review and corrections
+A separate reviewer went through W1–W17 and found 1 critical, 7 major and 16 minor problems, all shown by a run or a calculation. All were checked and all but three fixed.
+
+- W16: the claim that problems sharing the crew multiply reverses with 8 people. A sweep over 8 to 20 people shows that they grow together only while spare capacity is being used up.
+- W17: rerun with new seeds, 300 runs of the good version, the approved per-run limit, exact intervals and "unclear" verdicts. U4 to U7 go from "yes" to "unclear" on a normal site. The biased-first-batch guess goes from "wrong" to "open". U8, with 30 robots held back, added.
+- W10: waits of an overloaded vendor marked as growing with run length. REPORT and W12: the 25% loss holds only without detours, about 7% with them.
+- W1, W5, W8, W12, W15: intervals and wording. W6: two columns had the same name. CI now also runs on pull requests.
+
+Not changed: "agrees" in W15 and W16 still means within twice the 95% margin, now with a note on weak checks; most tests on published rows still compare the code with its own output; the owner's address in old commits is for the owner to decide.

@@ -42,7 +42,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 ## 重跑並比對 · Reproduce and compare
 
     python3 reproduce.py w3     # 一週 one week
-    python3 reproduce.py        # 全部，四核心約 35 分鐘 everything, about 35 minutes on four cores
+    python3 reproduce.py        # 全部，四核心約 70 分鐘 everything, about 70 minutes on four cores
 
 結果相同或不同都歡迎開 issue，假設和你的現場不同也是。Please open an issue whether or not it matches, or if an assumption differs from your site.
 

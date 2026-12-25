@@ -57,7 +57,7 @@ def main():
     for r in rows:
         change.setdefault(tuple(r[:3]), []).append(r[-1])
     write_csv("w6_compare.csv", ["faults", "version", "r1_change", "r2_change", "r3_change",
-                                 "r2_minus_r1", "margin", "r3_minus_r2", "margin"],
+                                 "r2_minus_r1", "r2_margin", "r3_minus_r2", "r3_margin"],
               [[f, v, *(round(sum(c) / len(c)) for c in (r1, r2, r3)),
                 *paired(r2, r1), *paired(r3, r2)]
                for f in FAULTS for v in VERSIONS

@@ -1,0 +1,5 @@
+site,strategy,runs,stopped_during,stopped_after
+all scenarios,U7,300,24,92
+all scenarios,U8,300,11,0
+no hazards,U7,300,12,0
+no hazards,U8,300,12,0

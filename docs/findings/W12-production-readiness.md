@@ -25,7 +25,7 @@ Earlier limits on one floor: W9's traffic and dispatch, W1's failures and staff,
 | 90 | 2,923 | 1,827 | 1,933 | 2,323 | 2,575 |
 | 100 | 2,174 | 1,586 | 1,633 | 1,768 | 2,026 |
 
-- **80 台左右到頂，之後越加越少。** 原地修理時更早走平：60 台加到 80 台，兩名人員下每小時只多 112 個任務，約 6%。**Output peaks near 80 robots, then falls.** With on-site repair it flattens earlier: going from 60 to 80 robots adds only 112 jobs an hour with two staff.
+- **80 台左右到頂，之後越加越少；** 原地修理時，70 和 80 台分不出高下。 原地修理時更早走平：60 台加到 80 台，兩名人員下每小時只多 112 個任務，約 6%。**Output peaks near 80 robots, then falls.** With on-site repair it flattens earlier: going from 60 to 80 robots adds only 112 jobs an hour with two staff.
 - **先移開比多一個人有用（只在機器人不避塞車時；[W14](W14-detour.md) 重測後變成打平）。** 60 台時，1 人先移開（2,256）勝過 2 人原地修理（1,990）。**Clearing the road beats a second person** (only while robots ignore traffic; a tie otherwise, see W14): at 60 robots, one person moving robots first does more than two repairing on site.
 
 ![時間去向 Where time goes](../../results/w12_time.svg)
@@ -84,7 +84,7 @@ Earlier limits on one floor: W9's traffic and dispatch, W1's failures and staff,
 
 - **機器人和充電樁要一起加。** 樁剛好夠用時，只加機器人幾乎沒有增加，只是多排隊。**Add robots and chargers together.** When chargers are just enough, robots alone gain almost nothing but a longer queue.
 - **到 60 台時，第二個人最有用。** 之前加機器人較划算，之後又輪到機器人。**At 60 robots a second person gains most**; before that, and again after it, robots do.
-- **最後的瓶頸是場地。** 兩種方式都停在 80 台，再加任何資源都沒有明確增加。但先移開每小時約 2,880，比原地修理的約 2,130 高約 35%。**The floor is the last limit.** Both ways stop at 80 robots, where nothing more clearly helps. Moving robots first gives about 2,880 jobs an hour there, some 35% more than about 2,130 with on-site repair.
+- **最後的瓶頸是場地。** 兩種方式都停在 80 台，再加任何資源都沒有明確增加。但先移開每小時約 2,880（3 人），比原地修理的約 2,130（2 人）高約 35%；人員和充電樁相同時（2 人、20 座）高約 34%。**The floor is the last limit.** Both ways stop at 80 robots, where nothing more clearly helps. Moving robots first gives about 2,880 jobs an hour there with 3 people, some 35% more than about 2,130 with on-site repair and 2 people; with equal means (2 people, 20 chargers) it is about 34% more.
 - 「增加最多」不等於「最划算」：10 台機器人和 1 個人的成本差很多。請用實際成本除以表中的增加量再決定。Largest gain is not best value: ten robots and one person cost very different amounts. Divide real costs by the gains above.
 
 ## 4. W9–W12 重點 · What W9–W12 showed

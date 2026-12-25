@@ -57,7 +57,7 @@ Ten robots watched for 60 minutes miss even the bad version about seven times in
 | 100×120 | 56% | 32,458 | 17,226 |
 
 - 觀察時間加倍，全面更新前抓到「稍差」的比例明顯提高。Doubling the watching time clearly raises the share of worse versions caught before the full rollout.
-- 這六種之中，首批 30 台的損失最低：比 10 台早發現，又比 100 台少牽連。Of these six, a first batch of 30 loses least: it notices sooner than 10 and exposes fewer than 100.
+- 這六種之中，首批 30 台、觀察 120 分鐘的平均損失最低。和 100 台相比，差距明確；和 10 台相比，只有遇到很差的版本才明確（2,463 ±1,649），遇到稍差的版本還分不出來（2,804 ±5,872，觀察時間相同）。Of these six, a first batch of 30 watched for 120 minutes loses least on average. Against 100 the difference is clear. Against 10 it is clear only for the bad version (2,463 ±1,649), not for the worse one (2,804 ±5,872, same watching time).
 - 首批直接 100 台，在全面更新前就只剩一次檢查，因此稍差版本更容易過關。這是批次安排的影響，不只是台數。Starting with 100 leaves one check before the full rollout, so the worse version slips through more. That reflects the number of checks, not only batch size.
 - 觀察越久，漏掉時也越晚發現：100×120 的損失反而最高。Watching longer also delays the final check: when the fault slips through, it runs longer, which is why 100×120 loses most.
 

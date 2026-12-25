@@ -1,4 +1,4 @@
-faults,version,r1_change,r2_change,r3_change,r2_minus_r1,margin,r3_minus_r2,margin
+faults,version,r1_change,r2_change,r3_change,r2_minus_r1,r2_margin,r3_minus_r2,r3_margin
 none,better,4230,4230,4230,0,0,0,0
 none,worse,-13334,-12378,-12378,956,249,0,0
 none,bad,-3761,-3592,-3592,169,14,0,0

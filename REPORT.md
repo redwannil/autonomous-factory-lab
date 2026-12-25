@@ -18,7 +18,7 @@ A summary of twelve weeks of simulation and a follow-up on detours (W14). Every 
 - 充電樁剛好夠用時，只加機器人幾乎沒有效果，要和充電樁一起加。When chargers are just enough, robots help only together with chargers. ([W12](docs/findings/W12-production-readiness.md))
 
 ### 3. 故障的代價是拖累別人 · A failure costs what it holds up
-- 60 台機器人原地修理時，機器人只有約 0.7% 的時間故障或維修，產量卻少了約 25%，因為故障車擋住道路。With on-site repair, 60 robots are out of work about 0.7% of the time, yet output falls about 25%, because failed robots block the road. ([W12](docs/findings/W12-production-readiness.md))
+- 60 台機器人原地修理時，機器人只有約 0.7% 的時間故障或維修，產量卻少了約 25%，因為故障車擋住道路。機器人會避開故障車和塞車時，仍少約 7%。With on-site repair, 60 robots are out of work about 0.7% of the time, yet output falls about 25%, because failed robots block the road; about 7% if robots avoid failures and queues. ([W12](docs/findings/W12-production-readiness.md), [W14](docs/findings/W14-detour.md))
 - **先清路大約抵得上多一個人。** 機器人不會繞路時，1 人先移開故障車每小時完成 2,256 個任務，勝過 2 人原地修理的 1,990；機器人會避開故障車和塞車時，兩者打平。**Clearing the road first is worth about one extra person.** If robots never detour, one person moving failed robots first delivers 2,256 jobs an hour against 1,990 for two repairing on site; if they avoid failures and queues, the two tie. ([W12](docs/findings/W12-production-readiness.md), [W14](docs/findings/W14-detour.md))
 - 人數相同時，先清路在測過的 18 種比較中都較好。With equal staff, clearing first won all 18 comparisons. ([W14](docs/findings/W14-detour.md))
 
@@ -43,15 +43,15 @@ A summary of twelve weeks of simulation and a follow-up on detours (W14). Every 
 
 | 結論 Conclusion | 結果 Result | 範圍 Range |
 |---|---|---|
-| 60 台時，1 人先移開勝過 2 人原地修理 One person clearing first beats two on site | **都成立 11/11** Holds | 每小時多 161 到 373 個任務 161 to 373 more jobs an hour |
-| 故障少掉的產量，遠大於故障與維修的時間 Output lost far exceeds time out of work | **都成立 11/11** Holds | 產量少 15% 到 43%，時間只占 0.4% 到 1.2% Output −15% to −43% for 0.4% to 1.2% of time |
-| 台數過多時產量下降 Too many robots lower output | **都成立 11/11** Holds | 高峰多在 80 台，電量減半時在 100 台 Peak at 80 robots, or 100 with half the battery |
+| 60 台時，1 人先移開勝過 2 人原地修理 One person clearing first beats two on site | **10 種改變都成立** Holds in all 10 | 每小時多 161 到 373 個任務 161 to 373 more jobs an hour |
+| 故障少掉的產量，遠大於故障與維修的時間 Output lost far exceeds time out of work | **10 種改變都成立** Holds in all 10 | 產量少 15% 到 43%，時間只占 0.4% 到 1.2% Output −15% to −43% for 0.4% to 1.2% of time |
+| 台數過多時產量下降 Too many robots lower output | **10 種改變都成立** Holds in all 10 | 高峰多在 80 台，電量減半時在 100 台 Peak at 80 robots, or 100 with half the battery |
 
-**W14：** 讓機器人繞路後，第一個結論不再全部成立。只避開故障車時仍成立；也避開塞車時，40、60、80 台都分不出高下。另外兩個結論沒有用繞路重測。
+**W14：** 讓機器人繞路後，第一個結論不再全部成立。只避開故障車時仍成立；也避開塞車時，40、60、80 台都分不出高下。故障造成的產量損失仍遠大於維修時間，但 60 台時從 25% 降到約 7%。第三個結論沒有用繞路重測。
 
 **「都成立」只限這些改變。** 沒有同時改變多個假設，也沒有換另一種場地。W1–W11 的結論沒有做這項檢查。
 
-**W14:** with detours the first conclusion no longer always holds. It survives when robots avoid only failed robots; when they also avoid queues, 40, 60 and 80 robots all show no clear difference. The other two were not repeated with detours.
+**W14:** with detours the first conclusion no longer always holds. It survives when robots avoid only failed robots; when they also avoid queues, 40, 60 and 80 robots all show no clear difference. Failures still cost far more output than repair time, but at 60 robots the loss falls from 25% to about 7%. The third was not repeated with detours.
 
 **"Holds" covers only these changes.** Several changes at once and other floors were not tested. W1–W11 were not checked this way.
 
@@ -91,6 +91,6 @@ A summary of twelve weeks of simulation and a follow-up on detours (W14). Every 
 需要 Python 3.11 以上，不用安裝套件。Python 3.11 or later, no packages.
 
     python3 reproduce.py w3     # 只跑一週 one week
-    python3 reproduce.py        # 全部，四核心約 35 分鐘 everything, about 35 minutes on four cores
+    python3 reproduce.py        # 全部，四核心約 70 分鐘 everything, about 70 minutes on four cores
 
 程式在暫存資料夾重跑，再逐檔和 `results/` 比對，不會改動專案。It reruns in a temporary folder and compares every file with `results/`; the project is not changed.

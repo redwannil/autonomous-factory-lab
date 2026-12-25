@@ -1,15 +1,17 @@
 site,strategy,steady_hours,within_24h,bad_version_contained,without_interruption,hardware_bug_contained,late_bug_contained
 normal,U1,no,yes,no,no,no,no
-normal,U2,no,no,yes,no,yes,no
+normal,U2,no,yes,yes,no,yes,no
 normal,U3,yes,yes,no,no,no,no
-normal,U4,yes,yes,yes,yes,yes,no
-normal,U5,yes,yes,yes,yes,yes,no
-normal,U6,yes,yes,yes,yes,yes,no
-normal,U7,yes,yes,yes,yes,yes,yes
+normal,U4,yes,unclear,yes,unclear,yes,no
+normal,U5,yes,unclear,yes,unclear,yes,no
+normal,U6,yes,unclear,yes,unclear,yes,no
+normal,U7,yes,unclear,yes,unclear,yes,yes
+normal,U8,yes,yes,unclear,unclear,yes,no
 all scenarios,U1,no,yes,no,no,no,no
-all scenarios,U2,no,no,yes,no,yes,no
-all scenarios,U3,yes,yes,no,no,no,no
-all scenarios,U4,no,no,yes,no,yes,yes
-all scenarios,U5,yes,no,yes,no,yes,yes
-all scenarios,U6,yes,no,yes,no,yes,no
-all scenarios,U7,yes,no,yes,no,yes,no
+all scenarios,U2,no,no,yes,no,not meaningful,not meaningful
+all scenarios,U3,no,yes,no,no,no,no
+all scenarios,U4,no,no,yes,no,not meaningful,not meaningful
+all scenarios,U5,no,no,yes,no,not meaningful,not meaningful
+all scenarios,U6,no,no,unclear,no,yes,no
+all scenarios,U7,no,no,unclear,no,not meaningful,not meaningful
+all scenarios,U8,no,no,no,no,not meaningful,not meaningful
