@@ -1,0 +1,8 @@
+scenario,expected_pct,simulated_pct,margin_pct,agrees
+server cut,1.5422,1.5104,0.1021,yes
+missing parts,95.8333,95.7961,0.0993,yes
+old robots,0.1394,0.1399,0.0009,yes
+area hazards,0.1133,0.1155,0.0039,yes
+hardware bug,0.255,0.256,0.0012,yes
+late bug,0.3787,0.3804,0.0016,yes
+limited demand,30.0,30.0,0.0,yes

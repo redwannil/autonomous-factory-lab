@@ -4,10 +4,12 @@ from pathlib import Path
 from random import Random
 
 from experiments.w15_site import CHECKS, SEEDS, charging_share, run
+from experiments.w16_scenarios import run as run16
 from factory.ota import simulate_ota
 from factory.recovery import simulate_recovery
 from factory.reliability import simulate_shift
-from factory.site import BUFFER, NORMAL, OUTAGE, STRATEGIES, Limits, outages, simulate_site
+from factory.site import (BUFFER, BUGS, MORE, NORMAL, OUTAGE, STRATEGIES, Limits, outages,
+                          simulate_site)
 
 RESULTS = Path(__file__).parent.parent / "results"
 SHIFT = dict(staff=10, minutes=1200)
@@ -98,6 +100,62 @@ class SiteTest(unittest.TestCase):
         for name in ("conflicts", "failed installs"):
             mean = sum(run((name, s)) for s in SEEDS) / len(SEEDS)
             self.assertEqual(rows[name]["simulated_pct"], str(round(mean, 4)))
+
+    def test_every_state_with_all_scenarios(self):
+        everything = NORMAL._replace(**MORE, **BUGS, swing=.3)
+        for strategy in STRATEGIES:
+            with self.subTest(strategy=strategy):
+                s = simulate_site(strategy, .002, everything, seed=5)
+                self.assertEqual(sum(s.used.values()), 1000 * 2880)
+                self.assertEqual((s.used["working"], sum(s.hourly)), (s.attempts, s.successes))
+                self.assertTrue(all(v >= 0 for v in s.used.values()))
+
+    def test_one_scenario_leaves_the_draws_of_others_alone(self):
+        # An empty night shift, but nothing fails: no difference at all.
+        plain = dict(failure=0, seed=1)
+        base = simulate_site(limits=Limits(charging=True), **plain)
+        for change in ({"night_staff": 1}, {"parts": 1}, {"old": 9}, {"hazard": .5}, {"variant": .5}):
+            self.assertEqual(simulate_site(limits=Limits(charging=True, **change), **plain), base)
+
+    def test_night_crew_by_hand(self):
+        # One person who only works days. A robot that always fails: attempts at 1, 12, 23, ... and
+        # is repaired at once, until the first night begins at 720.
+        s = simulate_site(limits=Limits(night_staff=1), robots=1, staff=1, failure=1, minutes=1500)
+        by_day = len(range(1, 720, 11))
+        self.assertEqual(s.waits[:by_day], [0] * by_day)
+        # The next failure at 727 waits for the morning at 1440; then every 11 minutes again.
+        self.assertEqual(1 + 11 * by_day, 727)
+        self.assertEqual(s.waits[by_day], 1440 - 727)
+        self.assertEqual(s.attempts, by_day + 1 + len(range(1451, 1501, 11)))
+
+    def test_power_cut_by_hand(self):
+        # One robot; the cut either holds up a charge or, if it does not charge then, does nothing.
+        one = dict(robots=1, failure=0, chargers=1)
+        differ = 0
+        for seed in range(40):
+            usual = simulate_site(limits=Limits(charging=True), seed=seed, **one)
+            cut = simulate_site(limits=Limits(charging=True, power_cut=60), seed=seed, **one)
+            self.assertLessEqual(abs(usual.attempts - cut.attempts), 60)
+            differ += usual.attempts != cut.attempts
+        # It charges 20.8% of the time, and a cut of 60 minutes also delays a charge due within it:
+        # about (101 + 60) / 485 of all cuts matter, 13 of 40.
+        self.assertTrue(6 <= differ <= 21, differ)
+
+    def test_broken_chargers_cost_only_when_scarce(self):
+        def lost(chargers):
+            runs = [[simulate_site(limits=Limits(charging=True, chargers_out=out), failure=0, seed=s,
+                                   chargers=chargers).successes for s in range(3)] for out in (0, .1)]
+            return 1 - sum(runs[1]) / sum(runs[0])
+        self.assertLess(lost(400), .001)
+        self.assertGreater(lost(210), .05)
+
+    def test_w16_formulas(self):
+        with open(RESULTS / "w16_checks.csv", newline="") as f:
+            self.assertEqual({r["agrees"] for r in csv.DictReader(f)}, {"yes"})
+        with open(RESULTS / "w16_shifts.csv", newline="") as f:
+            rows = {(r["site"], r["case"], r["seed"]): r["successes"] for r in csv.DictReader(f)}
+        for job in (("ample", "all", 3), ("tight", "old robots", 8), ("ample", "update, late bug", 0)):
+            self.assertEqual(rows[job[0], job[1], str(job[2])], str(run16(job)[0]))
 
     def test_invalid(self):
         for arguments in (("other",), ("U3",), ("U1", 2), ("U1", 0, Limits(aging=.3)),

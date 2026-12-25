@@ -229,3 +229,17 @@ One tick is a minute; runs last 48 hours, updates start at minute 120. W1's fail
 
 # E59 and E60 — Checks
 E59 compares every count with W1, W5 and W6 for the same seeds. E60 runs each scenario alone for seeds 0–29 with failures off (on for blind sensors) and compares with: charging c/(w + c) averaged over consumption and capacity; false stops 1% × 5%; failures 0.1% × (1 + 1% × 4); conflicts 2p/(1 + p); connections share × 45/60; installs 1%. "Agrees" means within twice the 95% margin. Regenerate with `python3 -m experiments.w15_site`, about 15 seconds on four cores.
+
+# E61 and E62 — Scenarios alone and together
+Normal site: W15 with charging, new batteries and W1's failures. Added to W15's scenarios:
+
+- Server cut: the whole site loses its connection for 60 minutes, once at a random moment. Power cut: all chargers stop for 60 minutes, once; charges under way resume.
+- Broken chargers: each out 5% of the time, 4 hours at a time. One in use finishes its robot first.
+- Few staff at night: half the crew is away in the second 12 hours of each day; repairs under way are finished. Missing parts: 10% of failures wait 4 hours before asking for a person.
+- Old robots: the oldest 20%, by the same age as their batteries, fail 3 times as often. Area hazards: about once a day one of ten areas fails 20 times as often for 2 hours.
+- New version only: a hardware bug (10% of robots fail 20 times as often) and a late bug (5 times as often once 12 hours have passed).
+- Limited demand: 0.7 jobs per robot and minute on average, more by day than by night; robots without a job rest.
+
+Failures beyond the usual rate come from their own random stream. Loss is against the normal site with the same seed. "Within all" is the loss with everything minus the loss with everything but that scenario. "Multiplied" multiplies what each scenario leaves over. Seeds 0–29.
+
+Hand checks: a robot that always fails with one person who works days only is repaired at 1, 12, 23 … 716 and at 727 waits until 1440. The formula for robots that fail often counts the 10 minutes they spend in repair. Regenerate with `python3 -m experiments.w16_scenarios`, about 4 minutes on four cores.

@@ -102,8 +102,8 @@ Question: how can 1,000 robots all get new software without interrupting product
 - [x] E58 One model for 1,000 robots with seven scenarios that switch on and off.
 - [x] E59 Identical to W1, W5 and W6 with the scenarios off.
 - [x] E60 Each scenario alone agrees with a formula.
-- [ ] E61 Effect of each scenario alone.
-- [ ] E62 All scenarios together against the sum of their separate effects.
+- [x] E61 Effect of each scenario alone, with nine more scenarios added.
+- [x] E62 All scenarios together against the sum of their separate effects.
 - [ ] E63 Compare update strategies U1 to U5 against the three limits above.
 - [ ] E64 Does updating at the next charge bias the first batch when old robots charge more often?
 - [ ] E65 Interactive offline dashboard with the same numbers as Python.
