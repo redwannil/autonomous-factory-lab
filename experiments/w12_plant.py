@@ -89,25 +89,25 @@ def grow(results, clear):
         now = options[best]
 
 
-def curve_plot(name, title, subtitle, lanes, value):
-    levels = (3500, 3000, 2500, 2000, 1500, 1000, 500, 0)
+def curve_plot(name, title, subtitle, lanes, value, fleets=FLEETS, high=3500, gap=205):
+    levels = range(high, -1, -500)
 
     def x(n):
-        return LEFT + (RIGHT - LEFT) * n / 105
+        return LEFT + (RIGHT - LEFT) * n / (max(fleets) + 5)
 
     def y(v):
         return TOP + 24 + ROW * (levels[0] - v) / 500
 
     marks = [f'<line class="grid" x1="{LEFT}" x2="{RIGHT}" y1="{y(v)}" y2="{y(v)}"/>' for v in levels]
-    marks += legend(lanes, 205)
+    marks += legend(lanes, gap)
     for k, (_, c) in enumerate(lanes):
-        points = [(x(n), y(value(n, k)), n) for n in FLEETS]
+        points = [(x(n), y(value(n, k)), n) for n in fleets]
         marks.append(f'<path class="line l{c}" d="M'
                      + "L".join(f"{a:.1f},{b:.1f}" for a, b, _ in points) + '"/>')
         marks += [f'<circle class="{c} ring" cx="{a:.1f}" cy="{b:.1f}" r="5"><title>{n}: '
                   f'{value(n, k):.0f}</title></circle>' for a, b, n in points]
     svg(name, title, subtitle, "機器人台數 · Robots", [f"{v:,}" for v in levels],
-        [(n, n) for n in range(0, 101, 20)], x, marks, unit="", style=LINE_STYLE)
+        [(n, n) for n in range(0, max(fleets) + 1, 20)], x, marks, unit="", style=LINE_STYLE)
 
 
 def main():

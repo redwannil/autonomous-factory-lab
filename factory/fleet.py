@@ -4,6 +4,8 @@ from functools import lru_cache
 from random import Random
 from typing import NamedTuple
 
+from factory.twoway import TWO_WAY, lanes
+
 SIZE = 20
 HANDLE = 5            # ticks to pick up, and again to drop off (10 s)
 TICKS = 7200          # 4 h
@@ -27,7 +29,12 @@ class Fleet(NamedTuple):
 
 @lru_cache(maxsize=None)
 def roads(size=SIZE):
-    """Cells reachable from each cell. Even rows run right, odd left; even columns up, odd down."""
+    """Cells reachable from each cell. Even rows run right, odd left; even columns up, odd down.
+
+    Here and below, size may also be TWO_WAY: the floor in twoway.py.
+    """
+    if size == TWO_WAY:
+        return lanes()
     if size < 2 or size % 2:
         raise ValueError("Size must be even")    # odd grids leave a corner without an exit
     out = []
@@ -62,20 +69,21 @@ def routes(target, size=SIZE):
 @lru_cache(maxsize=None)
 def travel(size=SIZE):
     """travel()[a][b]: moves from cell a to cell b."""
-    return list(zip(*(routes(b, size)[0] for b in range(size * size))))
+    return list(zip(*(routes(b, size)[0] for b in range(len(roads(size))))))
 
 
 @lru_cache(maxsize=None)
 def job_ticks(size=SIZE):
     """Mean ticks per job without traffic when robots are sent at random."""
-    cells = size * size
+    cells = len(roads(size))
     total = sum(sum(routes(t, size)[0]) for t in range(cells))
     return total / cells ** 2 + total / (cells * (cells - 1)) + 2 * HANDLE
 
 
 def draw_job(draw, size):
-    pickup = draw.randrange(size * size)
-    drop = draw.randrange(size * size - 1)
+    cells = len(roads(size))
+    pickup = draw.randrange(cells)
+    drop = draw.randrange(cells - 1)
     return pickup, drop + (drop >= pickup)
 
 
@@ -148,7 +156,7 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
     come. They stay until that ring is gone. log: list that receives (job, wait).
     monitor: watches reports and decides when a delayed ring gets help (see observe.py).
     """
-    if rule not in RULES or not 0 < robots <= size * size or not 0 <= warmup < ticks:
+    if rule not in RULES or not 0 < robots <= len(roads(size)) or not 0 <= warmup < ticks:
         raise ValueError("Check rule, robots and ticks")
     if sum(v is not None for v in (load, pool, jobs)) != 1:
         raise ValueError("Give exactly one of load, pool or jobs")
@@ -156,7 +164,7 @@ def simulate_fleet(rule, robots, load=None, pool=None, seed=0, traffic=True, rel
         jobs = make_jobs(robots, load, seed, ticks, size)
     more, choose = Random(f"jobs-{seed}"), Random(f"dispatch-{seed}")
     if starts is None:
-        starts = Random(f"starts-{seed}").sample(range(size * size), robots)
+        starts = Random(f"starts-{seed}").sample(range(len(roads(size))), robots)
     position = list(starts)
     owner = {c: r for r, c in enumerate(position)}
     out = roads(size)

@@ -1,4 +1,4 @@
-"""Ways round failed robots and queues on W9's one-way floor."""
+"""Ways round failed robots and queues on W9's one-way floor, or on twoway.py's."""
 from collections import deque
 from functools import lru_cache
 from heapq import heappop, heappush
@@ -10,7 +10,7 @@ ROUTES = ("fixed", "around", "queues")
 
 @lru_cache(maxsize=None)
 def _into(size):
-    into = [[] for _ in range(size * size)]
+    into = [[] for _ in roads(size)]
     for cell, ahead in enumerate(roads(size)):
         for a in ahead:
             into[a].append(cell)

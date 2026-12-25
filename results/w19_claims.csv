@@ -1,0 +1,6 @@
+claim,cases,yes,unclear,no,result
+A,4,4,0,0,holds
+B,18,18,0,0,holds
+C1,3,3,0,0,holds
+C2,3,0,0,3,no
+D,3,3,0,0,holds

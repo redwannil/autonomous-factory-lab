@@ -8,6 +8,7 @@ from factory.detour import ROUTES, around, cheapest
 from factory.fleet import (CHECK, HANDLE, SIZE, TICKS, WARMUP, closest, draw_job, rings, roads, routes,
                    travel)
 from factory.reliability import REPAIR
+from factory.twoway import TWO_WAY, gates as two_way_gates
 
 MINUTE = 30           # ticks
 FAILURE = .001        # per job, W1's rate per attempt; half at pickup, half at drop-off
@@ -32,6 +33,8 @@ class Plant(NamedTuple):
 
 def doors(size=SIZE):
     """Two cells on the left edge through which robots leave the floor and come back."""
+    if size == TWO_WAY:
+        return two_way_gates()
     return (size // 4) * size, (size * 3 // 4) * size
 
 
@@ -49,14 +52,15 @@ def simulate_plant(robots, staff=None, chargers=None, clear="on_site", seed=0, *
     again when such a failure appears or ends and after every CHECK ticks of standing still.
     causes, a dictionary, collects blocked robot-ticks by CAUSES.
     """
-    if (clear not in CLEAR or route not in ROUTES or queue < 0 or not 0 < robots <= size * size or not 0 <= warmup < ticks
+    if (clear not in CLEAR or route not in ROUTES or queue < 0 or not 0 < robots <= len(roads(size))
+            or not 0 <= warmup < ticks
             or min(handling, repair, walk, runtime) < 1
             or (staff is not None and staff < 1) or (chargers is not None and chargers < 1)):
         raise ValueError("Check fleet, staff, chargers and clearing")
     more, chance = Random(f"jobs-{seed}"), Random(f"failures-{seed}")
     battery = Random(f"battery-{seed}")
     out, away, gates = roads(size), travel(size), doors(size)
-    position = Random(f"starts-{seed}").sample(range(size * size), robots)
+    position = Random(f"starts-{seed}").sample(range(len(roads(size))), robots)
     drain = [0.] * robots
     level = [1.] * robots
     outside = []                                         # charging or queueing when the shift starts
