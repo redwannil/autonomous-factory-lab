@@ -243,3 +243,13 @@ Normal site: W15 with charging, new batteries and W1's failures. Added to W15's 
 Failures beyond the usual rate come from their own random stream. Loss is against the normal site with the same seed. "Within all" is the loss with everything minus the loss with everything but that scenario. "Multiplied" multiplies what each scenario leaves over. Seeds 0–29.
 
 Hand checks: a robot that always fails with one person who works days only is repaired at 1, 12, 23 … 716 and at 727 waits until 1440. The formula for robots that fail often counts the 10 minutes they spend in repair. Regenerate with `python3 -m experiments.w16_scenarios`, about 4 minutes on four cores.
+
+# E63 — Update strategies
+W15's site for 48 hours, dual-system robots, 1% failed installs and rollbacks, 12 people, 240 chargers, update ordered at minute 120. Normal site and all of W16's scenarios; good version, twice the failures, hardware bug, late bug; seeds 0–49. The three limits were fixed in the approved draft. The hourly limit uses the mean over runs for each clock hour against the same seeds without an update. Strategies were tried out on seeds 100–115.
+
+- U2, U4 and U5 stop when the new version's failures would have a probability below 1% at the nominal rate.
+- U6 stops when, given all failures of both versions since the batch opened, so many on the new version would have a probability below 1% if failures fell in proportion to jobs. Hand check: with equal jobs, 6 of 6 failures on the new version (1/64) is not enough, 7 of 7 is.
+- U7 adds the same test every 120 minutes after the last batch passed, against the site before the update, with 1% shared over the checks of a day. Side check, not in the CSV files: on the site with every scenario, seeds 0–49 and a good version, U7 stops after the rollout in 18 runs, in none without area hazards, in 26 with a full night crew and in 24 without old robots.
+
+# E64 — Is the first batch biased?
+Normal site with aging batteries where the oldest 20% fail 3 times as often. The new version equals the old. Seeds 0–299, checks against 0.10%, against the fleet's real mean of 0.14%, and against robots still on the old version. Regenerate with `python3 -m experiments.w17_strategies`, about 12 minutes on four cores.

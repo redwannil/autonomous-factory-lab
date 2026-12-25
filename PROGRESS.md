@@ -51,3 +51,8 @@ E58–E60 completed on a review branch; owner approved the design first. factory
 
 # 2026-12-25 — W16
 E61–E62 completed. The owner asked for many scenarios and continuous work, so nine scenarios were added to the seven planned. 62 cases × seeds 0–29 = 1,860 runs, plus 210 for checks. Main result: scenarios that use the repair crew multiply each other; the rest overlap. All 13 together cost 18.945% with ample staff against 13.303% when multiplied. Evidence: seven formulas agree; one first did not, because it ignored that robots with a hardware bug spend much time in repair, and the formula was corrected, not the model. W15 regenerates identically. baseline.csv unchanged. Findings in docs/findings/W16-scenarios.md. Next W17, update strategies.
+
+# 2026-12-25 — W17
+E63–E64 completed. 2,900 runs with seeds 0–49 and 2,100 with seeds 0–299. On a normal site U4 to U7 update 1,000 robots without interrupting production as defined beforehand; only U7 also contains a bug that appears after 12 hours. With all scenarios none qualifies. The expected bias from updating whoever charges first was not found; the false stops came from an outdated nominal failure rate. Evidence: the side-by-side rule checked by hand, published runs reproduce, W15 and W16 rows unchanged. Findings in docs/findings/W17-update-strategies.md.
+
+From here on work runs in parallel at the owner's request: references, the dashboard, a second floor and an independent review of every week.
