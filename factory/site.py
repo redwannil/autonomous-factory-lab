@@ -119,10 +119,12 @@ def at_night(t):
 
 def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1", *,
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
-                  buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None):
+                  buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None,
+                  trace=None):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
 
     nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
+    trace: a list that receives the number of robots on the new version at the end of each hour.
     """
     checks = strategy in ("U2", "U4", "U5", "U6", "U7")
     batches = [] if strategy == "none" else [*trial, robots] if checks else [robots]
@@ -591,6 +593,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             updated_at = t
         if changed:
             active = [[r for r in group if up[r]] for group in active]
+        if trace is not None and (t % 60 == 0 or t == minutes):
+            trace.append(on_new)
     for robot in range(robots):
         enter(robot, None, minutes)
     used["working"] -= idle_minutes

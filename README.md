@@ -17,6 +17,8 @@ Compare stdout with [baseline.csv](baseline.csv).
 
 所有輸入都是合成假設，不可用於實際決策，見[限制總表](docs/LIMITATIONS.md)。All inputs are synthetic; do not use them for real decisions. See the [limitations](docs/LIMITATIONS.md).
 
+**[互動式 Dashboard](dashboard/index.html)**：1,000 台機器人的更新模擬。下載專案後用瀏覽器直接開啟，不連網；在 GitHub 上點開只會看到原始碼。Interactive dashboard for updating 1,000 robots. Download the repository and open it in a browser; it works offline.
+
 | 週 Week | 主題 Topic | 重跑 Rerun |
 |---|---|---|
 | W1 | [維運人力 Staffing](docs/findings/W01-staffing.md) | `python3 -m experiments.w01_staffing` |
@@ -52,6 +54,7 @@ Compare stdout with [baseline.csv](baseline.csv).
     experiments/     每週實驗 one script per week
     results/         已發布的資料與圖 published data and plots
     tests/           測試 tests
+    dashboard/       互動式更新模擬 interactive update simulation
     calculator.html  離線試算器 offline calculator
     cli.py           命令列試算 command-line runs
     reproduce.py     重跑並比對 rerun and compare
