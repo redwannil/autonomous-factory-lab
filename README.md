@@ -34,6 +34,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W13 | [總結與耐用度檢查 Report and robustness](REPORT.md) | `python3 -m experiments.w13_robustness` |
 | W14 | [繞路 Detours](docs/findings/W14-detour.md) | `python3 -m experiments.w14_detour` |
 | W15 | [1,000 台完整模型 Site model](docs/findings/W15-site-model.md) | `python3 -m experiments.w15_site` |
+| W16 | [16 種情境 Sixteen scenarios](docs/findings/W16-scenarios.md) | `python3 -m experiments.w16_scenarios` |
 
 ## 重跑並比對 · Reproduce and compare
 

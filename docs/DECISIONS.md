@@ -48,3 +48,6 @@ The 1,000-robot simulator stays in this repository, because it reuses and is che
 
 # D017
 A robot that loses its connection works on for 15 minutes and then stops. In W6 it kept working, because only updates mattered there; here lost output counts too. W6's other rules are unchanged.
+
+# D018
+On 2026-12-25 the owner asked for work to continue without a question at each step, for enough scenarios to be built first, and for Claude to merge the pull requests. W16 therefore grew from seven to sixteen scenarios without a separate draft. Defaults chosen this way are listed in the findings.

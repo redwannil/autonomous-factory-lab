@@ -1,0 +1,82 @@
+# 哪些問題合在一起會更糟？· Which problems get worse together?
+
+W15 的 1,000 台模型，擴充到 16 種情境，看各自讓產量少多少、一起發生時又如何。「正常工廠」已包含充電和一般故障。每種情況 48 小時、30 班，數字為平均。所有輸入皆為假設。
+
+W15's model of 1,000 robots, extended to 16 scenarios: what each costs alone, and together. The "normal site" already has charging and ordinary failures. 48 hours, 30 runs per case, means. Every input is an assumption.
+
+## 1. 單獨與合併 · Alone and together (E61, E62)
+
+![單獨與合併 Alone and together](../../results/w16_scenarios.svg)
+
+- **充足 Ample**：12 人、240 座充電樁 · 12 people, 240 chargers
+- **剛好夠 Tight**：8 人、210 座，只比平均需求略多 · 8 people, 210 chargers, just above average need
+- **在全部之中 Within all**：13 種同時發生時，拿掉這一種能救回多少 · what removing this one wins when all 13 happen at once
+
+少掉的產量。Output lost.
+
+| 情境 Scenario | 設定 Setting | 充足，單獨 Ample, alone | 充足，在全部之中 Ample, within all | 剛好夠，單獨 Tight, alone |
+|---|---|---|---|---|
+| 夜班減員 Few staff at night | 夜間 12 小時少一半人 · half the crew for 12 hours | 3.26% | 7.74% | 11.31% |
+| 老機器人 Old robots | 最老的 20% 失敗率 3 倍 · oldest 20% fail 3 times as often | 0.66% | 6.25% | 15.12% |
+| 環境異常 Area hazards | 全廠約一天一次，一區 2 小時失敗率 20 倍 · about once a day, one area fails 20 times as often for 2 hours | 0.95% | 2.46% | 4.30% |
+| 單台斷線 Lost links | 每台 5% 的時間 · 5% of time per robot | 3.17% | 1.57% | 2.61% |
+| 缺零件 Missing parts | 10% 的維修先等 4 小時 · 10% of repairs wait 4 hours | 1.74% | 0.89% | 1.31% |
+| 伺服器斷線 Server cut | 全廠一次 60 分鐘 · whole site once, 60 min | 1.34% | 0.67% | 1.31% |
+| 感測器異常 Bad sensors | 2% 的機器人 · 2% of robots | 0.09% | 0.59% | 0.91% |
+| 任務衝突 Job conflicts | 0.5% 的任務派給兩台 · 0.5% of jobs given twice | 0.98% | 0.46% | 0.81% |
+| 停電 Power cut | 全部充電樁一次停 60 分鐘 · all chargers once, 60 min | 1.17% | 0.44% | 1.63% |
+| 一次更新 Update everyone | 同樣好的新版 · an equally good version | 0.30% | 0.28% | 0.57% |
+| 電池老化 Aging batteries | 容量剩 70–100% · 70–100% capacity | 0.19% | 0.07% | 0.29% |
+| 整區斷線 Lost areas | 全廠約一天一次，100 台 60 分鐘 · about once a day, 100 robots for 60 min | 0.25% | 0.03% | 0.17% |
+| 充電樁故障 Broken chargers | 每座 5% 的時間，每次 4 小時 · 5% of time, 4 hours each | 0.02% | 0.00% | 2.06% |
+| **13 種一起 All 13** | | 相乘 multiplied 13.30% | **實際 actual 18.95%** | 相乘 35.96%，實際 actual 31.68% |
+
+- **占用維修人力的問題會互相放大。** 老機器人單獨只少 0.66%，和其他問題一起時少 6.25%；夜班減員從 3.26% 變成 7.74%。**Problems that use the repair crew multiply each other**: old robots cost 0.66% alone but 6.25% among the others, and few staff at night 3.26% against 7.74%.
+- **原因是人力從充足變成不夠。** 正常約需 7.9 人。老機器人、環境異常和感測器讓故障增加約六成，需求超過 12 人，但夜班減員後平均只有 9 人。**The crew goes from ample to too small.** A normal site needs about 7.9 people. Old robots, hazards and sensors add some 60% more failures, which needs over 12, while thin nights leave 9 on average.
+- **其他問題反而彼此重疊。** 斷線、停電和任務衝突合在一起時，各自的代價變小，因為正在等維修的機器人本來就沒在工作。**The others overlap**: lost links, power cuts and conflicts cost less among the rest, because robots waiting for repair were not working anyway.
+- **所以要先看餘裕，再看單一問題。** 逐項測試都不到 4%，加起來卻少約 19%。**Look at spare capacity before single problems**: each costs under 4% alone with ample staff, yet all together cost about 19%.
+- 充電樁剛好夠時，每座壞掉 5% 的時間，產量就少約 2.06%；樁充足時幾乎沒有影響。With just enough chargers, each broken 5% of the time costs about 2.06%; with spare ones, almost nothing.
+
+## 2. 新版有錯時 · When the new version has a bug
+
+一次更新全部，沒有檢查。Everyone at once, no checks.
+
+| 新版 New version | 充足 Ample | 剛好夠 Tight |
+|---|---|---|
+| 沒有問題 No bug | 0.30% | 0.57% |
+| 特定機型錯誤 Hardware bug：10% 的機器人失敗率 20 倍 · 10% of robots fail 20 times as often | 12.58% | 21.98% |
+| 延遲錯誤 Late bug：執行 12 小時後失敗率 5 倍 · fails 5 times as often after 12 hours | 42.59% | 48.85% |
+
+- **延遲錯誤最危險。** 更新後 12 小時內完全正常，任何提早做完的檢查都看不出來。W17 會看哪種更新策略擋得住。**The late bug is the most dangerous**: for 12 hours nothing is wrong, so any check that ends sooner misses it. W17 tests which strategy stops it.
+
+## 3. 新情境的核對 · Checks of the new scenarios
+
+一次只開一個，人力充足。± 是平均值的 95% 誤差。One at a time with plenty of staff. ± is the 95% margin of the mean.
+
+| 量測 Measure | 公式 Formula | 模擬 Simulated |
+|---|---|---|
+| 伺服器斷線的停工時間 Server cut, time stopped | 1.542% | 1.510% ±0.102 |
+| 每次缺零件等候，占 4 小時 Wait per missing part, share of 4 hours | 95.833% | 95.796% ±0.099 |
+| 老機器人的整體失敗率 Failure rate with old robots | 0.139% | 0.140% ±0.001 |
+| 環境異常的失敗率 Failure rate with area hazards | 0.113% | 0.116% ±0.004 |
+| 特定機型錯誤的失敗率 Failure rate with a hardware bug | 0.255% | 0.256% ±0.001 |
+| 延遲錯誤的失敗率 Failure rate with a late bug | 0.379% | 0.380% ±0.002 |
+| 需求有限時的閒置時間 Idle time with limited demand | 30.000% | 30.000% ±0.000 |
+
+需求起伏（白天多、夜間少）已加入模型，但沒有列入上表的比較，因為它改變的是要做多少，而不是哪裡出錯；W17 會用到。Demand that rises by day and falls at night is in the model but not in the comparison: it changes how much there is to do, not what goes wrong. W17 uses it.
+
+## 限制 · Limitations
+
+- **情境的嚴重程度都是自選的，排名會隨設定改變。** 可靠的是「占用同一種資源的問題會互相放大」這個機制。**The severity of each scenario is chosen, and the ranking would change with it.** What holds is the mechanism: problems sharing a scarce resource multiply.
+- 沒有地圖，故障車不會擋路，見 [W12](W12-production-readiness.md)。No map, so failed robots block nobody, see W12.
+- 「最老的 20%」和電池老化用同一個年齡，容量最小的也最常故障。The oldest 20% are also those with the smallest batteries.
+- 停電只影響充電樁；需求不足時，閒置的機器人仍照常耗電。A power cut only stops chargers, and idle robots use as much battery as working ones.
+- 沒有模擬人員在各問題間的優先順序，一律先到先修。Repairs are first come, first served.
+
+## 重現 · Reproduce
+
+    python3 -m experiments.w16_scenarios
+
+四核心約 4 分鐘。About 4 minutes on four cores.
+
+[w16_shifts.csv](../../results/w16_shifts.csv) · [w16_summary.csv](../../results/w16_summary.csv) · [w16_together.csv](../../results/w16_together.csv) · [w16_checks.csv](../../results/w16_checks.csv) · [EXPERIMENTS.md](../EXPERIMENTS.md)

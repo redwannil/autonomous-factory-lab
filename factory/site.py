@@ -10,22 +10,35 @@ from random import Random
 from typing import NamedTuple
 
 from factory.charging import DOCKING, FULL_CHARGE, LOW, RUNTIME
-from factory.ota import START, UPDATE, looks_worse
+from factory.gap import binomial
+from factory.ota import ALPHA, START, UPDATE, looks_worse
 from factory.recovery import FALLBACK, OUTAGE, REFLASH, ROLLBACK
 from factory.reliability import REPAIR
 
 # U1 everyone at once. U2 batches on a timetable with checks (W5's C). U3 each robot at its next
 # charge, no checks. U4 as U3 in batches with checks, whoever charges first. U5 as U4, but the
-# robots of each batch are chosen beforehand.
-STRATEGIES = ("none", "U1", "U2", "U3", "U4", "U5")
-AT_CHARGE = ("U3", "U4", "U5")
+# robots of each batch are chosen beforehand. U6 as U5, but compares with robots still on the old
+# version at the same time (W8's side by side) instead of the nominal rate. U7 as U6, and goes on
+# checking every WATCH minutes after the rollout, against the site before the update.
+STRATEGIES = ("none", "U1", "U2", "U3", "U4", "U5", "U6", "U7")
+AT_CHARGE = ("U3", "U4", "U5", "U6", "U7")
+WATCH = 120
 BUFFER = 15           # minutes of work a robot holds when it loses its connection
 AREAS = 10            # areas that lose their connection as a whole
 CONFLICT = 2          # minutes lost when a job was also given to another robot
 FALSE_STOP = .05      # chance per minute that a robot with a nervous sensor stops for that minute
 BLIND = 5             # failure rate multiplier of a robot with a blind sensor
+DAY = 1440            # the site opens at minute 0 with the day; nights are the second 12 hours
+CHARGER_REPAIR = 240  # minutes until a broken charger works again
+PART = 240            # minutes until a missing part arrives
+OLDEST = .2           # share of robots that count as old, by the same age as their batteries
+HAZARD = 120          # minutes of dust, spills or heat in one area
+HAZARD_RATE = 20      # failure rate multiplier there
+BUG = 20              # failure rate multiplier of the new version on the hardware it does not suit
+LATE = 720            # minutes after its installation that a late bug appears
+BUSY = .7             # jobs per robot and minute on average when demand is limited
 STATES = ("working", "waiting_for_staff", "in_repair", "updating", "charging", "charger_queue",
-          "offline", "conflict", "false_stop")
+          "offline", "conflict", "false_stop", "waiting_for_part", "idle")
 
 
 class Limits(NamedTuple):
@@ -38,9 +51,23 @@ class Limits(NamedTuple):
     rollback_fail: float = 0.
     offline: float = 0.       # share of time each robot is without connection by itself
     area_offline: float = 0.  # share of time each area is without connection
+    server_cuts: int = 0      # times the whole site loses its connection for OUTAGE minutes
+    chargers_out: float = 0.  # share of time each charger is broken
+    power_cut: int = 0        # minutes that all chargers stop, once at a random moment
+    night_staff: float = 0.   # share of the crew that is away at night
+    parts: float = 0.         # share of repairs that first wait for a part
+    old: float = 1.           # failure rate multiplier of the oldest robots
+    hazard: float = 0.        # share of time each area is hazardous
+    variant: float = 0.       # share of robots on which the new version fails BUG times as often
+    late: float = 1.          # failure rate multiplier of the new version once LATE has passed
+    swing: float = 0.         # demand by day BUSY * (1 + swing), at night BUSY * (1 - swing)
 
 
-NORMAL = Limits(True, .3, .02, .005, .01, .01, .05, OUTAGE / (AREAS * 1440))
+NORMAL = Limits(True, .3, .02, .005, .01, .01, .05, OUTAGE / (AREAS * DAY))
+# W16's further scenarios, on top of NORMAL. The two bugs are in a new version only.
+MORE = {"server_cuts": 1, "chargers_out": .05, "power_cut": 60, "night_staff": .5, "parts": .1,
+        "old": 3., "hazard": HAZARD / (AREAS * DAY)}
+BUGS = {"variant": .1, "late": 5.}
 
 
 class SiteRun(NamedTuple):
@@ -63,29 +90,48 @@ class SiteRun(NamedTuple):
         return self.attempts - self.failures
 
 
-def outages(rng, share, minutes):
-    """Starts of OUTAGE-minute gaps in one connection, lost for this share of the time."""
-    starts, mean = [], OUTAGE * (1 - share) / share
+def outages(rng, share, minutes, length=OUTAGE):
+    """Starts of gaps of this length in something that is lost for this share of the time."""
+    starts, mean = [], length * (1 - share) / share
     # Between two outages the time is exponential; the first may already be under way.
-    t = -rng.random() * OUTAGE if rng.random() < share else -log(1 - rng.random()) * mean
+    t = -rng.random() * length if rng.random() < share else -log(1 - rng.random()) * mean
     while t < minutes:
         starts.append(max(1, ceil(t)))
-        t += OUTAGE - log(1 - rng.random()) * mean
+        t += length - log(1 - rng.random()) * mean
     return starts
+
+
+def worse_than(new, old, alpha=ALPHA):
+    """Whether so many failures on the new version would be rarer than alpha at equal rates.
+
+    new and old are (jobs, failures). Given all failures, each falls on the new version in
+    proportion to its jobs.
+    """
+    total, share = new[1] + old[1], new[0] / max(1, new[0] + old[0])
+    if not new[1] or not 0 < share < 1:
+        return False
+    return sum(binomial(total, k, share) for k in range(new[1], total + 1)) < alpha
+
+
+def at_night(t):
+    return t % DAY >= DAY / 2
 
 
 def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1", *,
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
                   buffer=BUFFER, minutes=2880, start=START, seed=42):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes."""
-    checks = strategy in ("U2", "U4", "U5")
+    checks = strategy in ("U2", "U4", "U5", "U6", "U7")
     batches = [] if strategy == "none" else [*trial, robots] if checks else [robots]
-    shares = (failure, new_failure, *limits[2:6])
+    shares = (failure, new_failure, *limits[2:6], limits.night_staff, limits.parts, limits.variant,
+              limits.swing)
     if (strategy not in STRATEGIES or design not in ("R1", "R2")
             or min(robots, staff, chargers, minutes, observe, start) < 1 or buffer < 0
             or not all(0 <= p <= 1 for p in shares)
-            or not all(0 <= p < 1 for p in (limits.aging, limits.offline, limits.area_offline))
-            or limits.aging and not limits.charging
+            or not all(0 <= p < 1 for p in (limits.aging, limits.offline, limits.area_offline,
+                                              limits.chargers_out, limits.hazard))
+            or min(limits.old, limits.late) < 1 or min(limits.server_cuts, limits.power_cut) < 0
+            or not limits.charging and (limits.aging or limits.chargers_out or limits.power_cut)
             or strategy in AT_CHARGE and not limits.charging
             or any(a >= b for a, b in zip([0, *batches], batches))):
         raise ValueError("Check strategy, design, limits, batches, fleet, staff and duration")
@@ -119,7 +165,9 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     waits = []
     attempts = failures = waiting = in_repair = reflashes = 0
     stop_batch = stop_minute = updated_at = on_new = 0
-    seen = [0, 0]
+    seen = [0, 0]                        # jobs and failures, new version since the batch opened
+    control = [0, 0]                     # the same for robots still on the old version
+    before = [0, 0]                      # the same for the site before the update
     batch, check_at = 0, None
     quota, cleared = 0, False            # places left in the open batch; every check passed
 
@@ -137,6 +185,67 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     for a in range(AREAS) if limits.area_offline else ():
         for t in outages(Random(f"area-{seed}-{a}"), limits.area_offline, minutes):
             lost.setdefault(t, []).extend(range(a, robots, AREAS))
+
+    cuts = Random(f"server-{seed}")
+    for _ in range(limits.server_cuts):
+        lost.setdefault(cuts.randint(1, minutes), []).extend(range(robots))
+
+    # Failures beyond the usual rate come from their own stream, for these robots only.
+    ages = Random(f"age-{seed}")
+    age = [ages.random() for _ in range(robots)]
+    old = set(sorted(range(robots), key=age.__getitem__)[round(robots * (1 - OLDEST)):]
+              if limits.old > 1 else ())
+    unsuited = set(Random(f"variant-{seed}").sample(range(robots), round(robots * limits.variant)))
+    hazards = {}
+    for a in range(AREAS) if limits.hazard else ():
+        for t in outages(Random(f"hazard-{seed}-{a}"), limits.hazard, minutes, HAZARD):
+            for m in range(t, min(t + HAZARD, minutes + 1)):
+                hazards.setdefault(m, set()).add(a)
+    more = Random(f"more-{seed}").random
+    part = Random(f"part-{seed}").random
+    installed = [0] * robots
+    new_bug = limits.late > 1 or bool(unsuited)
+
+    def added(robot, t):
+        """Failure rate on top of the usual one."""
+        rate = failure * (limits.old - 1) if robot in old else 0
+        if robot % AREAS in hazards.get(t, ()):
+            rate += failure * (HAZARD_RATE - 1)
+        if version[robot]:
+            if robot in unsuited:
+                rate += new_failure * (BUG - 1)
+            if limits.late > 1 and t - installed[robot] > LATE:
+                rate += new_failure * (limits.late - 1)
+        return rate
+
+    away = round(staff * limits.night_staff)     # the first so many of the crew work days only
+
+    def next_human(t):
+        """The person who can begin first, and when."""
+        def begin(k):
+            at = max(t, workers[k])
+            return ceil((at + 1) / DAY) * DAY if k < away and at_night(at) else at
+        k = min(range(staff), key=lambda k: (begin(k), k))
+        return k, begin(k)
+
+    # Chargers: broken ones leave the count of free ones, below zero while still in use.
+    broken, mended = {}, {}
+    for c in range(chargers) if limits.chargers_out else ():
+        for t in outages(Random(f"charger-{seed}-{c}"), limits.chargers_out, minutes, CHARGER_REPAIR):
+            broken[t] = broken.get(t, 0) + 1
+            mended[t + CHARGER_REPAIR] = mended.get(t + CHARGER_REPAIR, 0) + 1
+    dead_from = Random(f"power-{seed}").randint(1, minutes) if limits.power_cut else minutes + 1
+    paused = {}                                  # robot -> minutes its charge was held up
+    rest_draw = Random(f"rest-{seed}")
+    backlog = 0.
+
+    def tally(k, t):
+        """Where jobs of robots of this kind are counted for the next check, if anywhere."""
+        if k % 2:
+            return seen if checks and batch and (check_at is None or t > check_at - observe) else None
+        if strategy in ("U6", "U7"):
+            return control if batch else before
+        return None
 
     def kind(robot):
         return version[robot] + 2 * (robot in blind)
@@ -161,11 +270,15 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
 
     def call_human(robot, reason, t, length):
         nonlocal waiting, in_repair
-        begin = max(t, workers[0])
+        if away:
+            k, begin = next_human(t)
+            workers[k] = begin + length
+        else:
+            begin = max(t, workers[0])
+            heapreplace(workers, begin + length)
         waits.append(begin - t)
         waiting += begin > minutes
         in_repair += begin <= minutes < begin + length
-        heapreplace(workers, begin + length)
         tick(robot)
         go_down(robot, reason, "waiting_for_staff", t, begin + length)
         enter(robot, "in_repair", begin)
@@ -193,20 +306,33 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     def offer(robot, t):
         """U3, U4: a connected robot on a charger takes a place in the open batch."""
         nonlocal quota
-        if quota and strategy != "U5" and not target[robot] and dark_until[robot] <= t:
+        if quota and strategy in ("U3", "U4") and not target[robot] and dark_until[robot] <= t:
             quota -= 1
             target[robot] = 1
             instruct(robot, t, 1)
+
+    def roll_back(t):
+        nonlocal quota
+        quota = 0
+        for robot in range(robots):
+            if target[robot]:
+                target[robot] = 0
+                if dark_until[robot] <= t:
+                    instruct(robot, t, 0)
 
     def switch(robot, value):
         nonlocal on_new
         on_new += value - version[robot]
         version[robot] = value
+        installed[robot] = minute
 
     def finish_charge(robot, t):
         """True once the battery is full and any change made on the charger is over."""
         nonlocal free, reflashes
         begun = plugged[robot]
+        if held := paused.pop(robot, 0):
+            done.setdefault(t + held, []).append(robot)
+            return False
         change = want[robot] != version[robot]
         if change:
             ready = max(begun, told[robot]) + (UPDATE if want[robot] else ROLLBACK[design])
@@ -246,7 +372,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
 
     def plug_in(t):
         nonlocal free
-        while line and free:
+        while line and free > 0 and not dead_from <= t < dead_from + limits.power_cut:
             robot = line.popleft()
             free -= 1
             plugged[robot] = t
@@ -260,9 +386,9 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
 
     if limits.charging:
         # Every robot starts at a random point of its own cycle of work and charging.
-        wear, age = Random(f"battery-{seed}"), Random(f"age-{seed}")
+        wear = Random(f"battery-{seed}")
         for r in range(robots):
-            capacity = 1 - limits.aging * age.random()
+            capacity = 1 - limits.aging * age[r]
             full[r] = (1 - LOW) * RUNTIME * capacity / wear.uniform(.9, 1.1)
             refill[r] = (1 - LOW) * FULL_CHARGE * capacity
             at = wear.random() * (full[r] + DOCKING + refill[r])
@@ -271,17 +397,28 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             if at >= full[r]:
                 line.append(r)
                 go_down(r, "charge", "charger_queue", 0)
+        free -= broken.pop(1, 0)
         plug_in(0)
     back[1] = [r for r in range(robots) if up[r]]
+    minute = idle_minutes = 0
     skip = int(log(1 - clash()) / log(1 - limits.conflicts)) if 0 < limits.conflicts < 1 else 0
 
     for t in range(1, minutes + 1):
+        minute = t
         for robot in sorted(back.pop(t, ()), key=stamp.__getitem__):
             if up[robot] and not inside[robot]:
                 active[kind(robot)].append(robot)
                 inside[robot], active_from[robot] = True, t
                 if limits.charging:
                     low.setdefault(t + max(1, ceil(fuel[robot])) - 1, []).append(robot)
+
+        resting = set()                          # no job for them this minute
+        if limits.swing:
+            backlog += robots * BUSY * (1 + (-1 if at_night(t - 1) else 1) * limits.swing)
+            present = [r for group in active for r in group]
+            if len(present) > int(backlog):
+                resting = set(rest_draw.sample(present, len(present) - int(backlog)))
+            backlog -= len(present) - len(resting)
 
         # A minute lost before the attempt: false stops and jobs that someone else already did.
         aside = []
@@ -297,7 +434,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                     if k < len(group):
                         break
                     k -= len(group)
-                if group[k] not in taken:
+                if group[k] not in taken and group[k] not in resting:
                     aside.append((group[k], "conflict", t + CONFLICT - 1))
                 skip += 1 + (int(log(1 - clash()) / log(1 - limits.conflicts))
                              if limits.conflicts < 1 else 0)
@@ -306,31 +443,57 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             active[kind(robot)].remove(robot)
             go_down(robot, why, why, t - 1, finish)
             fuel[robot] -= finish - t + 1        # it moves about all the same
+            if why == "false_stop":
+                resting.discard(robot)
 
         failed, good = [], 0
+        changed = False
+        if resting:                              # they keep their place, but do not attempt
+            idle_minutes += len(resting)
+            everyone = active
+            active = [[r for r in group if r not in resting] for group in active]
         for k, (group, rate) in enumerate(zip(active, rates)):
             hits = [(u, i) for i in range(len(group)) if (u := draw()) < rate]
             attempts += len(group)
             good += len(group) - len(hits)
-            if k % 2 and checks and batch and (check_at is None or t > check_at - observe):
+            count = tally(k, t)
+            if count is not None:
                 if lost or contact:              # robots without connection cannot report
-                    seen[0] += sum(dark_until[r] <= t for r in group)
-                    seen[1] += sum(dark_until[group[i]] <= t for _, i in hits)
+                    count[0] += sum(dark_until[r] <= t for r in group)
+                    count[1] += sum(dark_until[group[i]] <= t for _, i in hits)
                 else:
-                    seen[0] += len(group)
-                    seen[1] += len(hits)
+                    count[0] += len(group)
+                    count[1] += len(hits)
             failed += [(u / rate, group[i]) for u, i in hits]
             for _, i in reversed(hits):
                 group[i] = group[-1]
                 group.pop()
+        if old or t in hazards or new_bug and on_new:
+            for k, group in enumerate(active):
+                for robot in group:              # none of these has failed yet this minute
+                    rate = added(robot, t)
+                    if rate and (u := more()) < rate:
+                        good -= 1
+                        failed.append((u / rate, robot))
+                        changed = True
+                        count = tally(k, t)
+                        if count is not None and dark_until[robot] <= t:
+                            count[1] += 1
+        if resting:
+            active, changed = everyone, True
         hourly[(t - 1) // 60] += good
         for _, robot in sorted(failed):
             failures += 1
-            call_human(robot, "repair", t, REPAIR)
+            if limits.parts and part() < limits.parts:
+                go_down(robot, "part", "waiting_for_part", t, t + PART)
+            else:
+                call_human(robot, "repair", t, REPAIR)
 
-        changed = False
         for robot in done.pop(t, ()):
             reason = job[robot]
+            if reason == "part":
+                call_human(robot, "repair", t, REPAIR)
+                continue
             if reason == "charge":
                 if not finish_charge(robot, t):
                     continue
@@ -380,27 +543,30 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 changed = True
 
         order = t == start
-        if check_at == t or (strategy in ("U4", "U5") and batch and not stop_batch
+        if check_at == t or (strategy in AT_CHARGE and checks and batch and not stop_batch
                              and not cleared
                              and seen[0] >= batches[batch - 1] * observe):
             check_at = None
-            if looks_worse(*seen, failure):
+            if (worse_than(seen, control) if strategy in ("U6", "U7")
+                    else looks_worse(*seen, failure)):
                 stop_batch, stop_minute = batch, t
-                quota = 0
-                for robot in range(robots):
-                    if target[robot]:
-                        target[robot] = 0
-                        if dark_until[robot] <= t:
-                            instruct(robot, t, 0)
+                roll_back(t)
                 changed, batch = True, len(batches)
             elif batch < len(batches):
                 order = True
             else:
-                cleared = True
+                cleared, watch_from, seen = True, t, [0, 0]
+        elif strategy == "U7" and cleared and not stop_batch and (t - watch_from) % WATCH == 0:
+            # Many looks, so each may raise a false alarm only a share of ALPHA.
+            if worse_than(seen, before, ALPHA * WATCH / DAY):
+                stop_batch, stop_minute = len(batches) + 1, t
+                roll_back(t)
+                changed = True
+            seen = [0, 0]
         if order and batch < len(batches):
             first, last = batches[batch - 1] if batch else 0, batches[batch]
             batch += 1
-            seen = [0, 0]
+            seen, control = [0, 0], [0, 0]
             if strategy in ("U3", "U4"):
                 quota += last - first
                 for robot in sorted(plugged):
@@ -413,6 +579,10 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 if strategy == "U2":
                     check_at = t + UPDATE + observe
             changed = True
+        if t == dead_from:
+            for robot in plugged:
+                paused[robot] = paused.get(robot, 0) + limits.power_cut
+        free += mended.pop(t, 0) - broken.pop(t + 1, 0)
         plug_in(t)
         if not updated_at and on_new >= .95 * robots:
             updated_at = t
@@ -420,5 +590,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             active = [[r for r in group if up[r]] for group in active]
     for robot in range(robots):
         enter(robot, None, minutes)
+    used["working"] -= idle_minutes
+    used["idle"] = idle_minutes
     return SiteRun(attempts, failures, waits, waiting, in_repair, sum(started), stop_batch,
                    stop_minute, reflashes, on_new, updated_at, tuple(hourly), used)
