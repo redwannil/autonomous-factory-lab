@@ -15,29 +15,42 @@ Compare stdout with [baseline.csv](baseline.csv).
 
 **[總結報告 · Final report](REPORT.md)**：十二週的五個結論、哪些經得起假設改變、哪些沒測。Five conclusions from twelve weeks, how well they hold, and what was not tested.
 
-所有輸入都是合成假設，不可用於實際決策，見[限制總表](LIMITATIONS.md)。All inputs are synthetic; do not use them for real decisions. See the [limitations](LIMITATIONS.md).
+所有輸入都是合成假設，不可用於實際決策，見[限制總表](docs/LIMITATIONS.md)。All inputs are synthetic; do not use them for real decisions. See the [limitations](docs/LIMITATIONS.md).
 
 | 週 Week | 主題 Topic | 重跑 Rerun |
 |---|---|---|
-| W1 | [維運人力 Staffing](FINDINGS.md) | `python3 experiments.py` |
-| W2 | [充電 Charging](FINDINGS_W2.md) | `python3 charging_experiments.py` |
-| W3 | [產線瓶頸 Bottleneck](FINDINGS_W3.md) | `python3 line_experiments.py` |
-| W4 | [離線試算器 Offline calculator](CALCULATOR.md) | |
-| W5 | [分批更新 OTA rollout](FINDINGS_W5.md) | `python3 ota_experiments.py` |
-| W6 | [更新復原 Recovery](FINDINGS_W6.md) | `python3 recovery_experiments.py` |
-| W7 | [放行測試 Release testing](FINDINGS_W7.md) | `python3 regression_experiments.py` |
-| W8 | [模擬差距與測試矩陣 Simulation gap and test matrix](FINDINGS_W8.md) | `python3 gap_experiments.py` |
-| W9 | [多機管理 Multi-robot management](FINDINGS_W9.md) | `python3 fleet_experiments.py` |
-| W10 | [互通 Interoperability](FINDINGS_W10.md) | `python3 interop_experiments.py` |
-| W11 | [觀測 Observability](FINDINGS_W11.md) | `python3 observe_experiments.py` |
-| W12 | [量產評估 Production readiness](FINDINGS_W12.md) | `python3 plant_experiments.py` |
-| W13 | [總結與耐用度檢查 Report and robustness](REPORT.md) | `python3 robustness_experiments.py` |
+| W1 | [維運人力 Staffing](docs/findings/W01-staffing.md) | `python3 -m experiments.w01_staffing` |
+| W2 | [充電 Charging](docs/findings/W02-charging.md) | `python3 -m experiments.w02_charging` |
+| W3 | [產線瓶頸 Bottleneck](docs/findings/W03-bottleneck.md) | `python3 -m experiments.w03_line` |
+| W4 | [離線試算器 Offline calculator](docs/CALCULATOR.md) | |
+| W5 | [分批更新 OTA rollout](docs/findings/W05-ota.md) | `python3 -m experiments.w05_ota` |
+| W6 | [更新復原 Recovery](docs/findings/W06-recovery.md) | `python3 -m experiments.w06_recovery` |
+| W7 | [放行測試 Release testing](docs/findings/W07-release-testing.md) | `python3 -m experiments.w07_regression` |
+| W8 | [模擬差距與測試矩陣 Simulation gap and test matrix](docs/findings/W08-simulation-gap.md) | `python3 -m experiments.w08_gap` |
+| W9 | [多機管理 Multi-robot management](docs/findings/W09-multi-robot.md) | `python3 -m experiments.w09_fleet` |
+| W10 | [互通 Interoperability](docs/findings/W10-interoperability.md) | `python3 -m experiments.w10_interop` |
+| W11 | [觀測 Observability](docs/findings/W11-observability.md) | `python3 -m experiments.w11_observe` |
+| W12 | [量產評估 Production readiness](docs/findings/W12-production-readiness.md) | `python3 -m experiments.w12_plant` |
+| W13 | [總結與耐用度檢查 Report and robustness](REPORT.md) | `python3 -m experiments.w13_robustness` |
+| W14 | [繞路 Detours](docs/findings/W14-detour.md) | `python3 -m experiments.w14_detour` |
 
 ## 重跑並比對 · Reproduce and compare
 
     python3 reproduce.py w3     # 一週 one week
-    python3 reproduce.py        # 全部，四核心約 22 分鐘 everything, about 22 minutes on four cores
+    python3 reproduce.py        # 全部，四核心約 35 分鐘 everything, about 35 minutes on four cores
 
 結果相同或不同都歡迎開 issue，假設和你的現場不同也是。Please open an issue whether or not it matches, or if an assumption differs from your site.
 
-更多 More: [實驗設計 experiment design](EXPERIMENTS.md) · [決策 decisions](DECISIONS.md) · [計畫 roadmap](ROADMAP.md) · [進度 progress](PROGRESS.md) · [工作清單 open work](BACKLOG.md). Apache-2.0.
+## 專案結構 · Layout
+
+    REPORT.md        總結報告 final report
+    docs/            各週報告、設計、限制 findings, designs, limitations
+    factory/         模型 models
+    experiments/     每週實驗 one script per week
+    results/         已發布的資料與圖 published data and plots
+    tests/           測試 tests
+    calculator.html  離線試算器 offline calculator
+    cli.py           命令列試算 command-line runs
+    reproduce.py     重跑並比對 rerun and compare
+
+更多 More: [文件地圖 where things are](docs/README.md) · [實驗設計 experiment design](docs/EXPERIMENTS.md) · [決策 decisions](docs/DECISIONS.md) · [計畫 roadmap](docs/project/ROADMAP.md) · [進度 progress](PROGRESS.md) · [工作清單 open work](BACKLOG.md). Apache-2.0.

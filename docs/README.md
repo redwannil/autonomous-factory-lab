@@ -1,0 +1,44 @@
+# 文件地圖 · Where things are
+
+| 想找 Looking for | 位置 Place |
+|---|---|
+| 結論 Conclusions | [REPORT.md](../REPORT.md) |
+| 限制 Limitations | [LIMITATIONS.md](LIMITATIONS.md) |
+| 各週報告 Weekly findings | [findings/](findings) |
+| 實驗設計與手算 Designs and hand checks | [EXPERIMENTS.md](EXPERIMENTS.md) |
+| 做過的決定 Decisions | [DECISIONS.md](DECISIONS.md) |
+| 試算器說明 Calculator guide | [CALCULATOR.md](CALCULATOR.md) |
+| 計畫、願景、指標 Roadmap, vision, scorecard | [project/](project) |
+| 進度與證據 Progress and evidence | [PROGRESS.md](../PROGRESS.md) |
+| 待辦 Open work | [BACKLOG.md](../BACKLOG.md) |
+
+## 每週對照 · Week by week
+
+W1 的結果沒有週次字首，是 `shifts.csv`、`summary.csv` 和 `e02_`–`e04_`。W1's results have no week prefix: `shifts.csv`, `summary.csv` and `e02_`–`e04_`.
+
+| 週 Week | 報告 Findings | 模型 Model `factory/` | 實驗 Experiment `experiments/` | 結果 Results |
+|---|---|---|---|---|
+| W1 | [W01-staffing](findings/W01-staffing.md) | reliability | w01_staffing | 見上 above |
+| W2 | [W02-charging](findings/W02-charging.md) | charging | w02_charging | `w2_*` |
+| W3 | [W03-bottleneck](findings/W03-bottleneck.md) | line | w03_line | `w3_*` |
+| W5 | [W05-ota](findings/W05-ota.md) | ota | w05_ota | `w5_*` |
+| W6 | [W06-recovery](findings/W06-recovery.md) | recovery | w06_recovery | `w6_*` |
+| W7 | [W07-release-testing](findings/W07-release-testing.md) | regression | w07_regression | `w7_*` |
+| W8 | [W08-simulation-gap](findings/W08-simulation-gap.md) | gap | w08_gap | `w8_*` |
+| W9 | [W09-multi-robot](findings/W09-multi-robot.md) | fleet | w09_fleet | `w9_*` |
+| W10 | [W10-interoperability](findings/W10-interoperability.md) | interop | w10_interop | `w10_*` |
+| W11 | [W11-observability](findings/W11-observability.md) | observe | w11_observe | `w11_*` |
+| W12 | [W12-production-readiness](findings/W12-production-readiness.md) | plant | w12_plant | `w12_*` |
+| W13 | [REPORT](../REPORT.md) | plant | w13_robustness | `w13_*` |
+| W14 | [W14-detour](findings/W14-detour.md) | detour, plant | w14_detour | `w14_*` |
+
+W4 是 [calculator.html](../calculator.html) 和 `cli.py`。W4 is the calculator and `cli.py`.
+
+## 舊檔名 · Old names
+
+W13 之前所有檔案都在根目錄。`PROGRESS.md`、`BACKLOG.md` 和 `DECISIONS.md` 的舊紀錄保留當時的名稱。Before the move everything sat at the top level; old entries in those three files keep the names of their time.
+
+- `FINDINGS_W9.md` → `docs/findings/W09-multi-robot.md`
+- `fleet.py` → `factory/fleet.py`
+- `fleet_experiments.py` → `experiments/w09_fleet.py`
+- `test_fleet.py` → `tests/test_fleet.py`

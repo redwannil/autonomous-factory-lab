@@ -12,10 +12,10 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = {"w1": "experiments", "w2": "charging_experiments", "w3": "line_experiments",
-           "w5": "ota_experiments", "w6": "recovery_experiments", "w7": "regression_experiments",
-           "w8": "gap_experiments", "w9": "fleet_experiments", "w10": "interop_experiments",
-           "w11": "observe_experiments", "w12": "plant_experiments", "w13": "robustness_experiments"}
+SCRIPTS = {"w1": "w01_staffing", "w2": "w02_charging", "w3": "w03_line", "w5": "w05_ota",
+           "w6": "w06_recovery", "w7": "w07_regression", "w8": "w08_gap", "w9": "w09_fleet",
+           "w10": "w10_interop", "w11": "w11_observe", "w12": "w12_plant",
+           "w13": "w13_robustness", "w14": "w14_detour"}
 
 
 def published(week, folder):
@@ -38,14 +38,13 @@ def main(weeks):
     failed = False
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
-        for source in HERE.glob("*.py"):
-            shutil.copy(source, work)
-        shutil.copytree(HERE / "results", work / "results")
+        for part in ("factory", "experiments", "results"):
+            shutil.copytree(HERE / part, work / part, ignore=shutil.ignore_patterns("__pycache__"))
         for week in weeks or SCRIPTS:
             for name in published(week, work / "results"):   # copies only, so none can pass unmade
                 (work / "results" / name).unlink()
             start = time.time()
-            done = subprocess.run([sys.executable, f"{SCRIPTS[week]}.py"], cwd=work,
+            done = subprocess.run([sys.executable, "-m", f"experiments.{SCRIPTS[week]}"], cwd=work,
                                   stdout=subprocess.DEVNULL)
             wrong = differences(week, HERE / "results", work / "results")
             failed |= bool(done.returncode or wrong)

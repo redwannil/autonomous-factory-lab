@@ -6,9 +6,9 @@ import argparse
 import csv
 import sys
 
-from charging import simulate_charging
-from line import STATIONS, simulate_line
-from reliability import percentile, simulate_shift
+from factory.charging import simulate_charging
+from factory.line import STATIONS, simulate_line
+from factory.reliability import percentile, simulate_shift
 
 
 def staffing_row(seed, robots=1000, staff=10, failure_pct=.1, minutes=1200,
