@@ -33,6 +33,7 @@ W15's model of 1,000 robots, extended to 16 scenarios: what each costs alone, an
 
 - **占用維修人力的問題會互相放大。** 老機器人單獨只少 0.66%，和其他問題一起時少 6.25%；夜班減員從 3.26% 變成 7.74%。**Problems that use the repair crew multiply each other**: old robots cost 0.66% alone but 6.25% among the others, and few staff at night 3.26% against 7.74%.
 - **原因是人力從充足變成不夠。** 正常約需 7.9 人。老機器人、環境異常和感測器讓故障增加約六成，需求超過 12 人，但夜班減員後平均只有 9 人。**The crew goes from ample to too small.** A normal site needs about 7.9 people. Old robots, hazards and sensors add some 60% more failures, which needs over 12, while thin nights leave 9 on average.
+- **只有人力從夠用變成不夠時才會放大。** 人力本來就剛好夠時，合在一起少 31.68%，反而比相乘的 35.96% 小，因為產量已經被人力卡住了。**This happens only when the crew goes from enough to too few.** With a crew that is just enough from the start, all together cost 31.68%, less than the 35.96% from multiplying, because the crew already sets the limit.
 - **其他問題反而彼此重疊。** 斷線、停電和任務衝突合在一起時，各自的代價變小，因為正在等維修的機器人本來就沒在工作。**The others overlap**: lost links, power cuts and conflicts cost less among the rest, because robots waiting for repair were not working anyway.
 - **所以要先看餘裕，再看單一問題。** 逐項測試都不到 4%，加起來卻少約 19%。**Look at spare capacity before single problems**: each costs under 4% alone with ample staff, yet all together cost about 19%.
 - 充電樁剛好夠時，每座壞掉 5% 的時間，產量就少約 2.06%；樁充足時幾乎沒有影響。With just enough chargers, each broken 5% of the time costs about 2.06%; with spare ones, almost nothing.
@@ -64,6 +65,10 @@ W15's model of 1,000 robots, extended to 16 scenarios: what each costs alone, an
 | 需求有限時的閒置時間 Idle time with limited demand | 30.000% | 30.000% ±0.000 |
 
 需求起伏（白天多、夜間少）已加入模型，但沒有列入上表的比較，因為它改變的是要做多少，而不是哪裡出錯；W17 會用到。Demand that rises by day and falls at night is in the model but not in the comparison: it changes how much there is to do, not what goes wrong. W17 uses it.
+
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
 
 ## 限制 · Limitations
 

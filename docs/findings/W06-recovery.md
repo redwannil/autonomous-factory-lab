@@ -81,6 +81,10 @@ W5's fleet and gated rollout: 30, 100, then all robots, each batch watched for 1
 
 Minutes. In 7 severe R1 shifts some robots were still out at closing; those are counted to closing and really took longer.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 錯誤率是假設，不代表任何產品。沒有真實資料，不可用於上線決策。Fault rates are assumptions, not any product's record. No real data; do not use for release decisions.

@@ -82,6 +82,10 @@ A **deadlock** is a ring of robots each waiting for the next, forever. In sectio
 - 連 5 台也曾鎖死一次，所以「台數少」不等於安全。Even five robots deadlocked once, so a small fleet is not proof of safety.
 - 任務少時，D2、D3 較少鎖死，因為路上的車比較少。With light work D2 and D3 deadlock less, since fewer robots are travelling.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 高峰和鎖死的台數取決於場地、單行道和裝卸時佔住道路的假設，不能套用到其他場地。Peak and deadlock sizes depend on this floor, its one-way roads and handling that blocks the road; they do not transfer.

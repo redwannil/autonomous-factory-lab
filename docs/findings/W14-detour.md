@@ -75,6 +75,10 @@ W12 found that one person moving failed robots first beats two repairing on site
 
 沒有故障時，N3 反而少約 3–5%。它選定一條路就照著走，而 N1 在兩條一樣短的路中，隨時走空的那條。這也表示 N3 還不是最好的路線規劃。Without failures N3 delivers about 3–5% less: it commits to one path, while N1 takes whichever of two equally short ways is free. N3 is therefore not the best possible planner.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 「排隊算 5 步」是用另一組種子（1000–1009）選出來的，挑對「2 人原地修理」最有利的值，也就是對原結論最嚴格。The weight of 5 was chosen on separate seeds for the largest output of two people on site, the strictest choice for the claim.

@@ -81,6 +81,10 @@ W5–W8 的總結：哪道防線能擋住哪種風險。What each defence does a
 - **退版失敗和斷線沒有有效的防線。** 雙系統幾乎沒有幫助。W6 的自動退版（R3）對斷線可能有用，但證據還不夠。**Failed rollbacks and lost links have no strong defence here.** Dual systems barely help; W6's self-reverting design (R3) may help with lost links, but the evidence was not conclusive.
 - 「未測」表示沒有模擬過，不代表無效。Untested means not simulated, not ineffective.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 差距大小是自選的，沒有真實資料。這裡回答「如果差這麼多會怎樣」，不是「實際差多少」。Gap sizes are chosen, not measured: this shows what a gap would do, not how large real gaps are.

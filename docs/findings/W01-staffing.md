@@ -61,6 +61,10 @@ Every failure pays the recovery time first, including the 10% that still need a 
 
 Ignoring queues, mean downtime per failure is recovery time + 0.1 × 10 minutes, against 10 minutes for humans, so break-even is about 9 minutes. At 10 minutes, output is slightly below 12 human-only staff and the only gain is fewer people.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 沒有真實工廠資料，不可用於人力定額。No real plant data; do not use for staffing decisions.

@@ -74,6 +74,10 @@ Expected change in successes = chance of release × mean change in W5's gated ro
 - **T2 和 T3 沒有解決難判斷的版本。** 它低於 0.2% 的界線，所以測得越多，T2 反而越會放行。要擋下它，必須把界線設得更嚴，並接受更多測試。**T2 and T3 do not solve the borderline case.** It is under the 0.2% limit, so more tests make T2 release it more often. Blocking it needs a stricter limit and more tests.
 - 和舊版一樣好的新版，更新本身仍平均損失約 8,400 次，因為停機。An equal version still costs about 8,400 successes from update downtime.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 假設測試環境和現場失敗率完全相同。這通常不成立，留待 W8。Tests are assumed to match the field exactly, which rarely holds; see W8.

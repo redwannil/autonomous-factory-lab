@@ -56,6 +56,10 @@ U4、U5 等新版做滿和 U2 相同的任務數才檢查。U4 and U5 check once
 - 充電的兩列比公式略低，因為模型以整分鐘計算。The two charging rows are slightly low because the model counts whole minutes.
 - **電池老化幾乎不影響充電占用的時間。** 容量小，充電次數變多，但每次也比較短，只多了靠站時間。W16 會看它是否造成其他影響。**Aging hardly changes time spent charging**: smaller batteries charge more often but for less long, adding only docking time. W16 looks for other effects.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - **沒有地圖。** 沒有塞車，故障車也不會擋路，所以故障的代價可能被低估，見 [W12](W12-production-readiness.md)。**No map**: no traffic and no blocked roads, so failures may cost more than shown, see W12.
