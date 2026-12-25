@@ -42,3 +42,9 @@ The rules for "holds", "unclear" and "no" in W13 were written into robustness_ex
 
 # D015
 W14 weakened a published conclusion: one person clearing the road first beats two repairing on site only while robots ignore traffic. W12's figures stay, with a note at the claim, and the report now says "worth about one extra person". The weight of a queue was tuned in favour of on-site repair, on seeds used nowhere else, so that the test is strict.
+
+# D016
+The 1,000-robot simulator stays in this repository, because it reuses and is checked against W1, W2, W5 and W6. It has no map: W12's floor is full at about 80 robots. New update methods that might be patented do not belong in this public repository.
+
+# D017
+A robot that loses its connection works on for 15 minutes and then stops. In W6 it kept working, because only updates mattered there; here lost output counts too. W6's other rules are unchanged.
