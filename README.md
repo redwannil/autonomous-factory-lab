@@ -13,7 +13,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 
 ## 從這裡開始 · Start here
 
-**[總結報告 · Final report](REPORT.md)**：十二週的五個結論、哪些經得起假設改變、哪些沒測。Five conclusions from twelve weeks, how well they hold, and what was not tested.
+**[總結報告 · Final report](REPORT.md)**：六個結論、1,000 台機器人能不能不中斷生產地更新，以及哪些結論被推翻。Six conclusions, whether 1,000 robots can be updated without interrupting production, and what was overturned.
 
 所有輸入都是合成假設，不可用於實際決策，見[限制總表](docs/LIMITATIONS.md)。All inputs are synthetic; do not use them for real decisions. See the [limitations](docs/LIMITATIONS.md).
 

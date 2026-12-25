@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from reproduce import SCRIPTS, differences, published
-from experiments.w13_robustness import CHANGES, enough, run, verdict
+from experiments.w13_robustness import CHANGES, enough, paired, run, verdict
 
 HERE = Path(__file__).parent.parent
 TEXT = (HERE / "REPORT.md").read_text()
@@ -79,20 +79,11 @@ class ReportTest(unittest.TestCase):
         self.assertEqual([r["change"] for r in table], list(CHANGES))
         for k in ("c1", "c2", "c3"):
             self.assertEqual({r[k] for r in table}, {"yes"})
-        base, double = table[0], next(r for r in table if r["change"] == "failures x2")
-
-        def span(column, form):
-            values = [float(r[column]) for r in table]
-            return format(min(values), form), format(max(values), form)
-        self.says("每小時多 {} 到 {} 個任務".format(*span("c1_gain", ".0f")),
-                  "產量少 {}% 到 {}%".format(*span("output_lost_pct", ".0f")),
-                  "時間只占 {}% 到 {}%".format(*span("down_pct", ".1f")),
-                  f"只有約 {float(base['down_pct']):.1f}% 的時間故障或維修，"
-                  f"產量卻少了約 {float(base['output_lost_pct']):.0f}%",
-                  f"{float(base['one_person_move_first']):,.0f} 個任務",
-                  "從 {:,.0f} 降到 {:,.0f}，約少 {:.0f}%".format(
-                      *(v := [float(r["two_people_on_site"]) for r in (base, double)]),
-                      100 * (1 - v[1] / v[0])))
+        base = table[0]
+        self.says(f"只有約 {float(base['down_pct']):.1f}% 的時間故障或維修，"
+                  f"產量卻少了約 {float(base['output_lost_pct']):.0f}%")
+        self.assertEqual(len(table), 11)         # W12 itself and ten changes
+        self.says("✓ 10/10")
         self.assertEqual({r["change"]: r["best_size"] for r in table if r["best_size"] != "80"},
                          {"battery 240 min": "100"})
 
@@ -102,7 +93,47 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(one_two, {("fixed", "yes"), ("around", "yes"), ("queues", "unclear")})
         same_staff = [r["first_better"] for r in table if not r["comparison"].startswith("one")]
         self.assertEqual(same_staff, ["yes"] * 18)
-        self.says("在測過的 18 種比較中都較好", "40、60、80 台都分不出高下")
+        queues, = rows("w14_summary", robots="60", staff="2", clear="on_site", route="queues")
+        lost, left = float(queues["lost_to_failures"]), float(queues["per_hour"])
+        self.says(f"機器人會避開故障車和塞車時，仍少約 {100 * lost / (lost + left):.0f}%")
+
+    def test_two_floors(self):
+        shifts = {}
+        for r in rows("w19_shifts"):
+            case = r["robots"], r["staff"], r["clear"], r["route"]
+            if r["robots"] in ("26", "38", "51") and r["charging"] == "1" and int(r["seed"]) < 30:
+                shifts.setdefault(case, {})[r["seed"]] = float(r["per_hour"])
+        wins = 0
+        for n in ("26", "38", "51"):
+            for route in ("fixed", "around", "queues"):
+                for staff in ("1", "2"):
+                    a, b = (shifts[n, staff, clear, route] for clear in ("move_first", "on_site"))
+                    wins += verdict(*paired([b[s] for s in sorted(b)], [a[s] for s in sorted(a)])) == "yes"
+        self.assertEqual(wins, 18)
+        self.says("在測過的 36 種比較中全部成立")
+
+    def test_updating_1000_robots(self):
+        def value(version, strategy, column="lost_pct"):
+            return one("w17_summary", column, site="normal", version=version, strategy=strategy)
+        self.says(f"一次全部更新少約 {value('good', 'U1', 'worst_mean_hour_pct'):.0f}%",
+                  f"12 小時後才出現的錯誤只少 {value('late bug', 'U7'):.2f}%")
+        self.assertEqual([round(value("twice", u)) for u in ("U3", "U1")], [15, 18])
+        self.assertTrue(all(value("twice", u) < .15 for u in ("U4", "U5", "U6", "U7")))
+        early = [value("late bug", f"U{k}") for k in range(1, 7)]
+        self.assertEqual((round(min(early)), round(max(early))), (21, 43))
+        in_time = [value("good", u, "within_24h_pct") for u in ("U4", "U5", "U6", "U7")]
+        self.assertEqual({round(v) for v in in_time}, {96, 97})
+        nominal = [float(r["stopped_pct"]) for r in rows("w17_false_stops", compares_with="0.10%")]
+        self.assertGreater(min(nominal), 90)
+
+    def test_problems_together(self):
+        def share(scenario, column):
+            return one("w16_together", column, site="ample", scenario=scenario)
+        self.says(f"一起發生卻少約 {share('all', 'within_all_pct'):.0f}%",
+                  f"老機器人單獨只少 {share('old robots', 'alone_pct'):.1f}%，和其他問題一起時少 "
+                  f"{share('old robots', 'within_all_pct'):.1f}%")
+        alone = [float(r["alone_pct"]) for r in rows("w16_together", site="ample") if r["scenario"] != "all"]
+        self.assertEqual((len(alone), max(alone) < 4), (13, True))
 
     def test_base_case_is_w12(self):
         for robots, staff, clear in (("60", "1", "move_first"), ("60", "2", "on_site"),

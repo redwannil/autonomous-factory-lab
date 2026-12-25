@@ -86,7 +86,9 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 
 # Open questions
 - [x] Let robots plan around a blocked cell and repeat W12: the untested assumption most likely to change conclusions. Done in W14.
-- [ ] A second floor with two-way roads, and an established multi-robot path planner for comparison.
+- [x] A second floor with two-way roads. Done in W19.
+- [ ] An established multi-robot path planner for comparison.
+- [ ] Join the floor and the 1,000-robot model, so that failed updates can block roads.
 - [ ] Failures and lost links that hit many robots at once.
 - [ ] First independent reproduction and outside comments on the assumptions.
 
@@ -107,7 +109,7 @@ Question: how can 1,000 robots all get new software without interrupting product
 - [x] E63 Compare update strategies U1 to U7 against the three limits above.
 - [x] E64 Does updating at the next charge bias the first batch when old robots charge more often?
 - [x] E65 Interactive offline dashboard with the same numbers as Python.
-- [ ] E66 Bilingual report.
+- [x] E66 Bilingual report over W1 to W19, main figures tested.
 
 # Follow-up — W19 second floor
 - [x] E67 Fleet size on two-way roads: the peak remains.
