@@ -78,7 +78,7 @@ A **deadlock** is a ring of robots each waiting for the next, forever. In sectio
 | 95% | 27/30 | 26/30 | 19/30 |
 | 110% | 23/30 | 22/30 | 24/30 |
 
-- **沒有解鎖規則，30 台以上每班都鎖死，** 遠早於產量的高峰。交通管理不是最佳化，而是必要條件。**Without release every busy shift with 30 or more robots deadlocks**, long before output would peak. Traffic control is a requirement, not an optimisation.
+- **沒有解鎖規則，30 台以上每班都鎖死，** 遠早於產量的高峰。在這種移動規則下（前一格空了才能進），交通管理不是最佳化，而是必要條件。**Without release every busy shift with 30 or more robots deadlocks**, long before output would peak. Under this movement rule, where a robot enters a cell only once it is empty, traffic control is a requirement, not an optimisation.
 - 連 5 台也曾鎖死一次，所以「台數少」不等於安全。Even five robots deadlocked once, so a small fleet is not proof of safety.
 - 任務少時，D2、D3 較少鎖死，因為路上的車比較少。With light work D2 and D3 deadlock less, since fewer robots are travelling.
 

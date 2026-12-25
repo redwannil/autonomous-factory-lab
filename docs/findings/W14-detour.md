@@ -81,6 +81,7 @@ W12 found that one person moving failed robots first beats two repairing on site
 
 ## 限制 · Limitations
 
+- 移開的機器人不再影響交通；道路研究發現，停在路肩的車仍會降低容量。Moved robots no longer affect traffic, yet road studies find that vehicles on the shoulder still reduce capacity.
 - 「排隊算 5 步」是用另一組種子（1000–1009）選出來的，挑對「2 人原地修理」最有利的值，也就是對原結論最嚴格。The weight of 5 was chosen on separate seeds for the largest output of two people on site, the strictest choice for the claim.
 - N2 和 N3 是簡單的規劃，不是現有的多機路徑規劃方法。更好的規劃可能讓原地修理反過來勝出。Both are simple planners, not established multi-robot path planning. A better one might put on-site repair ahead.
 - 派工不會避開目的地被擋的任務。Dispatch still hands out jobs whose cells are blocked.

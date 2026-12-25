@@ -8,9 +8,9 @@ Simulation answers to questions about running a robot factory, W1 to W19. Every 
 
 ## 1,000 台機器人，能不中斷生產地更新嗎？· Can 1,000 robots be updated without interrupting production?
 
-**在正常工廠很有機會，但沒有策略能保證；在問題很多的工廠，測過的都做不到。** 可以在 [Dashboard](dashboard/index.html) 自己試（下載後用瀏覽器開啟）。
+**在這個模型的正常工廠，如果新舊版能同時運作，很有機會，但沒有策略能保證；在問題很多的工廠，測過的都做不到。** 可以在 [Dashboard](dashboard/index.html) 自己試（下載後用瀏覽器開啟）。
 
-**Very likely on a normal site, though no strategy guarantees it; on a site with many problems none tested manages it.** Try it in the dashboard (download it and open it in a browser).
+**Very likely on a normal site in this model, if old and new versions can work side by side, though no strategy guarantees it; on a site with many problems none tested manages it.** Try it in the dashboard (download it and open it in a browser).
 
 | 做法 What to do | 正常工廠的結果 On a normal site |
 |---|---|
@@ -33,8 +33,8 @@ Simulation answers to questions about running a robot factory, W1 to W19. Every 
 
 ### 3. 故障的代價是拖累別人 · A failure costs what it holds up
 - 60 台機器人原地修理時，機器人只有約 0.7% 的時間故障或維修，產量卻少了約 25%，因為故障車擋住道路。機器人會避開故障車和塞車時，仍少約 7%。With on-site repair, 60 robots are out of work about 0.7% of the time, yet output falls about 25%, because failed robots block the road; about 7% if robots avoid failures and queues. ([W12](docs/findings/W12-production-readiness.md), [W14](docs/findings/W14-detour.md))
-- **人數相同時，先把故障車移開都比原地修理好：** 兩種場地、三種走法、三種台數，在測過的 36 種比較中全部成立。**With equal staff, moving a failed robot off the road first always beat repairing it on site**: all 36 comparisons over two floors, three routes and three fleet sizes. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
-- **先清路至少抵得上多一個人。** 1 人先移開，和 2 人原地修理相比：多數情況較好，只有單行道且機器人會避塞車時打平。**Clearing the road first is worth at least one extra person.** One person moving first does better than two on site in most cases, and ties only on the one-way floor when robots avoid queues. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
+- **人數相同時，先把故障車移開都比原地修理好：** 兩種場地、三種走法、三種台數，在測過的 36 種比較中全部成立。這部分來自假設：移開只要 1 分鐘、一定成功，之後不再影響交通。**With equal staff, moving a failed robot off the road first always beat repairing it on site**: all 36 comparisons over two floors, three routes and three fleet sizes. Part of this follows from the assumption that a move takes 1 minute, always works and no longer affects traffic. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
+- **先清路大約抵得上第二個人，或更好。** 1 人先移開，和 2 人原地修理相比：多數情況較好，在單行道且機器人會避塞車時分不出高下。只比過 1 人對 2 人。**Clearing the road first is worth about a second person, or more.** One person moving first does better than two on site in most cases; on the one-way floor with robots that avoid queues no difference was found. Only one against two was compared. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
 
 ### 4. 測試通過不等於安全 · Passing tests is not safety
 - 「有問題才擋」的測試只跑 1,000 次，失敗率加倍的版本有 95% 會過關。A 1,000-test check that blocks only on evidence of harm passes 95% of versions that fail twice as often. ([W7](docs/findings/W07-release-testing.md))
@@ -74,8 +74,9 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 ## 哪些是新的？· What is new?
 
 - **大多不是新發現。** 塞車限制台數、故障車拖累車隊、趁充電更新、用對照組檢查，都有既有研究、產品或專利。**Mostly nothing.** Traffic limiting fleets, failed vehicles holding up others, updating at the charger and checking against a control group all exist in research, products or patents.
-- **沒查到相同研究的是取捨的大小：** 先清路相當於多少維修人力。這只代表約 14 次搜尋沒找到，不代表首創。**Not found elsewhere: the size of one trade-off**, how much repair staff clearing the road is worth. That means about 14 searches without a match, not a first.
-- 參考文獻都只看過搜尋摘要：[W1–W8](docs/references/W01-W08.md)、[W9–W17](docs/references/W09-W17.md)。All references were seen only as search summaries.
+- **AGV 車隊早已用救援車拖走故障車**（Ebben 2001），故障、台數和鎖死策略也有人放在一起模擬（Müller 等人 2021）。**AGV fleets have long towed failed vehicles** (Ebben 2001), and failures, fleet size and deadlock strategy have been simulated together (Müller et al. 2021).
+- **道路交通早就在研究「先清車道」：** 美國已有快速清除的法規，研究也會一起計算拖車組數、清除速度和延誤。我們沒找到的，只是在機器人車隊中把先移開換算成維修人力（約 50 次搜尋），不代表首創。**Road traffic research has long studied clearing the lane first**: quick clearance is law in parts of the US, and models weigh tow crews, clearing speed and delay together. Not found in about 50 searches is only the same trade-off expressed as repair staff for a robot fleet. That is not a claim to be first.
+- 參考文獻都只看過搜尋摘要，清單見 [docs/references](docs/references/README.md)。All references were seen only as search summaries; the list is there.
 
 ## 依問題找答案 · Find an answer
 
@@ -99,6 +100,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 ## 限制與外部回饋 · Limitations and feedback
 
 - **1,000 台的模型沒有地圖，** 故障車不會擋路；有地圖的模型最多約 80 到 120 台。兩者還沒有接在一起，所以更新出錯的代價可能被低估。**The 1,000-robot model has no map**, so failed robots block nobody; the models with a map hold about 80 to 120. They are not joined yet, so the cost of a bad update may be understated.
+- **我們的故障率可能太高。** 我們約每 17 小時一次。找到的倉儲與工廠數字從 78 小時到 3,000 小時以上，但「故障」的定義各不相同，只能粗略比較；斷線也比我們假設的短得多。故障越少，本報告中故障的代價和先清路的好處都會變小。見[公開數字對照](docs/references/published-numbers.md)。**Our failure rate may be too high.** Ours is about one per 17 hours. Figures found for warehouses and factories run from 78 to over 3,000 hours, though "failure" means different things in each, so the comparison is rough; lost connections are also far shorter than we assume. With fewer failures, both their cost and the gain from clearing first shrink.
 - **路線規劃很簡單，** 還沒有和現有的多機路徑規劃方法比較。**Path planning is simple** and was not compared with established multi-robot planners.
 - 全部限制依「可能太樂觀、太悲觀、方向不明」整理在 [LIMITATIONS.md](docs/LIMITATIONS.md)。All limitations are sorted there by likely direction.
 - **外部回饋：尚無。** 截至 2026-12-25，沒有 issue、留言或已知的獨立重現。**External feedback: none.** No issues, comments or known independent reproductions as of 2026-12-25.

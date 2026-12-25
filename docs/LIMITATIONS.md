@@ -18,6 +18,7 @@ Collected from the W1–W19 findings. **Directions are reasoning, not measuremen
 | 移開故障車一定成功，1 分鐘完成 Moving a failed robot always works, in 1 minute | W12 | 放大「先移開」的好處 · Flatters moving first |
 | 1,000 台的模型沒有地圖 No map in the 1,000-robot model | W15–W17 | 故障車不擋路，也沒有塞車 · Failed robots block nobody and there is no traffic |
 | 充電時更新不影響充電 Updating on the charger costs nothing | W17 | 實際可能變慢或不允許 · It may slow charging or not be allowed |
+| 新舊版軟體可以同時運作 Old and new software work side by side | W5, W6, W17 | 有些產品要求全車隊同一版，法規也可能要求重新評估 · Some products need one version for all, and the law may ask for a new assessment |
 | 實機測試等於現場 Tests on real robots match the field | W8 | 仍可能有差距 · A gap may remain |
 
 ## 可能太悲觀 · Likely too pessimistic
@@ -25,6 +26,7 @@ Collected from the W1–W19 findings. **Directions are reasoning, not measuremen
 
 | 假設 Assumption | 週 Weeks | 為什麼 Why |
 |---|---|---|
+| 故障率 0.1%、斷線 60 分鐘 0.1% failures, 60-minute outages | W1–W19 | 公開數字多半低得多，但定義不同，見[對照](references/published-numbers.md) · Published figures are mostly far lower, with other definitions |
 | 機器人不會繞開堵住的地方 Robots never plan around a blockage | W9–W13 | **已測（W14）**：避開塞車後，「1 人先清路勝過 2 人原地」變成打平；換成雙向道則仍較好（W19）· **Tested in W14**: one person clearing first then only ties with two on site; on two-way roads it still wins (W19) |
 | 路線規劃很簡單 Path planning is simple | W14 | 更好的規劃可能再改變結論 · Better planning may change the result again |
 | 沒有事先避免互卡的規則 Nothing prevents deadlocks in advance | W9–W12 | 真實系統通常會避免 · Real systems usually do |

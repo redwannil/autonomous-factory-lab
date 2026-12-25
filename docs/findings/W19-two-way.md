@@ -20,6 +20,7 @@ Every traffic finding from W9 to W14 came from one floor: 20 × 20 cells, all ro
 
 - 同樣是 20 × 20 格、兩個出入口在同樣位置。橫向四條路、縱向四條路，中間是 4 × 4 格的貨架區。Same 20 × 20 area and the same two doors. Four roads across and four down, with storage blocks of 4 × 4 cells between them.
 - **每條路有兩個方向相反的車道，靠右走。** 路口的四格是一個小圓環。可走的格子從 400 格變成 256 格。**Each road has two lanes in opposite directions; robots keep right.** The four cells of a crossing are a small roundabout. There are 256 road cells instead of 400.
+- 這裡的「雙向道」是兩條相反方向的單向車道，不是 AGV 文獻中的「雙向路網」（同一條車道可以對開）。"Two-way" here means two one-way lanes side by side, not the "bidirectional path" of the AGV literature, where one lane carries both directions.
 - **不會迎面相撞。** 兩台機器人不能在同一車道互換位置，所以每條車道只有一個方向。路段中間可以迴轉到對面車道，但只在標示的格子，每處只能單向。**Robots never meet head on.** Two robots cannot swap places in one lane, so each lane has one direction. Between crossings a robot may turn round into the other lane, but only at marked cells, each used one way.
 - 因此任何一圈互等的機器人至少四台，用 W9 的規則解開：每 20 秒檢查，整圈同時前進一格。So every ring of waiting robots has at least four, and W9's rule applies: at each 20-second check the whole ring moves on by one cell.
 - 選這個設計，是因為它像真實倉庫的走道，又能繞過故障車，而且模擬規則不用改。This design was chosen because it resembles warehouse aisles, lets robots go round a failed one, and needs no new traffic rules.
