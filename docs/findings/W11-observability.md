@@ -80,6 +80,10 @@ An alarm is raised when a travelling robot has not moved for a set time. 40 robo
 - **60 台時，觀測救不了交通問題。** 一小時上千個警報，大部分時間仍有互卡。W10 的結論不變：這時需要的是共享交通資訊。**At 60 robots monitoring cannot fix traffic**: over a thousand alarms an hour at a 30-second threshold, and still jammed most of the time. As in W10, the answer there is shared traffic data.
 - 人員要 10 分鐘才到場時，門檻怎麼設都看不出明顯差別，因為等人的時間遠超過發現的時間。When help takes 10 minutes the threshold makes no clear difference: waiting for people outweighs noticing.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 最佳門檻只適用於這個場地、速度和人員到場時間。The best threshold belongs to this floor, speed and help time.
@@ -87,7 +91,7 @@ An alarm is raised when a travelling robot has not moved for a set time. 40 robo
 - 人力沒有上限，誤報不會拖慢救援，實際會更糟。People are unlimited, so false alarms never slow real help; in practice they would.
 - 回報只會遺失，沒有延遲、錯誤或時鐘誤差。Reports are lost but never late, wrong or mistimed.
 - 每台的斷線互相獨立。真實的死角會讓同一區的機器人同時失聯。Outages are independent; a real dead zone would silence neighbours together.
-- 警報沒有合併。Alarms are not grouped.
+- 警報沒有合併。文獻提到的警報管理建議約為每人每小時 12 個，30 秒門檻的約 65 個遠高於此，必須先合併同一起事件。Alarms are not grouped. Guidance found in the [references](../references/W09-W17.md) is near 12 per person per hour; the 65 at a 30-second threshold are far above it, so alarms from one jam must be grouped first.
 
 ## 重現 · Reproduce
 

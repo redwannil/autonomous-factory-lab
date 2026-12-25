@@ -61,6 +61,10 @@ Ten robots watched for 60 minutes miss even the bad version about seven times in
 - 首批直接 100 台，在全面更新前就只剩一次檢查，因此稍差版本更容易過關。這是批次安排的影響，不只是台數。Starting with 100 leaves one check before the full rollout, so the worse version slips through more. That reflects the number of checks, not only batch size.
 - 觀察越久，漏掉時也越晚發現：100×120 的損失反而最高。Watching longer also delays the final check: when the fault slips through, it runs longer, which is why 100×120 loses most.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 沒有真實更新紀錄，不可用於上線決策。No real rollout data; do not use for release decisions.

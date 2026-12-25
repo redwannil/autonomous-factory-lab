@@ -67,6 +67,10 @@ W9's floor with half the robots from each of two vendors. 30 shifts per scenario
 - **一圈互卡會越滾越大。** 等人時，其他機器人在後面排隊，又形成新的互卡。**One ring breeds others**: robots queue behind it while it waits and lock up in turn.
 - 30 台時每班差異很大，中位數不能代表單一班次。At 30 robots shifts differ widely, so the median does not describe any single shift.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 台數門檻只適用於這個場地和假設，不能套用到其他場地。The fleet sizes where this flips belong to this floor and these assumptions.

@@ -56,6 +56,10 @@ Under medium variation, going from 24 to 48 robots adds no output. The mean queu
 - S2 加 1 台，在 24 台機器人時增加約 30%，但 8 台時幾乎沒有效果，因為限制是機器人不夠。An extra S2 machine adds about 30% with 24 robots but almost nothing with 8, where robots are the constraint.
 - S2 加 1 台後四站產能相同，波動的代價更明顯：16 台機器人只有約 53 件，低於上限 60 件。With S2 +1 all stations are equal and variation costs more: 16 robots reach about 53, not the limit of 60.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 沒有真實製程資料，不可用於設備投資。No real process data; do not use for investment decisions.

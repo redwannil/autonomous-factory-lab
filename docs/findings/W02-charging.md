@@ -58,6 +58,10 @@ B 收班時的平均電量比 A 低約 16–20 個百分點，等於把充電留
 
 B ends with about 16–20 percentage points less charge than A, leaving that charging to the next shift. Each point needs at least 1.2 minutes, or 1,200 robot-minutes for the fleet. After that rough deduction B still beats A from a full start, but its 15,000–20,000 robot-minute lead from a mixed start is cancelled. This is a hand correction, not a simulated result.
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W01-W08.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 沒有真實機型或工廠資料，不可用於充電樁採購。No real robot or plant data; do not use to size chargers.

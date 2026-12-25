@@ -96,6 +96,10 @@ Earlier limits on one floor: W9's traffic and dispatch, W1's failures and staff,
 | [W11](W11-observability.md) | 門檻比回報頻率重要，遺失的方式比平均遺失率重要 · Thresholds matter more than reporting rate, loss pattern more than its average |
 | W12 | 故障的代價是擋路，不是維修時間 · A failure costs road space, not repair time |
 
+## 相關研究 · Related work
+
+業界和學界的做法，以及和這裡的差別：[參考文獻 references](../references/W09-W17.md)。What others do and how this differs.
+
 ## 限制 · Limitations
 
 - 所有數字只適用於這個 20×20 單行道場地、兩個出入口與這些假設。The figures hold only for this 20 × 20 one-way floor, its two doors and these assumptions.
