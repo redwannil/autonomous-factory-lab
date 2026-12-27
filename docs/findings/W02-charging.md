@@ -1,5 +1,7 @@
 # 充電站要幾座，怎麼排？· How many chargers, and in what order?
 
+> **更新 Update（2026-12-27）：** 用較真實的充電曲線重測，錯開充電的結論不變；充到 80% 就走更好。見 [W22](W22-measured-faults.md)。On a more realistic charging curve the finding on staggering stands, and leaving at 80% is better.
+
 1,000 台合成機器人、一班 1,200 分鐘、滿電工作 480 分鐘（每台耗電 ±10%）、充滿 120 分鐘、每次靠站 5 分鐘。每種情境 30 班（種子 0–29）。所有輸入皆為假設。
 
 1,000 synthetic robots, one 1,200-minute shift, 480 work minutes per full battery (±10% per robot), 120 minutes to charge fully, 5 minutes docking per visit, 30 shifts per scenario (seeds 0–29). Every input is an assumption.

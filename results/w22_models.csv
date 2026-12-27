@@ -1,0 +1,33 @@
+model,scenario,alone_pct,within_all_pct,difference,margin,all_pct
+W16,few staff at night,3.261,7.739,4.478,0.374,18.95
+W16,old robots,0.656,6.253,5.597,0.307,18.95
+W16,area hazards,0.948,2.463,1.515,0.498,18.95
+W16,lost links,3.17,1.57,-1.6,0.12,18.95
+two kinds of failure,few staff at night,2.474,7.124,4.651,0.335,17.43
+two kinds of failure,old robots,1.506,6.44,4.934,0.42,17.43
+two kinds of failure,area hazards,0.97,2.584,1.614,0.515,17.43
+two kinds of failure,lost links,3.147,1.517,-1.63,0.214,17.43
+and clusters,few staff at night,2.679,7.462,4.783,0.555,18.22
+and clusters,old robots,2.004,6.95,4.946,0.546,18.22
+and clusters,area hazards,1.08,2.839,1.759,0.534,18.22
+and clusters,lost links,3.153,1.587,-1.566,0.417,18.22
+and old robots x1.2,few staff at night,2.679,3.258,0.578,0.477,11.63
+and old robots x1.2,old robots,0.08,0.355,0.275,0.193,11.63
+and old robots x1.2,area hazards,1.08,1.854,0.774,0.344,11.63
+and old robots x1.2,lost links,3.153,1.946,-1.207,0.255,11.63
+and short gaps,few staff at night,2.679,3.909,1.229,0.611,9.43
+and short gaps,old robots,0.08,0.726,0.646,0.249,9.43
+and short gaps,area hazards,1.08,2.238,1.159,0.559,9.43
+and short gaps,lost links,0.0,0.03,0.03,0.199,9.43
+clusters of 5,few staff at night,3.325,3.794,0.47,0.529,9.41
+clusters of 5,old robots,0.189,0.222,0.033,0.508,9.41
+clusters of 5,area hazards,1.009,1.582,0.573,0.444,9.41
+clusters of 5,lost links,0.0,0.257,0.257,0.473,9.41
+hardware 4 h,few staff at night,6.801,6.339,-0.462,0.635,15.87
+hardware 4 h,old robots,1.957,1.724,-0.232,0.565,15.87
+hardware 4 h,area hazards,4.937,3.948,-0.989,0.492,15.87
+hardware 4 h,lost links,0.0,0.116,0.116,0.352,15.87
+old robots x1.5,few staff at night,2.679,4.641,1.962,0.635,10.44
+old robots x1.5,old robots,0.249,1.727,1.479,0.342,10.44
+old robots x1.5,area hazards,1.08,2.448,1.369,0.628,10.44
+old robots x1.5,lost links,0.0,0.025,0.025,0.207,10.44

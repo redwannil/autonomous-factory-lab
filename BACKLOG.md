@@ -123,8 +123,9 @@ Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
 
 - [x] E70 Floors: movement with and without following; stops in bays as well as on the road; PIBT and windowed cooperative A*; reproduce a published PIBT curve first. Fleets at 70 and 100% of each method's own peak: not done, because no peak was reached with following.
 - [x] E71 Move first or repair on site: closed zone around people, tow trip on the road, failed moves, small stops and hardware failures. Find the break-even repair and moving times.
-- [ ] E72 1,000 robots: clustered failures, two failure types, repair times that vary, short link losses, faster charging. Repeat W1, W2 and W16.
+- [x] E72 1,000 robots: clustered failures, two failure types, repair times that vary, short link losses, faster charging. Repeat W1, W2 and W16.
 - [ ] E73 Updates: one cumulative test for the whole rollout, a 50% stage, a larger stratified control group, curves over many kinds of bad version. Repeat W17.
 - [ ] Why is our PIBT 14% below the published curve at 400 robots?
 - [ ] One person towing against two repairing on site, in the second model.
 - [ ] Jobs with deadlines: what does avoiding closed stops cost then?
+- [ ] Failures of W22 in the dashboard, with charging to 80%.

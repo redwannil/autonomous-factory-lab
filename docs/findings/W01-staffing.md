@@ -1,5 +1,7 @@
 # 十個人夠嗎？· Are ten people enough?
 
+> **更新 Update（2026-12-27）：** 用較接近實測的故障重測後，12 人不再夠，約要 15–16 人才能維持短等候。見 [W22](W22-measured-faults.md)。With failures closer to measured ones, 12 people are no longer enough; about 15 to 16 keep waits short.
+
 1,000 台合成機器人、每分鐘一次嘗試、失敗率 0.1%、人工維修 10 分鐘、一班 20 小時，每種情境 30 班（種子 0–29）。所有輸入皆為假設。
 
 1,000 synthetic robots, one attempt per minute, 0.1% failure rate, 10-minute human repair, one 20-hour shift, 30 shifts per scenario (seeds 0–29). Every input is an assumption.
