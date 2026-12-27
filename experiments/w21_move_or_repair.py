@@ -148,12 +148,12 @@ def main(seeds=SEEDS, write=write_csv):
               "少掉的產量，人員四周 1 格不能進 · Output lost, 1 cell round people closed",
               "少掉的產量 · Output lost", REPAIRS, " 分 min", lanes, 165,
               lambda r, k: lost[zone(1, r), WAYS[k]], [(v, f"{v}%") for v in range(0, 11, 2)], 11)
-    names = {"避開封閉點 avoid": "base", "延後再做 later": "jobs at closed stops pile up",
-             "照樣派去 send": "robots are sent to closed stops"}
+    names = {"避開 avoid": "base", "延後 later": "jobs at closed stops pile up",
+             "照派 send": "robots are sent to closed stops"}
     lane_plot("w21_dispatch.svg", "怎麼派工比怎麼移車重要 · Dispatch matters more than towing",
               "少掉的產量，維修平均 10 分鐘 · Output lost, repairs of 10 min on average",
               "少掉的產量 · Output lost", list(names), "", lanes, 165,
-              lambda n, k: lost[names[n], WAYS[k]], [(v, f"{v}%") for v in range(0, 31, 5)], 33)
+              lambda n, k: lost[names[n], WAYS[k]], [(v, f"{v}%") for v in range(0, 17, 4)], 18)
 
 
 if __name__ == "__main__":

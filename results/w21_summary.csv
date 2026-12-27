@@ -1,0 +1,134 @@
+setting,way,no_failures,jobs_per_hour,lost_pct,lost_margin,jobs_lost_per_failure,gain_over_on_site_pct,gain_margin,better_than_on_site
+"zone 0, repair 1 min",on_site,4939.5,4911.8,0.56,0.13,13.5,0.0,0.0,
+"zone 0, repair 1 min",tow,4939.5,4909.5,0.61,0.17,14.3,-0.05,0.13,unclear
+"zone 0, repair 1 min",aside,4939.5,4918.4,0.43,0.15,10.2,0.13,0.14,unclear
+"zone 0, repair 2 min",on_site,4939.5,4904.8,0.7,0.16,16.9,0.0,0.0,
+"zone 0, repair 2 min",tow,4939.5,4905.6,0.69,0.13,16.5,0.02,0.16,unclear
+"zone 0, repair 2 min",aside,4939.5,4906.5,0.67,0.15,15.7,0.03,0.16,unclear
+"zone 0, repair 5 min",on_site,4939.5,4885.5,1.09,0.25,26.4,0.0,0.0,
+"zone 0, repair 5 min",tow,4939.5,4904.6,0.71,0.16,16.8,0.39,0.18,yes
+"zone 0, repair 5 min",aside,4939.5,4899.6,0.81,0.18,19.3,0.29,0.19,yes
+"zone 0, repair 10 min",on_site,4939.5,4852.5,1.76,0.44,42.9,0.0,0.0,
+"zone 0, repair 10 min",tow,4939.5,4894.5,0.91,0.22,21.5,0.85,0.3,yes
+"zone 0, repair 10 min",aside,4939.5,4883.9,1.13,0.28,26.9,0.64,0.27,yes
+"zone 0, repair 20 min",on_site,4939.5,4800.4,2.82,0.58,68.9,0.0,0.0,
+"zone 0, repair 20 min",tow,4939.5,4867.2,1.46,0.41,35.0,1.35,0.39,yes
+"zone 0, repair 20 min",aside,4939.5,4849.1,1.83,0.5,43.8,0.99,0.3,yes
+"zone 0, repair 40 min",on_site,4939.5,4650.8,5.84,1.8,144.3,0.0,0.0,
+"zone 0, repair 40 min",tow,4939.5,4786.3,3.1,1.11,75.2,2.74,1.0,yes
+"zone 0, repair 40 min",aside,4939.5,4772.2,3.39,1.09,82.1,2.46,1.01,yes
+"zone 1, repair 1 min",on_site,4939.5,4912.3,0.55,0.15,13.3,0.0,0.0,
+"zone 1, repair 1 min",tow,4939.5,4900.2,0.8,0.21,19.0,-0.25,0.21,no
+"zone 1, repair 1 min",aside,4939.5,4901.8,0.76,0.17,18.1,-0.21,0.15,no
+"zone 1, repair 2 min",on_site,4939.5,4892.5,0.95,0.19,23.0,0.0,0.0,
+"zone 1, repair 2 min",tow,4939.5,4898.1,0.84,0.19,20.1,0.11,0.17,unclear
+"zone 1, repair 2 min",aside,4939.5,4896.0,0.88,0.19,20.9,0.07,0.16,unclear
+"zone 1, repair 5 min",on_site,4939.5,4857.5,1.66,0.29,40.0,0.0,0.0,
+"zone 1, repair 5 min",tow,4939.5,4890.6,0.99,0.17,23.8,0.67,0.23,yes
+"zone 1, repair 5 min",aside,4939.5,4863.8,1.53,0.3,36.6,0.13,0.27,unclear
+"zone 1, repair 10 min",on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+"zone 1, repair 10 min",tow,4939.5,4862.4,1.56,0.34,37.6,1.46,0.47,yes
+"zone 1, repair 10 min",aside,4939.5,4817.3,2.47,0.37,59.4,0.55,0.42,yes
+"zone 1, repair 20 min",on_site,4939.5,4661.0,5.64,1.33,137.9,0.0,0.0,
+"zone 1, repair 20 min",tow,4939.5,4828.5,2.25,0.47,54.2,3.39,1.08,yes
+"zone 1, repair 20 min",aside,4939.5,4714.2,4.56,0.87,109.5,1.08,0.74,yes
+"zone 1, repair 40 min",on_site,4939.5,4437.1,10.17,2.29,251.2,0.0,0.0,
+"zone 1, repair 40 min",tow,4939.5,4723.4,4.38,1.18,107.1,5.8,1.58,yes
+"zone 1, repair 40 min",aside,4939.5,4561.4,7.66,1.75,187.3,2.52,1.26,yes
+"zone 3, repair 1 min",on_site,4939.5,4888.5,1.03,0.18,24.9,0.0,0.0,
+"zone 3, repair 1 min",tow,4939.5,4880.6,1.19,0.26,28.7,-0.16,0.2,unclear
+"zone 3, repair 1 min",aside,4939.5,4876.8,1.27,0.26,30.2,-0.24,0.22,no
+"zone 3, repair 2 min",on_site,4939.5,4869.4,1.42,0.25,34.2,0.0,0.0,
+"zone 3, repair 2 min",tow,4939.5,4864.2,1.53,0.22,36.1,-0.11,0.2,unclear
+"zone 3, repair 2 min",aside,4939.5,4851.8,1.78,0.35,42.1,-0.36,0.19,no
+"zone 3, repair 5 min",on_site,4939.5,4783.0,3.17,0.64,76.4,0.0,0.0,
+"zone 3, repair 5 min",tow,4939.5,4834.0,2.14,0.3,51.8,1.03,0.49,yes
+"zone 3, repair 5 min",aside,4939.5,4769.2,3.45,0.65,82.4,-0.28,0.31,unclear
+"zone 3, repair 10 min",on_site,4939.5,4668.8,5.48,0.87,133.4,0.0,0.0,
+"zone 3, repair 10 min",tow,4939.5,4798.2,2.86,0.66,67.8,2.62,0.68,yes
+"zone 3, repair 10 min",aside,4939.5,4636.0,6.14,1.2,146.8,-0.66,0.57,no
+"zone 3, repair 20 min",on_site,4939.5,4379.5,11.34,2.12,277.4,0.0,0.0,
+"zone 3, repair 20 min",tow,4939.5,4714.6,4.55,1.38,108.8,6.78,1.36,yes
+"zone 3, repair 20 min",aside,4939.5,4358.7,11.76,2.27,281.0,-0.42,0.74,unclear
+"zone 3, repair 40 min",on_site,4939.5,4029.0,18.43,3.09,455.2,0.0,0.0,
+"zone 3, repair 40 min",tow,4939.5,4558.0,7.72,2.01,189.0,10.71,2.29,yes
+"zone 3, repair 40 min",aside,4939.5,4000.3,19.01,3.64,467.4,-0.58,1.37,unclear
+"zone whole, repair 1 min",on_site,4939.5,4236.6,14.23,1.93,396.8,0.0,0.0,
+"zone whole, repair 1 min",tow,4939.5,4302.6,12.89,1.59,348.3,1.34,0.69,yes
+"zone whole, repair 1 min",aside,4939.5,4150.2,15.98,2.02,455.4,-1.75,0.41,no
+"zone whole, repair 2 min",on_site,4939.5,4127.0,16.45,2.14,476.6,0.0,0.0,
+"zone whole, repair 2 min",tow,4939.5,4251.7,13.92,1.78,380.1,2.53,0.76,yes
+"zone whole, repair 2 min",aside,4939.5,4043.7,18.14,2.25,531.4,-1.69,0.41,no
+"zone whole, repair 5 min",on_site,4939.5,3849.3,22.07,2.75,698.0,0.0,0.0,
+"zone whole, repair 5 min",tow,4939.5,4173.7,15.5,2.36,446.7,6.57,1.48,yes
+"zone whole, repair 5 min",aside,4939.5,3773.5,23.61,3.01,751.1,-1.53,0.48,no
+"zone whole, repair 10 min",on_site,4939.5,3479.6,29.56,4.35,1064.5,0.0,0.0,
+"zone whole, repair 10 min",tow,4939.5,4005.5,18.91,2.97,551.0,10.65,3.75,yes
+"zone whole, repair 10 min",aside,4939.5,3421.8,30.73,4.59,1106.7,-1.17,0.49,no
+"zone whole, repair 20 min",on_site,4939.5,2874.4,41.81,5.64,1807.0,0.0,0.0,
+"zone whole, repair 20 min",tow,4939.5,3691.1,25.27,5.07,829.7,16.53,4.55,yes
+"zone whole, repair 20 min",aside,4939.5,2824.0,42.83,5.51,1898.6,-1.02,0.4,no
+"zone whole, repair 40 min",on_site,4939.5,2137.6,56.72,4.87,3233.0,0.0,0.0,
+"zone whole, repair 40 min",tow,4939.5,3273.7,33.72,6.89,1198.0,23.0,5.12,yes
+"zone whole, repair 40 min",aside,4939.5,2112.6,57.23,4.85,3373.1,-0.51,0.25,no
+base,on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+base,tow,4939.5,4862.4,1.56,0.34,37.6,1.46,0.47,yes
+base,aside,4939.5,4817.3,2.47,0.37,59.4,0.55,0.42,yes
+grip 3 min,on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+grip 3 min,tow,4939.5,4844.9,1.92,0.39,46.4,1.11,0.5,yes
+grip 3 min,aside,4939.5,4797.6,2.87,0.55,69.0,0.15,0.32,unclear
+grip 8 min,on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+grip 8 min,tow,4939.5,4787.4,3.08,0.5,75.0,-0.05,0.46,unclear
+grip 8 min,aside,4939.5,4738.3,4.07,0.79,98.7,-1.05,0.44,no
+tow at full speed,on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+tow at full speed,tow,4939.5,4870.4,1.4,0.28,33.5,1.62,0.52,yes
+tow at full speed,aside,4939.5,4817.9,2.46,0.47,59.4,0.56,0.44,yes
+tow at quarter speed,on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+tow at quarter speed,tow,4939.5,4852.1,1.77,0.3,42.5,1.25,0.49,yes
+tow at quarter speed,aside,4939.5,4807.1,2.68,0.51,65.0,0.34,0.33,yes
+10% cannot be moved,on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+10% cannot be moved,tow,4939.5,4853.7,1.74,0.4,41.7,1.29,0.43,yes
+10% cannot be moved,aside,4939.5,4812.3,2.57,0.42,61.8,0.45,0.39,yes
+30% cannot be moved,on_site,4939.5,4790.1,3.02,0.71,73.6,0.0,0.0,
+30% cannot be moved,tow,4939.5,4835.1,2.11,0.48,50.7,0.91,0.42,yes
+30% cannot be moved,aside,4939.5,4798.6,2.85,0.47,68.8,0.17,0.38,unclear
+1 person,on_site,4939.5,4758.2,3.67,1.07,89.8,0.0,0.0,
+1 person,tow,4939.5,4841.7,1.98,0.51,46.9,1.69,0.67,yes
+1 person,aside,4939.5,4784.4,3.14,0.64,75.1,0.53,0.66,unclear
+4 people,on_site,4939.5,4789.8,3.03,0.7,73.8,0.0,0.0,
+4 people,tow,4939.5,4865.7,1.49,0.26,36.0,1.54,0.54,yes
+4 people,aside,4939.5,4818.6,2.45,0.34,58.8,0.58,0.45,yes
+60 robots,on_site,3332.1,3266.6,1.97,0.61,54.6,0.0,0.0,
+60 robots,tow,3332.1,3297.1,1.05,0.27,28.5,0.91,0.47,yes
+60 robots,aside,3332.1,3280.9,1.54,0.41,41.4,0.43,0.36,yes
+140 robots,on_site,5816.5,5551.9,4.55,0.84,89.6,0.0,0.0,
+140 robots,tow,5816.5,5684.1,2.28,0.34,44.3,2.27,0.68,yes
+140 robots,aside,5816.5,5582.6,4.02,0.57,78.5,0.53,0.59,unclear
+fails every 25 h,on_site,4939.5,4643.0,6.0,0.81,75.4,0.0,0.0,
+fails every 25 h,tow,4939.5,4771.0,3.41,0.62,41.4,2.59,0.52,yes
+fails every 25 h,aside,4939.5,4680.4,5.25,0.86,64.6,0.76,0.47,yes
+fails every 200 h,on_site,4939.5,4904.8,0.7,0.24,73.0,0.0,0.0,
+fails every 200 h,tow,4939.5,4927.3,0.25,0.11,25.6,0.46,0.21,yes
+fails every 200 h,aside,4939.5,4914.0,0.52,0.18,53.6,0.19,0.13,yes
+small stops and hardware,on_site,4939.5,4571.7,7.45,2.34,66.1,0.0,0.0,
+small stops and hardware,tow,4939.5,4751.7,3.8,0.77,33.8,3.65,1.91,yes
+small stops and hardware,aside,4939.5,4661.2,5.63,1.2,48.7,1.81,1.72,yes
+all repairs equal,on_site,4939.5,4785.8,3.11,0.49,74.7,0.0,0.0,
+all repairs equal,tow,4939.5,4867.1,1.47,0.29,35.7,1.65,0.31,yes
+all repairs equal,aside,4939.5,4805.7,2.71,0.51,65.7,0.4,0.28,yes
+windowed A*,on_site,4809.8,4527.1,5.88,1.4,139.3,0.0,0.0,
+windowed A*,tow,4809.8,4639.3,3.54,1.14,82.1,2.33,1.59,yes
+windowed A*,aside,4809.8,4497.5,6.49,1.58,151.1,-0.62,1.37,unclear
+"no following, fixed routes, 60 robots",on_site,1463.4,1214.1,17.04,4.98,207.7,0.0,0.0,
+"no following, fixed routes, 60 robots",tow,1463.4,1241.8,15.14,4.21,183.2,1.9,3.17,unclear
+"no following, fixed routes, 60 robots",aside,1463.4,1214.1,17.03,4.97,204.5,0.0,2.43,unclear
+jobs at closed stops pile up,on_site,4939.5,4511.7,8.66,1.82,210.9,0.0,0.0,
+jobs at closed stops pile up,tow,4939.5,4785.5,3.12,0.69,74.5,5.54,1.55,yes
+jobs at closed stops pile up,aside,4939.5,4561.0,7.66,1.36,183.2,1.0,0.72,yes
+robots are sent to closed stops,on_site,4939.5,4146.1,16.06,3.08,391.1,0.0,0.0,
+robots are sent to closed stops,tow,4939.5,4656.2,5.74,1.69,136.5,10.33,2.21,yes
+robots are sent to closed stops,aside,4939.5,4206.8,14.83,2.77,356.2,1.23,0.82,yes
+"two-way, stops on the road, 60 robots",on_site,3023.7,2965.6,1.92,0.52,48.3,0.0,0.0,
+"two-way, stops on the road, 60 robots",tow,3023.7,2999.1,0.81,0.22,20.1,1.11,0.38,yes
+"one-way, stops on the road, 80 robots",on_site,4677.3,4629.2,1.03,0.23,29.9,0.0,0.0,
+"one-way, stops on the road, 80 robots",tow,4677.3,4651.1,0.56,0.11,16.1,0.47,0.16,yes

@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from reproduce import SCRIPTS, differences, published
+from experiments.w21_move_or_repair import cells, one as shift
 from experiments.w13_robustness import CHANGES, enough, paired, run, verdict
 
 HERE = Path(__file__).parent.parent
@@ -144,6 +145,35 @@ class ReportTest(unittest.TestCase):
             self.assertEqual([r["per_hour"] for r in ours], [r["per_hour"] for r in w12])
             self.assertEqual(len(ours), 30)
         self.assertEqual([enough(n) for n in (20, 40, 60, 80, 100)], [5, 10, 15, 20, 25])
+
+    def test_second_model(self):
+        def lost(setting, way):
+            return one("w21_summary", "lost_pct", setting=setting, way=way)
+
+        def gain(setting):
+            return one("w21_summary", "gain_over_on_site_pct", setting=setting, way="tow")
+        send = lost("robots are sent to closed stops", "on_site") - lost("base", "on_site")
+        self.says(f"修 10 分鐘時只多約 {gain('base'):.1f}%", f"多約 {send:.0f}%")
+        self.assertEqual([r["result"] for r in rows("w21_claims")], ["yes"] * 4)
+        text = (HERE / "docs/findings/W21-move-or-repair.md").read_text()
+        for minutes in (1, 2, 5, 10, 20, 40):
+            line, = [t for t in text.split("\n") if t.startswith(f"| {minutes} 分 min |")]
+            for zone, cell in zip(("0", "1", "3", "whole"), line.split("|")[2:]):
+                row, = rows("w21_summary", setting=f"zone {zone}, repair {minutes} min", way="tow")
+                shown = cell.strip().strip("*").replace("−", "-").split(" ±")
+                for value, column in zip(shown, ("gain_over_on_site_pct", "gain_margin")):
+                    self.assertAlmostEqual(float(value), float(row[column]), delta=.051)
+                self.assertEqual("**" in cell, row["better_than_on_site"] != "unclear")
+        self.assertEqual({r["shape"] for r in rows("w20_shapes", moving="PIBT")}, {"still rising"})
+        old = rows("w20_shapes", moving="no following, fixed routes")
+        self.assertEqual(sorted(round(float(r["per_100_cells"])) for r in old), [8, 15, 15])
+
+    def test_second_model_rows_reproduce(self):
+        for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),
+                                ("windowed A*", "on_site", 3)):
+            found, = rows("w21_shifts", setting=name, way=way, seed=str(seed))
+            self.assertEqual([str(round(v, 3)) if isinstance(v, float) else str(v)
+                              for v in shift((name, way, seed, cells()[name]))], list(found.values()))
 
     def test_published_rows_reproduce(self):
         for case in (("repair 20 min", 60, 1, "move_first", 3), ("handling 4 s", 40, 2, "move_first", 9)):

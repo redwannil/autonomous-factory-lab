@@ -1,0 +1,70 @@
+floor,moving,robots,per_100_cells,jobs_per_hour
+"one-way, stops on the road",PIBT,20,5.0,1321.3
+"one-way, stops on the road",PIBT,40,10.0,2546.2
+"one-way, stops on the road",PIBT,60,15.0,3664.1
+"one-way, stops on the road",PIBT,80,20.0,4671.7
+"one-way, stops on the road",PIBT,100,25.0,5576.2
+"one-way, stops on the road",PIBT,120,30.0,6377.6
+"one-way, stops on the road",PIBT,150,37.5,7349.4
+"one-way, stops on the road",PIBT,190,47.5,8216.0
+"one-way, stops on the road",windowed A*,20,5.0,1323.8
+"one-way, stops on the road",windowed A*,40,10.0,2558.7
+"one-way, stops on the road",windowed A*,60,15.0,3696.1
+"one-way, stops on the road",windowed A*,80,20.0,4730.5
+"one-way, stops on the road",windowed A*,100,25.0,5671.2
+"one-way, stops on the road",windowed A*,120,30.0,6487.9
+"one-way, stops on the road",windowed A*,150,37.5,7503.8
+"one-way, stops on the road",windowed A*,190,47.5,8326.9
+"one-way, stops on the road","no following, fixed routes",20,5.0,1288.1
+"one-way, stops on the road","no following, fixed routes",40,10.0,2394.2
+"one-way, stops on the road","no following, fixed routes",60,15.0,3209.1
+"one-way, stops on the road","no following, fixed routes",80,20.0,2144.5
+"one-way, stops on the road","no following, fixed routes",100,25.0,1239.0
+"one-way, stops on the road","no following, fixed routes",120,30.0,999.7
+"one-way, stops on the road","no following, fixed routes",150,37.5,778.4
+"one-way, stops on the road","no following, fixed routes",190,47.5,645.5
+"two-way, stops on the road",PIBT,13,5.1,790.9
+"two-way, stops on the road",PIBT,26,10.2,1508.6
+"two-way, stops on the road",PIBT,38,14.8,2108.0
+"two-way, stops on the road",PIBT,51,19.9,2677.8
+"two-way, stops on the road",PIBT,64,25.0,3163.5
+"two-way, stops on the road",PIBT,80,31.2,3637.7
+"two-way, stops on the road",PIBT,100,39.1,4043.9
+"two-way, stops on the road",PIBT,127,49.6,4319.0
+"two-way, stops on the road",windowed A*,13,5.1,789.2
+"two-way, stops on the road",windowed A*,26,10.2,1502.1
+"two-way, stops on the road",windowed A*,38,14.8,2091.4
+"two-way, stops on the road",windowed A*,51,19.9,2502.3
+"two-way, stops on the road",windowed A*,64,25.0,2828.0
+"two-way, stops on the road",windowed A*,80,31.2,3616.6
+"two-way, stops on the road",windowed A*,100,39.1,4052.6
+"two-way, stops on the road",windowed A*,127,49.6,4306.5
+"two-way, stops on the road","no following, fixed routes",13,5.1,772.6
+"two-way, stops on the road","no following, fixed routes",26,10.2,1413.5
+"two-way, stops on the road","no following, fixed routes",38,14.8,1812.8
+"two-way, stops on the road","no following, fixed routes",51,19.9,1791.5
+"two-way, stops on the road","no following, fixed routes",64,25.0,1336.5
+"two-way, stops on the road","no following, fixed routes",80,31.2,981.4
+"two-way, stops on the road","no following, fixed routes",100,39.1,836.3
+"two-way, stops on the road","no following, fixed routes",127,49.6,689.4
+"two-way, stops beside the road",PIBT,20,5.5,1196.6
+"two-way, stops beside the road",PIBT,30,8.2,1768.1
+"two-way, stops beside the road",PIBT,60,16.5,3336.1
+"two-way, stops beside the road",PIBT,90,24.7,4612.0
+"two-way, stops beside the road",PIBT,120,33.0,5483.5
+"two-way, stops beside the road",PIBT,150,41.2,5944.5
+"two-way, stops beside the road",PIBT,180,49.5,6074.8
+"two-way, stops beside the road",windowed A*,20,5.5,1186.2
+"two-way, stops beside the road",windowed A*,30,8.2,1742.7
+"two-way, stops beside the road",windowed A*,60,16.5,3253.9
+"two-way, stops beside the road",windowed A*,90,24.7,4475.8
+"two-way, stops beside the road",windowed A*,120,33.0,5397.2
+"two-way, stops beside the road",windowed A*,150,41.2,6001.9
+"two-way, stops beside the road",windowed A*,180,49.5,6252.5
+"two-way, stops beside the road","no following, fixed routes",20,5.5,1157.0
+"two-way, stops beside the road","no following, fixed routes",30,8.2,1647.2
+"two-way, stops beside the road","no following, fixed routes",60,16.5,1470.1
+"two-way, stops beside the road","no following, fixed routes",90,24.7,764.6
+"two-way, stops beside the road","no following, fixed routes",120,33.0,652.6
+"two-way, stops beside the road","no following, fixed routes",150,41.2,559.0
+"two-way, stops beside the road","no following, fixed routes",180,49.5,505.3
