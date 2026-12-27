@@ -12,6 +12,22 @@ LOW = .2
 STRATEGIES = {"A": (1, False), "B": (.6, False), "C": (1, True)}
 
 
+# Closer to lithium cells: 20% to 80% in 60 minutes, half as fast above 80%.
+FULL_BELOW, SLOW_ABOVE = 100, .8
+
+
+def charge_minutes(level, target):
+    """Minutes on the tapered curve, docking not included."""
+    return (max(0., min(target, SLOW_ABOVE) - level) * FULL_BELOW
+            + max(0., target - max(level, SLOW_ABOVE)) * 2 * FULL_BELOW)
+
+
+def charge_after(level, minutes):
+    """Level after so many minutes on the tapered curve; it does not stop at 1."""
+    fast = max(0., SLOW_ABOVE - level) * FULL_BELOW
+    return level + min(minutes, fast) / FULL_BELOW + max(0., minutes - fast) / (2 * FULL_BELOW)
+
+
 class ChargingShift(NamedTuple):
     waits: list           # queue wait per visit, in arrival order
     longest_queue: int
@@ -21,12 +37,18 @@ class ChargingShift(NamedTuple):
 
 
 def simulate_charging(strategy="A", chargers=210, robots=1000, minutes=1200, seed=42,
-                      spread=.1, random_start=False):
-    """Each robot keeps one consumption factor, uniform in 1 +/- spread, all shift."""
+                      spread=.1, random_start=False, tapered=False, target=None):
+    """Each robot keeps one consumption factor, uniform in 1 +/- spread, all shift.
+
+    tapered: charge on charge_minutes' curve instead of a straight line. target: level at which
+    robots leave the charger, instead of the strategy's.
+    """
     if (strategy not in STRATEGIES or min(chargers, robots, minutes) < 1
             or not 0 <= spread < 1):
         raise ValueError("Check strategy, chargers, fleet, duration and spread")
-    target, staggered = STRATEGIES[strategy]
+    target, staggered = target or STRATEGIES[strategy][0], STRATEGIES[strategy][1]
+    if not LOW < target <= 1:
+        raise ValueError("Check target")
     rng = Random(seed)
     drain = [rng.uniform(1 - spread, 1 + spread) / RUNTIME for _ in range(robots)]
     levels = [rng.uniform(LOW, 1) if random_start else 1. for _ in range(robots)]
@@ -55,10 +77,12 @@ def simulate_charging(strategy="A", chargers=210, robots=1000, minutes=1200, see
         if start > t:
             queue.append(start)
             longest = max(longest, len(queue))
-        done = start + DOCKING + (target - level) * FULL_CHARGE
+        done = start + DOCKING + (charge_minutes(level, target) if tapered
+                                  else (target - level) * FULL_CHARGE)
         heapreplace(free, done)
         if done > minutes:
-            closing += level + max(0, minutes - start - DOCKING) / FULL_CHARGE
+            spent = max(0, minutes - start - DOCKING)
+            closing += charge_after(level, spent) if tapered else level + spent / FULL_CHARGE
             continue
         again = done + (target - LOW) / drain[i]
         work += min(again, minutes) - done

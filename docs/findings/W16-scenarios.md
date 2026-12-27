@@ -1,5 +1,7 @@
 # 哪些問題合在一起會更糟？· Which problems get worse together?
 
+> **更新 Update（2026-12-27）：** 用較接近實測的故障重測後，問題仍會互相放大，但小很多；老機器人不再是大問題。見 [W22](W22-measured-faults.md)。With failures closer to measured ones, problems still make each other worse, but by much less, and old robots are no longer a major one.
+
 W15 的 1,000 台模型，擴充到 16 種情境，看各自讓產量少多少、一起發生時又如何。「正常工廠」已包含充電和一般故障。每種情況 48 小時、30 班，數字為平均。所有輸入皆為假設。
 
 W15's model of 1,000 robots, extended to 16 scenarios: what each costs alone, and together. The "normal site" already has charging and ordinary failures. 48 hours, 30 runs per case, means. Every input is an assumption.

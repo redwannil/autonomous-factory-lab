@@ -17,7 +17,8 @@ SCRIPTS = {"w1": "w01_staffing", "w2": "w02_charging", "w3": "w03_line", "w5": "
            "w10": "w10_interop", "w11": "w11_observe", "w12": "w12_plant",
            "w13": "w13_robustness", "w14": "w14_detour", "w15": "w15_site",
            "w16": "w16_scenarios", "w17": "w17_strategies", "w19": "w19_two_way",
-           "w20": "w20_planners", "w21": "w21_move_or_repair"}
+           "w20": "w20_planners", "w21": "w21_move_or_repair",
+           "w22": "w22_measured_faults"}
 
 
 def published(week, folder):

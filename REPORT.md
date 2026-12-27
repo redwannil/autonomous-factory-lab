@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W21。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W22。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W21. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W22. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -24,7 +24,9 @@ Simulation answers to questions about running a robot factory, W1 to W21. Every 
 
 ### 1. 平均夠用，不代表現場夠用 · Enough on average is not enough
 - 1,000 台機器人、10 位維運人員剛好抵銷平均需求，但 30 班中，平均等候的中位數是 7.6 分鐘，最差的一班 34.8 分鐘；12 人時中位數降到 0.9 分鐘。With 10 staff exactly matching mean demand, the median shift waits 7.6 minutes and the worst 34.8; 12 staff cut the median to 0.9. ([W1](docs/findings/W01-staffing.md))
+- **故障更像實測時，12 人不再夠：** 小停頓和硬體故障混合、平均 2 台一起壞、人要走 2 分鐘，中位數變成 8.8 分鐘；16 人才降到 0.7。**With failures closer to measured ones, 12 people are no longer enough**: the median becomes 8.8 minutes, and 16 people bring it to 0.7. ([W22](docs/findings/W22-measured-faults.md))
 - 全部滿電開班時，210 座充電樁平均要等 95.5 分鐘，因為大家同時沒電。只錯開第一次充電，就降到 1.4 分鐘；但開班電量本來就分散時，錯開反而更差。From a full start, 210 chargers mean a 95.5-minute wait because all run low together. Staggering the first visit cuts it to 1.4, but makes things worse when charge is already mixed. ([W2](docs/findings/W02-charging.md))
+- 充到 80% 就走，180 座樁做的工作比充滿時的 240 座多。Leaving the charger at 80%, 180 chargers do more work than 240 at 100%. ([W22](docs/findings/W22-measured-faults.md))
 - 同樣遺失 5% 的回報、10 秒回報一次、連續 5 次沒收到就示警：零星遺失幾乎沒有誤報，60 秒的斷線則每小時約 1,417 次。At the same 5% loss, 10-second reports and five misses give almost no false alarms with single losses and about 1,417 an hour with 60-second outages. ([W11](docs/findings/W11-observability.md))
 
 ### 2. 先找瓶頸，再加資源 · Find the limit before adding
@@ -52,6 +54,7 @@ Simulation answers to questions about running a robot factory, W1 to W21. Every 
 ### 6. 看餘裕，不要只看單一問題 · Look at spare capacity, not single problems
 - 12 人的 1,000 台工廠，13 種問題單獨發生都只少不到 4% 的產量，一起發生卻少約 19%。On a 1,000-robot site with 12 people, 13 problems cost under 4% each alone and about 19% together. ([W16](docs/findings/W16-scenarios.md))
 - 老機器人單獨只少 0.7%，和其他問題一起時少 6.3%，因為大家搶同一組維修人員。這只發生在人力從夠用變成不夠時。Old robots cost 0.7% alone and 6.3% among the others, because all need the same repair crew. This happens only when that crew goes from enough to too few. ([W16](docs/findings/W16-scenarios.md))
+- **換成較接近實測的故障，放大仍在，但小很多：** 13 種一起由 19% 降到 9.4%，夜班減員由 2.7% 變 3.9%。原本的放大多半來自「老機器人壞 3 倍」這個假設。**With failures closer to measured ones the effect remains but is much smaller**: all 13 cost 9.4% instead of 19%, thin nights 2.7% alone and 3.9% among the others. Most of it came from assuming that old robots fail 3 times as often. ([W22](docs/findings/W22-measured-faults.md))
 
 ## 哪些經得起考驗？· What held up?
 
@@ -70,6 +73,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 
 - **「先清路勝過多一個人」**：機器人在單行道上會避塞車時，只是打平（W14）；換成雙向道又較好（W19）。**"Clearing first beats an extra person"** is only a tie on the one-way floor when robots avoid queues, and holds again on two-way roads.
 - **舊模型高估了先移開的好處**（W21）。它假設移開很快、一定成功，並照樣派車去故障點。**The older models overstated the gain from moving first**: moves were quick and certain, and robots were still sent to failed cells.
+- **W16 的「老機器人是大問題」不成立了**（W22）：用較接近實測的 1.2 倍時，它只少不到 1%。**"Old robots are a major problem" (W16) no longer holds** at a more realistic 1.2 times.
 - **獨立審核**找到 1 個重大、7 個主要、16 個次要問題，並已更正主要的部分：W16「問題會互相放大」要加上條件；W17 的判定從「是」改為「不確定」，並重跑實驗。**An independent review** found 1 critical, 7 major and 16 minor problems. W16's "problems grow together" got its condition, and W17 was rerun and its verdicts went from "yes" to "unclear". 細節見 [PROGRESS.md](PROGRESS.md)。
 
 審核和實驗都由 AI 協助完成，不等於外部同儕審查。Both the experiments and the review were done with AI help; this is not outside peer review.
@@ -85,8 +89,8 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 
 | 問題 Question | 報告 Report |
 |---|---|
-| 要幾位維運人員？自動復原值得嗎？ How many staff? Is recovery worth it? | [W1](docs/findings/W01-staffing.md) |
-| 要幾座充電樁，怎麼排？ How many chargers, in what order? | [W2](docs/findings/W02-charging.md) |
+| 要幾位維運人員？自動復原值得嗎？ How many staff? Is recovery worth it? | [W1](docs/findings/W01-staffing.md)、[W22](docs/findings/W22-measured-faults.md) |
+| 要幾座充電樁，怎麼排？ How many chargers, in what order? | [W2](docs/findings/W02-charging.md)、[W22](docs/findings/W22-measured-faults.md) |
 | 產線卡在哪？ Where is the bottleneck? | [W3](docs/findings/W03-bottleneck.md) |
 | 用自己的數字試算 Try my own numbers | [試算器 Calculator](docs/CALCULATOR.md) (W4) |
 | 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md) |
@@ -98,12 +102,12 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 | 多久回報一次？ How often to report? | [W11](docs/findings/W11-observability.md) |
 | 接下來該加什麼？ What to add next? | [W12](docs/findings/W12-production-readiness.md) |
 | 故障車先修還是先移？ Repair a failed robot or move it first? | [W21](docs/findings/W21-move-or-repair.md)，舊版 older: [W14](docs/findings/W14-detour.md)、[W19](docs/findings/W19-two-way.md) |
-| 哪些問題合在一起會更糟？ Which problems get worse together? | [W16](docs/findings/W16-scenarios.md) |
+| 哪些問題合在一起會更糟？ Which problems get worse together? | [W16](docs/findings/W16-scenarios.md)、[W22](docs/findings/W22-measured-faults.md) |
 
 ## 限制與外部回饋 · Limitations and feedback
 
 - **1,000 台的模型沒有地圖，** 故障車不會擋路；有地圖的模型最多約 80 到 120 台。兩者還沒有接在一起，所以更新出錯的代價可能被低估。**The 1,000-robot model has no map**, so failed robots block nobody; the models with a map hold about 80 to 120. They are not joined yet, so the cost of a bad update may be understated.
-- **故障的樣子和實測不同。** 我們每 17 小時一次、每次修 10 分鐘。實測的小停頓約 22 小時一次，和我們接近，但硬體故障少得多、修得久，還會集中發生；斷線也短得多。這些還沒重測，可能改變 W16、W17 的排名和先清路的好處。見[全文筆記](docs/references/fulltext-reliability.md)。**Our failures do not look like measured ones.** Ours come every 17 hours and always take 10 minutes. Measured small stops, about one per 22 hours, are close to that, but hardware failures are far rarer, take longer and come in clusters, and links are lost for far shorter times. None of this has been rerun, and it may change the rankings in W16 and W17 and the gain from clearing first.
+- **故障資料仍很薄弱。** W22 已用較接近實測的數字重測 W1、W2、W16，但頻率只來自 2 台機器人，群的大小和維修時間仍是假設。W17 的更新策略還沒重測。**Failure data are still thin.** W22 repeats W1, W2 and W16 with values closer to measured ones, but the rates come from 2 robots, and cluster size and repair times are still assumed. W17 has not been repeated.
 - **路線規劃：** W9 到 W19 用簡單走法；W20、W21 用兩種已發表的方法，還沒和最新的方法比較。**Path planning**: W9 to W19 use simple rules, W20 and W21 two published planners; the newest methods were not compared.
 - 全部限制依「可能太樂觀、太悲觀、方向不明」整理在 [LIMITATIONS.md](docs/LIMITATIONS.md)。All limitations are sorted there by likely direction.
 - **外部回饋：尚無。** 截至 2026-12-25，沒有 issue、留言或已知的獨立重現。**External feedback: none.** No issues, comments or known independent reproductions as of 2026-12-25.

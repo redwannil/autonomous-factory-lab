@@ -1,0 +1,29 @@
+site,scenario,alone_pct,alone_margin,within_all_pct,within_margin,difference,difference_margin,grows
+ample,aging batteries,0.198,0.018,0.241,0.217,0.043,0.219,unclear
+ample,bad sensors,0.14,0.021,0.524,0.228,0.384,0.227,yes
+ample,job conflicts,0.991,0.02,0.819,0.28,-0.172,0.283,unclear
+ample,lost links,0.0,0.0,0.03,0.199,0.03,0.199,unclear
+ample,lost areas,0.0,0.0,0.033,0.047,0.033,0.047,unclear
+ample,server cut,1.331,0.094,0.982,0.129,-0.349,0.112,no
+ample,broken chargers,0.026,0.016,0.127,0.163,0.101,0.165,unclear
+ample,power cut,1.154,0.07,0.927,0.196,-0.228,0.171,no
+ample,few staff at night,2.679,0.42,3.909,0.632,1.229,0.611,yes
+ample,missing parts,0.138,0.017,0.126,0.241,-0.013,0.235,unclear
+ample,old robots,0.08,0.024,0.726,0.251,0.646,0.249,yes
+ample,area hazards,1.08,0.333,2.238,0.828,1.159,0.559,yes
+ample,update,0.318,0.014,0.278,0.228,-0.04,0.229,unclear
+ample,all,9.435,0.87,9.435,0.87,0.0,0.0,
+tight,aging batteries,0.099,0.174,0.481,0.357,0.382,0.434,unclear
+tight,bad sensors,0.627,0.182,1.196,0.409,0.569,0.42,yes
+tight,job conflicts,0.759,0.233,0.849,0.397,0.09,0.458,unclear
+tight,lost links,0.0,0.0,0.032,0.316,0.032,0.316,unclear
+tight,lost areas,0.0,0.0,-0.062,0.118,-0.062,0.118,unclear
+tight,server cut,1.117,0.185,0.609,0.299,-0.508,0.29,no
+tight,broken chargers,1.515,0.258,0.426,0.355,-1.089,0.47,no
+tight,power cut,1.47,0.138,0.468,0.38,-1.002,0.419,no
+tight,few staff at night,7.793,0.673,7.905,0.753,0.112,0.695,unclear
+tight,missing parts,-0.078,0.159,-0.123,0.395,-0.045,0.455,unclear
+tight,old robots,0.76,0.203,1.383,0.434,0.623,0.422,yes
+tight,area hazards,3.562,1.113,3.656,1.131,0.094,0.468,unclear
+tight,update,0.198,0.192,0.303,0.351,0.105,0.421,unclear
+tight,all,17.088,1.209,17.088,1.209,0.0,0.0,

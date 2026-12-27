@@ -168,6 +168,24 @@ class ReportTest(unittest.TestCase):
         old = rows("w20_shapes", moving="no following, fixed routes")
         self.assertEqual(sorted(round(float(r["per_100_cells"])) for r in old), [8, 15, 15])
 
+    def test_measured_faults(self):
+        def wait(failures, staff):
+            return one("w22_staff", "median_mean_wait_min", failures=failures, staff=staff)
+        real = "+ 2 min to get there"
+        self.says(f"中位數變成 {wait(real, '12'):.1f} 分鐘；16 人才降到 {wait(real, '16'):.1f}")
+        self.assertEqual([r["result"] for r in rows("w22_claims")], ["yes"] * 5)
+        for staff in ("10", "12"):               # the first row is W1
+            self.assertAlmostEqual(wait("W1: every repair 10 min", staff), one(
+                "summary", "median", staff=staff, recovery_pct="0", recovery_min="0",
+                metric="mean_wait_min"), delta=.006)
+        for r in rows("w22_models", model="W16"):
+            self.assertEqual(float(r["alone_pct"]),
+                             one("w16_together", "alone_pct", site="ample", scenario=r["scenario"]))
+        night = {"site": "ample", "scenario": "few staff at night"}
+        self.says(f"降到 {one('w22_scenarios', 'alone_pct', site='ample', scenario='all'):.1f}%，夜班減員由 "
+                  f"{one('w22_scenarios', 'alone_pct', **night):.1f}% 變 "
+                  f"{one('w22_scenarios', 'within_all_pct', **night):.1f}%")
+
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),
                                 ("windowed A*", "on_site", 3)):

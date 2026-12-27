@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="充到 80% 就走，充電樁可以少很多 · Leave at 80% and need fewer chargers">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">充到 80% 就走，充電樁可以少很多 · Leave at 80% and need fewer chargers</text>
+<text x="20" y="52">平均等候的中位數，開班電量隨機 · Median of the mean wait, mixed start</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="324"/><text x="90.0" y="342" text-anchor="middle">0</text>
+<line class="grid" x1="186.9" x2="186.9" y1="90" y2="324"/><text x="186.9" y="342" text-anchor="middle">30</text>
+<line class="grid" x1="283.8" x2="283.8" y1="90" y2="324"/><text x="283.8" y="342" text-anchor="middle">60</text>
+<line class="grid" x1="380.8" x2="380.8" y1="90" y2="324"/><text x="380.8" y="342" text-anchor="middle">90</text>
+<line class="grid" x1="477.7" x2="477.7" y1="90" y2="324"/><text x="477.7" y="342" text-anchor="middle">120</text>
+<line class="grid" x1="574.6" x2="574.6" y1="90" y2="324"/><text x="574.6" y="342" text-anchor="middle">150</text>
+<line class="grid" x1="671.5" x2="671.5" y1="90" y2="324"/><text x="671.5" y="342" text-anchor="middle">180</text>
+<text class="v" x="74" y="129" text-anchor="end">150 座</text>
+<text class="v" x="74" y="185" text-anchor="end">180 座</text>
+<text class="v" x="74" y="241" text-anchor="end">210 座</text>
+<text class="v" x="74" y="297" text-anchor="end">240 座</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">充到 to 100%</text>
+<circle class="b" cx="191" cy="72" r="5"/><text x="202" y="76">充到 to 80%</text>
+<circle class="c" cx="356" cy="72" r="5"/><text x="367" y="76">充到 to 60%</text>
+<circle class="a" cx="652.2" cy="105.0" r="4.5"><title>充到 to 100%: 174.0</title></circle><text class="v" x="661.2" y="109.0" style="font-size:11px">174.0</text>
+<circle class="b" cx="285.1" cy="119.7" r="4.5"><title>充到 to 80%: 60.4</title></circle><text class="v" x="294.1" y="123.7" style="font-size:11px">60.4</text>
+<circle class="c" cx="246.7" cy="134.3" r="4.5"><title>充到 to 60%: 48.5</title></circle><text class="v" x="255.7" y="138.3" style="font-size:11px">48.5</text>
+<circle class="a" cx="377.5" cy="161.0" r="4.5"><title>充到 to 100%: 89.0</title></circle><text class="v" x="386.5" y="165.0" style="font-size:11px">89.0</text>
+<circle class="b" cx="115.2" cy="175.7" r="4.5"><title>充到 to 80%: 7.8</title></circle><text class="v" x="124.2" y="179.7" style="font-size:11px">7.8</text>
+<circle class="c" cx="129.7" cy="190.3" r="4.5"><title>充到 to 60%: 12.3</title></circle><text class="v" x="138.7" y="194.3" style="font-size:11px">12.3</text>
+<circle class="a" cx="173.7" cy="217.0" r="4.5"><title>充到 to 100%: 25.9</title></circle><text class="v" x="182.7" y="221.0" style="font-size:11px">25.9</text>
+<circle class="b" cx="91.6" cy="231.7" r="4.5"><title>充到 to 80%: 0.5</title></circle><text class="v" x="100.6" y="235.7" style="font-size:11px">0.5</text>
+<circle class="c" cx="93.2" cy="246.3" r="4.5"><title>充到 to 60%: 1.0</title></circle><text class="v" x="102.2" y="250.3" style="font-size:11px">1.0</text>
+<circle class="a" cx="117.8" cy="273.0" r="4.5"><title>充到 to 100%: 8.6</title></circle><text class="v" x="126.8" y="277.0" style="font-size:11px">8.6</text>
+<circle class="b" cx="90.0" cy="287.7" r="4.5"><title>充到 to 80%: 0.0</title></circle><text class="v" x="99.0" y="291.7" style="font-size:11px">0.0</text>
+<circle class="c" cx="90.3" cy="302.3" r="4.5"><title>充到 to 60%: 0.1</title></circle><text class="v" x="99.3" y="306.3" style="font-size:11px">0.1</text>
+<text x="405.0" y="366" text-anchor="middle">分鐘 · Minutes</text></svg>

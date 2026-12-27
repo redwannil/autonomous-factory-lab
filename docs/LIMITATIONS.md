@@ -1,8 +1,8 @@
 # 限制總表 · Limitations in one place
 
-彙整 W1–W21 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
+彙整 W1–W22 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
 
-Collected from the W1–W21 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
+Collected from the W1–W22 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
 
 ## 可能太樂觀 · Likely too optimistic
 真實情況可能比報告更差。Reality is likely to be worse than reported.
@@ -26,7 +26,7 @@ Collected from the W1–W21 findings. **Directions are reasoning, not measuremen
 
 | 假設 Assumption | 週 Weeks | 為什麼 Why |
 |---|---|---|
-| 故障率 0.1%、斷線 60 分鐘 0.1% failures, 60-minute outages | W1–W19 | 小停頓的頻率相近，但斷線短得多、維修長短不一、故障會集中，見[全文筆記](references/fulltext-reliability.md) · Small stops are about as frequent, but links are lost for shorter, repairs vary and failures cluster |
+| 故障率 0.1%、斷線 60 分鐘 0.1% failures, 60-minute outages | W1–W19 | 小停頓的頻率相近，但斷線短得多、維修長短不一、故障會集中，見[全文筆記](references/fulltext-reliability.md)；**W1、W2、W16 已在 W22 重測 W1, W2 and W16 repeated in W22** · Small stops are about as frequent, but links are lost for shorter, repairs vary and failures cluster |
 | 機器人不會繞開堵住的地方 Robots never plan around a blockage | W9–W13 | **已測（W14）**：避開塞車後，「1 人先清路勝過 2 人原地」變成打平；換成雙向道則仍較好（W19）· **Tested in W14**: one person clearing first then only ties with two on site; on two-way roads it still wins (W19) |
 | 路線規劃很簡單 Path planning is simple | W14 | 更好的規劃可能再改變結論 · Better planning may change the result again |
 | 沒有事先避免互卡的規則 Nothing prevents deadlocks in advance | W9–W12 | 真實系統通常會避免 · Real systems usually do |
