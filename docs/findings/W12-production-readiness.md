@@ -1,5 +1,7 @@
 # 加機器人還划算嗎？· Is another robot still worth it?
 
+> **更正 Correction（2026-12-27）：** 第二版模型的結果：先移開仍較好，但好處小很多，修 2 分鐘以內則差不多。本頁假設移開只要 1 分鐘且一定成功，也會照樣派車去故障點，所以高估了差距。見 [W21](W21-move-or-repair.md)。A second model finds that moving first is still better, but by much less, and about equal for repairs of up to 2 minutes. This page assumes quick, certain moves and still sends robots to failed cells, which overstates the gap.
+
 把前面各週的限制放進同一個場地：W9 的塞車與派工、W1 的故障與維運、W2 的充電、W11 的發現時間。每種情境 30 班（種子 0–29），數字為平均。所有輸入皆為假設，不含價格。
 
 Earlier limits on one floor: W9's traffic and dispatch, W1's failures and staff, W2's charging, W11's time to notice. 30 shifts per scenario (seeds 0–29); figures are means. Every input is an assumption, and there are no prices.

@@ -76,8 +76,12 @@ def resolve(wants, owner, rank, position):
     return moving
 
 
-def pibt(target, position, owner, rank, closed, size=SIZE):
-    """{robot: next cell} for the robots that travel; standing robots keep their cells."""
+def pibt(target, position, owner, rank, closed, size=SIZE, barred=None, draw=None):
+    """{robot: next cell} for the robots that travel; standing robots keep their cells.
+
+    barred(robot, cell): True where the robot may not go this tick. draw: a random.Random that
+    decides between equal cells, as in the paper, instead of the lowest number.
+    """
     out = roads(size)
     taken = {cell for cell, r in owner.items() if r not in target}
     chosen = {}
@@ -85,12 +89,15 @@ def pibt(target, position, owner, rank, closed, size=SIZE):
     def choose(r):
         away, here = distances(target[r], closed, size), position[r]
         # Nearest to the goal first; of equals, an empty cell; of these, the lowest number.
-        for cell in sorted((*out[here], here), key=lambda c: (away[c], c in owner and c != here, c)):
-            if cell in taken:
+        for cell in sorted((*out[here], here), key=lambda c: (away[c], c in owner and c != here,
+                                                               draw.random() if draw else c)):
+            if cell in taken or barred and cell != here and barred(r, cell):
                 continue
+            other = owner.get(cell)
+            if other != r and chosen.get(other) == here:
+                continue                         # two robots may not change places
             taken.add(cell)
             chosen[r] = cell
-            other = owner.get(cell)
             if other is not None and other != r and other not in chosen and other in target:
                 if not choose(other):
                     continue                     # it stays, and so holds the cell

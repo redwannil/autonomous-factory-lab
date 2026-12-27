@@ -39,6 +39,8 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W16 | [16 種情境 Sixteen scenarios](docs/findings/W16-scenarios.md) | `python3 -m experiments.w16_scenarios` |
 | W17 | [不中斷生產的更新 Updating without interruption](docs/findings/W17-update-strategies.md) | `python3 -m experiments.w17_strategies` |
 | W19 | [雙向道 Two-way roads](docs/findings/W19-two-way.md) | `python3 -m experiments.w19_two_way` |
+| W20 | [現有的規劃方法 Established planners](docs/findings/W20-planners.md) | `python3 -m experiments.w20_planners` |
+| W21 | [先移開還是原地修，第二版 Move or repair, second model](docs/findings/W21-move-or-repair.md) | `python3 -m experiments.w21_move_or_repair` |
 
 ## 重跑並比對 · Reproduce and compare
 

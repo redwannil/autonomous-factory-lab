@@ -11,6 +11,7 @@ never meet head on, and every ring of blocked robots has at least four cells and
 from functools import lru_cache
 
 TWO_WAY = "two_way"
+BAYS = "two_way_bays"
 SIDE, PITCH = 20, 6                              # a road every 6 cells: 2 lanes, 4 of storage
 
 
@@ -38,6 +39,34 @@ def lanes():
             ahead.append((y, x + (-1 if column else 1)))
         out.append(tuple(index[p] for p in ahead if p in index))
     return out
+
+
+@lru_cache(maxsize=None)
+def bays():
+    """{lane cell between crossings: (row, column) of the stop beside it, on the storage side}."""
+    out, used = {}, set()
+    for i, (y, x) in enumerate(places()):
+        row, column = y % PITCH, x % PITCH
+        if row < 2 <= column:
+            place = y + (1 if row else -1), x
+        elif column < 2 <= row:
+            place = y, x + (1 if column else -1)
+        else:
+            continue
+        if place not in used and 0 <= min(place) and max(place) < SIDE:
+            out[i] = place                       # the corner of a block serves one road only
+            used.add(place)
+    return out
+
+
+@lru_cache(maxsize=None)
+def lanes_with_bays():
+    """lanes(), then one more cell per bay. A robot leaves a bay into the next cell of its lane."""
+    out = [list(cells) for cells in lanes()]
+    for i in bays():
+        out[i].append(len(out))
+        out.append([lanes()[i][0]])
+    return [tuple(cells) for cells in out]
 
 
 def gates():

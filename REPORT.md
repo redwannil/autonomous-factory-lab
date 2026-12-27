@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W19。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W21。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W19. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W21. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -35,6 +35,7 @@ Simulation answers to questions about running a robot factory, W1 to W19. Every 
 - 60 台機器人原地修理時，機器人只有約 0.7% 的時間故障或維修，產量卻少了約 25%，因為故障車擋住道路。機器人會避開故障車和塞車時，仍少約 7%。With on-site repair, 60 robots are out of work about 0.7% of the time, yet output falls about 25%, because failed robots block the road; about 7% if robots avoid failures and queues. ([W12](docs/findings/W12-production-readiness.md), [W14](docs/findings/W14-detour.md))
 - **人數相同時，先把故障車移開都比原地修理好：** 兩種場地、三種走法、三種台數，在測過的 36 種比較中全部成立。這部分來自假設：移開只要 1 分鐘、一定成功，之後不再影響交通。**With equal staff, moving a failed robot off the road first always beat repairing it on site**: all 36 comparisons over two floors, three routes and three fleet sizes. Part of this follows from the assumption that a move takes 1 minute, always works and no longer affects traffic. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
 - **先清路大約抵得上第二個人，或更好。** 1 人先移開，和 2 人原地修理相比：多數情況較好，在單行道且機器人會避塞車時分不出高下。只比過 1 人對 2 人。**Clearing the road first is worth about a second person, or more.** One person moving first does better than two on site in most cases; on the one-way floor with robots that avoid queues no difference was found. Only one against two was compared. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
+- **第二版模型更正了大小：** 人有禁區、拖車占路、機器人會讓路。修 5 分鐘以上，拖走仍較好，但修 10 分鐘時只多約 1.5%；修 2 分鐘以內差不多。**不派車去封閉的點更重要，多約 13%。** **A second model corrects the size**: people close the road round them, towing uses the road and robots yield. Towing is still better from 5 minutes of repair, but by only about 1.5% at 10 minutes, and about equal up to 2. **Not sending robots to closed stops matters more: about 13%.** ([W21](docs/findings/W21-move-or-repair.md))
 
 ### 4. 測試通過不等於安全 · Passing tests is not safety
 - 「有問題才擋」的測試只跑 1,000 次，失敗率加倍的版本有 95% 會過關。A 1,000-test check that blocks only on evidence of harm passes 95% of versions that fail twice as often. ([W7](docs/findings/W07-release-testing.md))
@@ -46,6 +47,7 @@ Simulation answers to questions about running a robot factory, W1 to W19. Every 
 - 任務不斷時，沒有解開互卡的方法，30 台以上每一班都會鎖死。On a busy floor with no way to undo deadlocks, every shift with 30 or more robots locks up. ([W9](docs/findings/W09-multi-robot.md))
 - 兩家廠牌共 40 台：只共享任務，完成約 37%；只共享交通資訊，全部完成。但 20 台以下，共享任務比較有用。Two vendors with 40 robots complete about 37% when sharing only jobs and everything when sharing only traffic. Up to 20 robots, sharing jobs helps more. ([W10](docs/findings/W10-interoperability.md))
 - 機器人必須等前一格空了才能進時，兩種場地都有台數上限，之後越加越少。允許緊跟前車時，高峰會延後很多。Where a robot must wait until the next cell is empty, both floors have a largest useful fleet, after which output falls. If robots may follow each other the peak comes much later. ([W12](docs/findings/W12-production-readiness.md), [W19](docs/findings/W19-two-way.md))
+- 換成兩種已發表的規劃方法，到每 100 格約 50 台都沒看到高峰；不可緊跟時，高峰在 8–15 台。With two published planners no peak appears up to about 50 robots per 100 cells; without following it lies at 8–15. ([W20](docs/findings/W20-planners.md))
 
 ### 6. 看餘裕，不要只看單一問題 · Look at spare capacity, not single problems
 - 12 人的 1,000 台工廠，13 種問題單獨發生都只少不到 4% 的產量，一起發生卻少約 19%。On a 1,000-robot site with 12 people, 13 problems cost under 4% each alone and about 19% together. ([W16](docs/findings/W16-scenarios.md))
@@ -67,6 +69,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 ## 哪些被推翻或收斂？· What was overturned or narrowed?
 
 - **「先清路勝過多一個人」**：機器人在單行道上會避塞車時，只是打平（W14）；換成雙向道又較好（W19）。**"Clearing first beats an extra person"** is only a tie on the one-way floor when robots avoid queues, and holds again on two-way roads.
+- **舊模型高估了先移開的好處**（W21）。它假設移開很快、一定成功，並照樣派車去故障點。**The older models overstated the gain from moving first**: moves were quick and certain, and robots were still sent to failed cells.
 - **獨立審核**找到 1 個重大、7 個主要、16 個次要問題，並已更正主要的部分：W16「問題會互相放大」要加上條件；W17 的判定從「是」改為「不確定」，並重跑實驗。**An independent review** found 1 critical, 7 major and 16 minor problems. W16's "problems grow together" got its condition, and W17 was rerun and its verdicts went from "yes" to "unclear". 細節見 [PROGRESS.md](PROGRESS.md)。
 
 審核和實驗都由 AI 協助完成，不等於外部同儕審查。Both the experiments and the review were done with AI help; this is not outside peer review.
@@ -94,14 +97,14 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 | 兩家廠牌要共享什麼？ What should two vendors share? | [W10](docs/findings/W10-interoperability.md) |
 | 多久回報一次？ How often to report? | [W11](docs/findings/W11-observability.md) |
 | 接下來該加什麼？ What to add next? | [W12](docs/findings/W12-production-readiness.md) |
-| 故障車先修還是先移？ Repair a failed robot or move it first? | [W14](docs/findings/W14-detour.md)、[W19](docs/findings/W19-two-way.md) |
+| 故障車先修還是先移？ Repair a failed robot or move it first? | [W21](docs/findings/W21-move-or-repair.md)，舊版 older: [W14](docs/findings/W14-detour.md)、[W19](docs/findings/W19-two-way.md) |
 | 哪些問題合在一起會更糟？ Which problems get worse together? | [W16](docs/findings/W16-scenarios.md) |
 
 ## 限制與外部回饋 · Limitations and feedback
 
 - **1,000 台的模型沒有地圖，** 故障車不會擋路；有地圖的模型最多約 80 到 120 台。兩者還沒有接在一起，所以更新出錯的代價可能被低估。**The 1,000-robot model has no map**, so failed robots block nobody; the models with a map hold about 80 to 120. They are not joined yet, so the cost of a bad update may be understated.
 - **故障的樣子和實測不同。** 我們每 17 小時一次、每次修 10 分鐘。實測的小停頓約 22 小時一次，和我們接近，但硬體故障少得多、修得久，還會集中發生；斷線也短得多。這些還沒重測，可能改變 W16、W17 的排名和先清路的好處。見[全文筆記](docs/references/fulltext-reliability.md)。**Our failures do not look like measured ones.** Ours come every 17 hours and always take 10 minutes. Measured small stops, about one per 22 hours, are close to that, but hardware failures are far rarer, take longer and come in clusters, and links are lost for far shorter times. None of this has been rerun, and it may change the rankings in W16 and W17 and the gain from clearing first.
-- **路線規劃很簡單，** 還沒有和現有的多機路徑規劃方法比較。**Path planning is simple** and was not compared with established multi-robot planners.
+- **路線規劃：** W9 到 W19 用簡單走法；W20、W21 用兩種已發表的方法，還沒和最新的方法比較。**Path planning**: W9 to W19 use simple rules, W20 and W21 two published planners; the newest methods were not compared.
 - 全部限制依「可能太樂觀、太悲觀、方向不明」整理在 [LIMITATIONS.md](docs/LIMITATIONS.md)。All limitations are sorted there by likely direction.
 - **外部回饋：尚無。** 截至 2026-12-25，沒有 issue、留言或已知的獨立重現。**External feedback: none.** No issues, comments or known independent reproductions as of 2026-12-25.
 - 最想知道的事：在你的場地，移開一台故障車要多久？哪個假設明顯不對？Most wanted: how long does it take to move a failed robot at your site, and which assumption is clearly wrong?

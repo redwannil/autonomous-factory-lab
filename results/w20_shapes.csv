@@ -1,0 +1,10 @@
+floor,moving,best_size,per_100_cells,largest_tried,largest_per_100,best_jobs_per_hour,largest_minus_best,margin,shape
+"one-way, stops on the road",PIBT,190,47.5,190,47.5,8216.0,0.0,0.0,still rising
+"one-way, stops on the road",windowed A*,190,47.5,190,47.5,8326.9,0.0,0.0,still rising
+"one-way, stops on the road","no following, fixed routes",60,15.0,190,47.5,3209.1,-2563.7,42.3,falls
+"two-way, stops on the road",PIBT,127,49.6,127,49.6,4319.0,0.0,0.0,still rising
+"two-way, stops on the road",windowed A*,127,49.6,127,49.6,4306.5,0.0,0.0,still rising
+"two-way, stops on the road","no following, fixed routes",38,14.8,127,49.6,1812.8,-1123.4,22.3,falls
+"two-way, stops beside the road",PIBT,180,49.5,180,49.5,6074.8,0.0,0.0,still rising
+"two-way, stops beside the road",windowed A*,180,49.5,180,49.5,6252.5,0.0,0.0,still rising
+"two-way, stops beside the road","no following, fixed routes",30,8.2,180,49.5,1647.2,-1141.9,11.5,falls

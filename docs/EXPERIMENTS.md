@@ -267,3 +267,9 @@ Hand checks: (7, 7) to (7, 10) takes 3 moves; with (7, 9) failed it takes 19, ro
 
 # E69 — What a failure costs on two-way roads
 Two staff on site against no failures, same fleets. Output lost must be at least 5 times the share of time that robots are failed, waiting or in repair. Rules for E67–E69 are at the top of `experiments/w19_two_way.py`. Regenerate with `python3 -m experiments.w19_two_way`, about 8 minutes on four free cores.
+
+# E70 — Planners and fleet size
+Check: factory/benchmark.py runs our PIBT on random-32-32-10 (922 cells), 100 runs of 1,000 ticks for 100 to 400 robots, ties broken at random as in the paper. The map was read off Fig. 3 and the values off Fig. 4 of arXiv 2505.12623. Fleet size: three floors, PIBT, windowed A* and W9's rule, no failures, seeds 0–9, 7,200 ticks with 900 of warm-up. "Falls": the largest fleet is clearly below the best; "still rising": the largest is the best. Trials used seeds 1000–1005. Regenerate with `python3 -m experiments.w20_planners`.
+
+# E71 — Move or repair, second model
+factory/incident.py. Base: two-way floor with 108 side stops, 100 robots, 2 staff, PIBT, a failure per 50 operating hours, lognormal repairs with mean 10 minutes and equal standard deviation, closed zone of 1 cell, 2 minutes' walk, 1 minute to get hold, towed at half speed. Repairs of 1, 2, 5, 10, 20 and 40 minutes by zones of 0, 1 and 3 cells and the whole floor; then 20 single changes. Seeds 0–29, compared seed by seed with the same floor without failures. Claims A–D are at the top of `experiments/w21_move_or_repair.py`; they were written after trials on seeds 1000–1005. Regenerate with `python3 -m experiments.w21_move_or_repair`.
