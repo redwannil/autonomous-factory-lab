@@ -5,7 +5,7 @@ minute. With every limit off this is W1 without an update, W5 and W6 with one.
 """
 from collections import deque
 from heapq import heapreplace
-from math import ceil, log
+from math import ceil, exp, log
 from random import Random
 from typing import NamedTuple
 
@@ -75,6 +75,24 @@ MORE = {"server_cuts": 1, "chargers_out": .05, "power_cut": 60, "night_staff": .
 BUGS = {"variant": .1, "late": 5.}
 
 
+class Faults(NamedTuple):
+    """Failures closer to published measurements (docs/references/fulltext-reliability.md).
+
+    Without it every repair takes REPAIR minutes and failures are independent. The failure rate
+    counts all failures, those that come in clusters included.
+    """
+    hardware: float = 1 / 11    # share of failures: one per 200 h against one small stop per 20 h
+    small: float = 5.           # mean minutes to clear a small stop
+    long: float = 60.           # mean minutes of a hardware repair
+    varied: bool = True         # lognormal with standard deviation equal to the mean, or fixed
+    cluster: float = 2.         # robots of one area that fail together, on average
+    respond: int = 2            # minutes until a person reaches the robot
+    gap: int = 2                # minutes that robots and areas are without connection
+
+
+REAL_RATE = 1 / 1200 + 1 / 12000    # failures per minute of work with the default Faults
+
+
 class SiteRun(NamedTuple):
     attempts: int
     failures: int
@@ -125,11 +143,12 @@ def at_night(t):
 def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1", *,
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
                   buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None,
-                  trace=None, newcomers=False):
+                  trace=None, newcomers=False, faults=None):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
 
     nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
     trace: a list that receives the number of robots on the new version at the end of each hour.
+    faults: a Faults to replace W1's failures. Only hardware repairs can then lack a part.
     newcomers: U4 passes over robots that were on a charger before their batch opened.
     """
     checks = strategy in ("U2", "U4", "U5", *SIDE_BY_SIDE)
@@ -147,6 +166,9 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             or strategy in AT_CHARGE and not limits.charging
             or any(a >= b for a, b in zip([0, *batches], batches))):
         raise ValueError("Check strategy, design, limits, batches, fleet, staff and duration")
+    if faults and (not 0 <= faults.hardware <= 1 or min(faults.small, faults.long) <= 0
+                   or faults.cluster < 1 or faults.respond < 0 or faults.gap < 1):
+        raise ValueError("Check faults")
     draw = Random(seed).random
     # Separate streams, so that switching one limit never changes the draws of another.
     fault = Random(f"fault-{seed}").random
@@ -156,6 +178,10 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     bad = Random(f"sensor-{seed}").sample(range(robots), round(robots * limits.sensors))
     nervous, blind = sorted(bad[::2]), set(bad[1::2])
     rates = (failure, new_failure, min(1, failure * BLIND), min(1, new_failure * BLIND))
+    lead = 1 / faults.cluster if faults else 1   # share of failures that are the first of a cluster
+    rates = tuple(rate * lead for rate in rates)
+    kinds, crowd = Random(f"kind-{seed}"), Random(f"cluster-{seed}")
+    gap, length_of = faults.gap if faults else OUTAGE, {}
 
     active = [[], [], [], []]            # robots attempting this minute, by kind: see kind()
     version = [0] * robots               # what the robot runs
@@ -192,15 +218,15 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     dark_from, dark_until = [0] * robots, [0] * robots
     lost, strand, contact = {}, {}, {}
     for r in range(robots) if limits.offline else ():
-        for t in outages(Random(f"link-{seed}-{r}"), limits.offline, minutes):
-            lost.setdefault(t, []).append(r)
+        for t in outages(Random(f"link-{seed}-{r}"), limits.offline, minutes, gap):
+            lost.setdefault(t, []).append((r, gap))
     for a in range(AREAS) if limits.area_offline else ():
-        for t in outages(Random(f"area-{seed}-{a}"), limits.area_offline, minutes):
-            lost.setdefault(t, []).extend(range(a, robots, AREAS))
+        for t in outages(Random(f"area-{seed}-{a}"), limits.area_offline, minutes, gap):
+            lost.setdefault(t, []).extend((r, gap) for r in range(a, robots, AREAS))
 
     cuts = Random(f"server-{seed}")
     for _ in range(limits.server_cuts):
-        lost.setdefault(cuts.randint(1, minutes), []).extend(range(robots))
+        lost.setdefault(cuts.randint(1, minutes), []).extend((r, OUTAGE) for r in range(robots))
 
     # Failures beyond the usual rate come from their own stream, for these robots only.
     ages = Random(f"age-{seed}")
@@ -228,7 +254,25 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 rate += new_failure * (BUG - 1)
             if limits.late > 1 and t - installed[robot] > LATE:
                 rate += new_failure * (limits.late - 1)
-        return rate
+        return rate * lead
+
+    def repair(robot, t, again=False):
+        """A person mends the robot, unless a part is missing."""
+        if not faults:
+            if not again and limits.parts and part() < limits.parts:
+                go_down(robot, "part", "waiting_for_part", t, t + PART)
+            else:
+                call_human(robot, "repair", t, REPAIR)
+            return
+        if not again:
+            hard = kinds.random() < faults.hardware
+            mean = faults.long if hard else faults.small
+            took = mean * exp(kinds.gauss(0, log(2) ** .5) - log(2) / 2) if faults.varied else mean
+            length_of[robot] = faults.respond + max(1, round(took))
+            if hard and limits.parts and part() < limits.parts:
+                go_down(robot, "part", "waiting_for_part", t, t + PART)
+                return
+        call_human(robot, "repair", t, length_of[robot])
 
     away = round(staff * limits.night_staff)     # the first so many of the crew work days only
 
@@ -493,20 +537,31 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                         count = tally(k, t)
                         if count is not None:
                             count[1] += heard(k, t, [robot])
+        if lead < 1 and failed:                 # others of the same area fail with them
+            hit = {robot for _, robot in failed}
+            for place, robot in sorted(failed):
+                others = int(log(1 - crowd.random()) / log(1 - lead))
+                near = [(k, r) for k, group in enumerate(active) for r in group
+                        if r % AREAS == robot % AREAS and r not in hit] if others else ()
+                for k, other in crowd.sample(near, min(others, len(near))) if near else ():
+                    hit.add(other)
+                    failed.append((place, other))
+                    good -= 1
+                    changed = True
+                    count = tally(k, t)
+                    if count is not None:
+                        count[1] += heard(k, t, [other])
         if resting:
             active, changed = everyone, True
         hourly[(t - 1) // 60] += good
         for _, robot in sorted(failed):
             failures += 1
-            if limits.parts and part() < limits.parts:
-                go_down(robot, "part", "waiting_for_part", t, t + PART)
-            else:
-                call_human(robot, "repair", t, REPAIR)
+            repair(robot, t)
 
         for robot in done.pop(t, ()):
             reason = job[robot]
             if reason == "part":
-                call_human(robot, "repair", t, REPAIR)
+                repair(robot, t, again=True)
                 continue
             if reason == "charge":
                 if not finish_charge(robot, t):
@@ -531,12 +586,12 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 switch(robot, 0)
             release(robot, t)
 
-        for robot in lost.pop(t, ()):
+        for robot, length in lost.pop(t, ()):
             if dark_until[robot] < t:
                 dark_from[robot] = t
-            dark_until[robot] = t + OUTAGE
+            dark_until[robot] = max(dark_until[robot], t + length)
             strand.setdefault(t + buffer, []).append(robot)
-            contact.setdefault(t + OUTAGE, []).append(robot)
+            contact.setdefault(t + length, []).append(robot)
         for robot in contact.pop(t, ()):
             if dark_until[robot] == t:
                 if want[robot] != target[robot]:
