@@ -4,7 +4,7 @@ from functools import lru_cache
 from random import Random
 from typing import NamedTuple
 
-from factory.twoway import TWO_WAY, lanes
+from factory.twoway import BAYS, TWO_WAY, lanes, lanes_with_bays
 
 SIZE = 20
 HANDLE = 5            # ticks to pick up, and again to drop off (10 s)
@@ -35,6 +35,11 @@ def roads(size=SIZE):
     """
     if size == TWO_WAY:
         return lanes()
+    if size == BAYS:
+        return lanes_with_bays()
+    if size == "random-32-32-10":
+        from factory.benchmark import grid       # it needs the planners, and they need this file
+        return grid()
     if size < 2 or size % 2:
         raise ValueError("Size must be even")    # odd grids leave a corner without an exit
     out = []
