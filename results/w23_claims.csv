@@ -1,0 +1,6 @@
+claim,result,detail
+A,yes,U5 2.7 to 20.0%; U7 2.3 to 57.0%; U9 0.7 to 1.0%
+B,yes,73.9 to 83.5%
+C,yes,1.98 +-0.47
+D,no,-1.26 +-2.11 less; 20.76 +-1.62 lost
+E,yes,"U3: no; U5: no; U5, old rate: no; U6: no; U7: no; U8: no; U9: no"

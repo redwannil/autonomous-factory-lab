@@ -6,6 +6,8 @@ from tempfile import TemporaryDirectory
 
 from reproduce import SCRIPTS, differences, published
 from experiments.w21_move_or_repair import cells, one as shift
+from experiments import w23_update_tests as w23
+from experiments.w23_update_tests import run as update_run
 from experiments.w13_robustness import CHANGES, enough, paired, run, verdict
 
 HERE = Path(__file__).parent.parent
@@ -185,6 +187,19 @@ class ReportTest(unittest.TestCase):
         self.says(f"降到 {one('w22_scenarios', 'alone_pct', site='ample', scenario='all'):.1f}%，夜班減員由 "
                   f"{one('w22_scenarios', 'alone_pct', **night):.1f}% 變 "
                   f"{one('w22_scenarios', 'within_all_pct', **night):.1f}%")
+
+    def test_update_checks(self):
+        def stopped(cluster, strategy):
+            return one("w23_clusters", "stopped_pct", cluster=cluster, strategy=strategy)
+        self.says(f"會誤停 {stopped('2', 'U7'):.0f}% 的好版本，每群 5 台時 {stopped('5', 'U7'):.0f}%")
+        self.assertLessEqual(max(stopped(c, "U9") for c in "125"), 1)
+        few, many = (one("w23_held", "lost_pct", held=h, version="late bug") for h in ("30", "400"))
+        self.says(f"只留 30 台舊版少 {few:.1f}%，留 400 台少 {many:.1f}%")
+        self.assertEqual([r["result"] for r in rows("w23_claims")], ["yes", "yes", "yes", "no", "yes"])
+        name = "U9"
+        found, = rows("w23_shifts", site="normal", strategy=name, version="twice", seed="2001")
+        got = update_run((w23.NORMAL, *w23.STRATEGIES[name], w23.BUGS["twice"], 2., 2001))
+        self.assertEqual([str(v) for v in got[:4]], list(found.values())[4:8])
 
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),

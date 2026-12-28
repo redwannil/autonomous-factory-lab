@@ -18,6 +18,8 @@ Quotes are exact; pages are PDF pages of the version downloaded. "Own calculatio
 | 7 | 新舊版互不影響 No spill-over | 共用資源會讓比較失真：Li 等 2026，p.1；Holtz 等 2020。Shared resources distort comparisons | 模型中每件工作的失敗機率和別的機器人無關。In our model each job's failure chance ignores other robots | **W17** 的排名在模型內不受威脅；對真實工廠是未測的假設。W17's ranking is safe inside the model; for a real plant it is untested | 加一組敏感度測試：排隊或塞車時，新舊版失敗率一起上升。Add a sensitivity run in which queues raise failures for both versions |
 | 8 | W8 的配對修正 W8's paired correction | 只有模擬和實測相關時才省測試：SureSim 2025，p.10；Sim2Val 2025，p.8。Saves tests only if simulation and field correlate | 罕見、各自獨立的失敗，相關約為 0。Rare independent failures, correlation about 0 | **W8**：照計畫做不會有好處。The planned step would bring nothing | 先量相關係數；低於約 0.5 就不要做。Measure the correlation first; skip it when low |
 
+> **2026-12-28：已在 [W23](../findings/W23-update-tests.md) 測試。** 第 2 項的「留 50 台」加上 1% 安裝失敗就達不到 95%，改留 30 台。2.1 的簡化計算太樂觀。Tested in W23. Holding back 50 misses the 95% once 1% of installs fail, so 30 were held; the simple calculation in 2.1 was too hopeful.
+
 第 1、2 項會改變 W17 的數字，也可能改變 U6–U8 的排名。第 8 項的 0.5 是本文建議，不是論文門檻。
 Items 1 and 2 change W17's numbers and may change the order of U6 to U8. The 0.5 in item 8 is this note's suggestion, not a published threshold.
 

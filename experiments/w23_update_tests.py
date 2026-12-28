@@ -168,14 +168,12 @@ def main(seeds=SEEDS, few=FEW, write=write_csv, plots=True):
     if not plots:
         return
     false = {(r[0], r[1]): r[3] for r in rows}
-    names = {"U5": "U5 帳面值 fixed rate", "U7": "U7 和更新前比 before", "U8": "U8 留 30 台 30 held",
-             "U9": "U9 新檢定 new test"}
     lane_plot("w23_false_stops.svg", "故障會成群時，有些檢查常誤停好版本 · Clusters cause false stops",
-              "好版本被退掉的班次，300 班 · Runs in which a good version was rolled back",
-              "被誤停 · Stopped by mistake", list(names.values()), "",
+              "好版本被退掉的班次 · Good versions rolled back. U5 帳面值 fixed rate, U7 更新前 before, U8 30 台, U9 新 new",
+              "被誤停 · Stopped by mistake", ("U5", "U7", "U8", "U9"), "",
               [("各自獨立 independent", "a"), ("每群 2 台 clusters of 2", "b"),
                ("每群 5 台 clusters of 5", "c")], 200,
-              lambda label, k: false[CLUSTERS[k], next(n for n, v in names.items() if v == label)],
+              lambda name, k: false[CLUSTERS[k], name],
               [(v, f"{v}%") for v in range(0, 81, 20)], 90)
 
 
