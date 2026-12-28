@@ -90,7 +90,7 @@ W1, W2 and W16 assume independent failures, 10-minute repairs and 60-minute gaps
 - 模型沒有地圖，故障車不擋路。「同一區」只是編號分組。No map, so failed robots block nobody; an "area" is only a group of numbers.
 - 充電曲線只用在第 2 節；第 3 節仍是直線充到 100%。The tapered curve is used only in section 2; section 3 still charges in a straight line to 100%.
 - 人走過去固定 2 分鐘，缺零件只影響硬體維修。The way to a robot is always 2 minutes; only hardware repairs can lack a part.
-- 還沒重測 W17 的更新策略，也沒放進 Dashboard。W17's update strategies were not rerun, and the dashboard still uses the old failures.
+- W17 的更新策略由 [W23](W23-update-tests.md) 重測；Dashboard 仍用舊的故障。W17's update strategies are repeated in W23; the dashboard still uses the old failures.
 
 ## 重現 · Reproduce
 

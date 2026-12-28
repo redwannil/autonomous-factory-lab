@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W22。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W23。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W22. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W23. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -19,6 +19,11 @@ Simulation answers to questions about running a robot factory, W1 to W22. Every 
 | 更新完繼續檢查 Keep checking afterwards | 12 小時後才出現的錯誤只少 0.37%；更新完就停止檢查，少 21–43% A bug that appears after 12 hours costs 0.37%, against 21–43% if checks end with the rollout |
 
 這樣做時，約 96–97% 的班次能在 24 小時內完成，但 300 班還不足以確定高於 95%。([W17](docs/findings/W17-update-strategies.md)) About 96–97% of runs then finish within 24 hours; 300 runs are not enough to be sure that this is above 95%.
+
+**換成較接近實測的故障後，要改兩件事（[W23](docs/findings/W23-update-tests.md)）。** 上表是故障各自獨立時的結果。**With failures closer to measured ones, two things change.** The table above assumes independent failures.
+
+- **「更新完繼續檢查」不能只拿更新前的資料比。** 機器人平均兩台一起壞時，這種檢查會誤停 26% 的好版本，每群 5 台時 57%。改用同時間的舊版機器人和累積檢定，誤停不到 1%。**Later checks must not rely on the time before the update**: with clusters of 2 that stops 26% of good versions, with clusters of 5 57%. Robots kept on the old version and one cumulative test bring it to 1% or less.
+- **要擋住半天後才出現的錯誤，就得讓幾百台晚一點更新。** 只留 30 台舊版少 20.8%，留 400 台少 0.9%；但這樣就無法在 24 小時內更新 95%。**To stop a bug that shows after half a day, a few hundred robots must wait.** Holding back 30 costs 20.8%, 400 costs 0.9%, but then 95% within 24 hours is out of reach.
 
 ## 六個結論 · Six conclusions
 
@@ -74,6 +79,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 - **「先清路勝過多一個人」**：機器人在單行道上會避塞車時，只是打平（W14）；換成雙向道又較好（W19）。**"Clearing first beats an extra person"** is only a tie on the one-way floor when robots avoid queues, and holds again on two-way roads.
 - **舊模型高估了先移開的好處**（W21）。它假設移開很快、一定成功，並照樣派車去故障點。**The older models overstated the gain from moving first**: moves were quick and certain, and robots were still sent to failed cells.
 - **W16 的「老機器人是大問題」不成立了**（W22）：用較接近實測的 1.2 倍時，它只少不到 1%。**"Old robots are a major problem" (W16) no longer holds** at a more realistic 1.2 times.
+- **「更新完和更新前比」不再是好方法**（W23）：W17 裡它最會抓延遲錯誤，但故障成群時，常把好版本退掉。**Comparing with the time before the update is no longer a good method**: in W17 it was the best at late bugs, but when failures cluster it often rolls back good versions.
 - **獨立審核**找到 1 個重大、7 個主要、16 個次要問題，並已更正主要的部分：W16「問題會互相放大」要加上條件；W17 的判定從「是」改為「不確定」，並重跑實驗。**An independent review** found 1 critical, 7 major and 16 minor problems. W16's "problems grow together" got its condition, and W17 was rerun and its verdicts went from "yes" to "unclear". 細節見 [PROGRESS.md](PROGRESS.md)。
 
 審核和實驗都由 AI 協助完成，不等於外部同儕審查。Both the experiments and the review were done with AI help; this is not outside peer review.
@@ -93,7 +99,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 | 要幾座充電樁，怎麼排？ How many chargers, in what order? | [W2](docs/findings/W02-charging.md)、[W22](docs/findings/W22-measured-faults.md) |
 | 產線卡在哪？ Where is the bottleneck? | [W3](docs/findings/W03-bottleneck.md) |
 | 用自己的數字試算 Try my own numbers | [試算器 Calculator](docs/CALCULATOR.md) (W4) |
-| 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md) |
+| 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md)、[W23](docs/findings/W23-update-tests.md) |
 | 更新出錯怎麼救？ How to recover from a bad update? | [W6](docs/findings/W06-recovery.md) |
 | 要測幾次？ How many tests? | [W7](docs/findings/W07-release-testing.md) |
 | 測試環境和現場不同怎麼辦？ What if tests differ from the field? | [W8](docs/findings/W08-simulation-gap.md) |
@@ -107,7 +113,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 ## 限制與外部回饋 · Limitations and feedback
 
 - **1,000 台的模型沒有地圖，** 故障車不會擋路；有地圖的模型最多約 80 到 120 台。兩者還沒有接在一起，所以更新出錯的代價可能被低估。**The 1,000-robot model has no map**, so failed robots block nobody; the models with a map hold about 80 to 120. They are not joined yet, so the cost of a bad update may be understated.
-- **故障資料仍很薄弱。** W22 已用較接近實測的數字重測 W1、W2、W16，但頻率只來自 2 台機器人，群的大小和維修時間仍是假設。W17 的更新策略還沒重測。**Failure data are still thin.** W22 repeats W1, W2 and W16 with values closer to measured ones, but the rates come from 2 robots, and cluster size and repair times are still assumed. W17 has not been repeated.
+- **故障資料仍很薄弱。** W22、W23 已用較接近實測的數字重測 W1、W2、W16、W17，但頻率只來自 2 台機器人，群的大小和維修時間仍是假設。**Failure data are still thin.** W22 and W23 repeat W1, W2, W16 and W17 with values closer to measured ones, but the rates come from 2 robots, and cluster size and repair times are still assumed.
 - **路線規劃：** W9 到 W19 用簡單走法；W20、W21 用兩種已發表的方法，還沒和最新的方法比較。**Path planning**: W9 to W19 use simple rules, W20 and W21 two published planners; the newest methods were not compared.
 - 全部限制依「可能太樂觀、太悲觀、方向不明」整理在 [LIMITATIONS.md](docs/LIMITATIONS.md)。All limitations are sorted there by likely direction.
 - **外部回饋：尚無。** 截至 2026-12-25，沒有 issue、留言或已知的獨立重現。**External feedback: none.** No issues, comments or known independent reproductions as of 2026-12-25.

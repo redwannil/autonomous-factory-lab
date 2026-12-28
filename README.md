@@ -42,6 +42,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W20 | [現有的規劃方法 Established planners](docs/findings/W20-planners.md) | `python3 -m experiments.w20_planners` |
 | W21 | [先移開還是原地修，第二版 Move or repair, second model](docs/findings/W21-move-or-repair.md) | `python3 -m experiments.w21_move_or_repair` |
 | W22 | [較接近實測的故障 Failures closer to measured](docs/findings/W22-measured-faults.md) | `python3 -m experiments.w22_measured_faults` |
+| W23 | [成群故障下的更新檢查 Checking updates when failures cluster](docs/findings/W23-update-tests.md) | `python3 -m experiments.w23_update_tests` |
 
 ## 重跑並比對 · Reproduce and compare
 

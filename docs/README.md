@@ -40,6 +40,7 @@ W1 的結果沒有週次字首，是 `shifts.csv`、`summary.csv` 和 `e02_`–`
 | W20 | [W20-planners](findings/W20-planners.md) | incident, planners, benchmark | w20_planners | `w20_*` |
 | W21 | [W21-move-or-repair](findings/W21-move-or-repair.md) | incident, planners, twoway | w21_move_or_repair | `w21_*` |
 | W22 | [W22-measured-faults](findings/W22-measured-faults.md) | site, charging | w22_measured_faults | `w22_*` |
+| W23 | [W23-update-tests](findings/W23-update-tests.md) | site | w23_update_tests | `w23_*` |
 
 W18 是 [Dashboard](../dashboard/index.html)。W18 is the dashboard. W4 是 [calculator.html](../calculator.html) 和 `cli.py`。W4 is the calculator and `cli.py`.
 

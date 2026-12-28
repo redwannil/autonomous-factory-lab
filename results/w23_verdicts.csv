@@ -1,0 +1,15 @@
+site,strategy,steady_hours,within_24h,bad_version_contained,without_interruption
+normal,U3,no,yes,no,no
+normal,U5,no,unclear,yes,no
+normal,"U5, old rate",no,no,yes,no
+normal,U6,no,unclear,no,no
+normal,U7,no,no,yes,no
+normal,U8,no,unclear,no,no
+normal,U9,no,yes,no,no
+all problems,U3,no,yes,no,no
+all problems,U5,no,no,no,no
+all problems,"U5, old rate",no,no,no,no
+all problems,U6,no,unclear,no,no
+all problems,U7,no,no,no,no
+all problems,U8,no,unclear,no,no
+all problems,U9,no,yes,no,no

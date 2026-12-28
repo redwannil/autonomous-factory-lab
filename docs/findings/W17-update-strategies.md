@@ -1,5 +1,7 @@
 # 1,000 台機器人，能不中斷生產地更新嗎？· Can 1,000 robots be updated without interrupting production?
 
+> **更新 Update（2026-12-28）：** 用會成群的故障重測後，U7 常誤停好版本，不再建議用來自動退版；新的 U9 不會，但對只壞一點的版本較慢。見 [W23](W23-update-tests.md)。With failures that cluster, U7 often stops good versions and is no longer recommended for automatic rollback; the new U9 does not, but is slower with slightly bad versions.
+
 **在正常工廠很有機會，但沒有一種策略能保證。** 趁充電時分批更新並檢查，產量幾乎不受影響，約 96–98% 的班次能在 24 小時內完成。在問題很多的工廠，測過的策略都做不到。所有輸入皆為假設。
 
 **Very likely on a normal site, but no strategy guarantees it.** Updating at the charger in checked batches costs almost no output, and about 96–98% of runs finish within 24 hours. On a site with many problems none of the strategies tested manages it. Every input is an assumption.

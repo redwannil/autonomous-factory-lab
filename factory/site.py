@@ -93,6 +93,47 @@ class Faults(NamedTuple):
 REAL_RATE = 1 / 1200 + 1 / 12000    # failures per minute of work with the default Faults
 
 
+class Bug(NamedTuple):
+    """What is wrong with the new version, instead of new_failure or Limits.variant and late."""
+    ratio: float = 2.           # its failure rate over the old one's
+    onset: int = 0              # minutes after its installation that this begins
+    share: float = 1.           # robots affected, chosen at random
+
+
+class Plan(NamedTuple):
+    """U9: replaces U8's batches and tests by one test for the rollout and all time after it.
+
+    The test is ter Schure et al.'s anytime-valid logrank test (2011.06931), with a fresh start every
+    WATCH minutes for faults that appear late. Each failure is compared with the robots at work in
+    the same area, old robots and others apart. A version no worse than the old is ever stopped with
+    a chance of at most alpha, if failures are independent.
+    """
+    batches: tuple = (100, 300, 500)
+    held: int = 30              # keep the old version for good
+    alpha: float = ALPHA
+    observe: int = 60           # jobs per robot of a batch before the next batch opens
+    incidents: bool = True      # failures in one area and minute count as one, picked at random
+
+
+class Evidence:
+    """Evidence that the new version fails more often. Never reset."""
+    RATIOS = (1.5, 2, 3, 5, 10)
+
+    def __init__(self):
+        self.runs, self.level = [], 1.
+
+    def start(self):
+        """At the order and then regularly. The weights 1/2, 1/6, 1/12 ... add up to at most 1."""
+        k = len(self.runs) + 1
+        self.runs.append([1 / (k * (k + 1) * len(self.RATIOS))] * len(self.RATIOS))
+
+    def failure(self, new, share):
+        """One failure, on the new version or not, when it had this share of comparable robots."""
+        factors = [(ratio if new else 1) / (1 + (ratio - 1) * share) for ratio in self.RATIOS]
+        self.runs = [[e * f for e, f in zip(run, factors)] for run in self.runs]
+        self.level = sum(map(sum, self.runs))
+
+
 class SiteRun(NamedTuple):
     attempts: int
     failures: int
@@ -143,16 +184,20 @@ def at_night(t):
 def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1", *,
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
                   buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None,
-                  trace=None, newcomers=False, faults=None):
+                  trace=None, newcomers=False, faults=None,
+                  bug=None, plan=None):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
 
     nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
     trace: a list that receives the number of robots on the new version at the end of each hour.
     faults: a Faults to replace W1's failures. Only hardware repairs can then lack a part.
+    bug: a Bug of the new version. plan: a Plan, with strategy U8, makes it U9.
     newcomers: U4 passes over robots that were on a charger before their batch opened.
     """
     checks = strategy in ("U2", "U4", "U5", *SIDE_BY_SIDE)
-    held = HELD if strategy == "U8" else 0       # the last ones: numbers say nothing about a robot
+    held = plan.held if plan else HELD if strategy == "U8" else 0    # the last ones, at random
+    if plan:
+        trial, observe = plan.batches, plan.observe
     batches = [] if strategy == "none" else [*trial, robots - held] if checks else [robots]
     shares = (failure, new_failure, *limits[2:6], limits.night_staff, limits.parts, limits.variant,
               limits.swing)
@@ -169,6 +214,9 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     if faults and (not 0 <= faults.hardware <= 1 or min(faults.small, faults.long) <= 0
                    or faults.cluster < 1 or faults.respond < 0 or faults.gap < 1):
         raise ValueError("Check faults")
+    if (plan and (strategy != "U8" or not 0 < plan.alpha < 1 or plan.held < 1)
+            or bug and (bug.ratio < 1 or bug.onset < 0 or not 0 < bug.share <= 1)):
+        raise ValueError("Check bug and plan")
     draw = Random(seed).random
     # Separate streams, so that switching one limit never changes the draws of another.
     fault = Random(f"fault-{seed}").random
@@ -242,7 +290,10 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     more = Random(f"more-{seed}").random
     part = Random(f"part-{seed}").random
     installed = [0] * robots
-    new_bug = limits.late > 1 or bool(unsuited)
+    affected = set(Random(f"bug-{seed}").sample(range(robots), round(robots * bug.share)) if bug else ())
+    new_bug = limits.late > 1 or bool(unsuited) or bool(affected)
+    evidence, pick = Evidence(), Random(f"pick-{seed}")
+    by_age = set(sorted(range(robots), key=age.__getitem__)[round(robots * (1 - OLDEST)):])
 
     def added(robot, t):
         """Failure rate on top of the usual one."""
@@ -254,7 +305,27 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 rate += new_failure * (BUG - 1)
             if limits.late > 1 and t - installed[robot] > LATE:
                 rate += new_failure * (limits.late - 1)
+            if robot in affected and t - installed[robot] > bug.onset:
+                rate += new_failure * (bug.ratio - 1)
         return rate * lead
+
+    def weigh(hits, t):
+        """Compare the versions of these robots, which failed this minute, with those at work."""
+        if plan.incidents:
+            by_area = {}
+            for robot in sorted(hits):
+                by_area.setdefault(robot % AREAS, []).append(robot)
+            hits = [pick.choice(group) for group in by_area.values()]
+        def like(robot):
+            return robot % AREAS, robot in by_age
+        present = {}
+        for robot in at_work:
+            if dark_until[robot] <= t:
+                present.setdefault(like(robot), []).append(version[robot])
+        for robot in hits:
+            if dark_until[robot] <= t:
+                group = present[like(robot)]
+                evidence.failure(version[robot], sum(group) / len(group))
 
     def repair(robot, t, again=False):
         """A person mends the robot, unless a part is missing."""
@@ -551,6 +622,13 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                     count = tally(k, t)
                     if count is not None:
                         count[1] += heard(k, t, [other])
+        if plan and batch and not stop_batch:
+            if (t - start) % WATCH == 0:
+                evidence.start()
+            if failed and on_new:
+                hit = {robot for _, robot in failed}
+                at_work = hit.union(*active)
+                weigh(hit, t)
         if resting:
             active, changed = everyone, True
         hourly[(t - 1) // 60] += good
@@ -616,7 +694,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                              and not cleared
                              and seen[0] >= batches[batch - 1] * observe):
             check_at = None
-            if (worse_than(seen, control) if strategy in SIDE_BY_SIDE
+            if (False if plan else worse_than(seen, control) if strategy in SIDE_BY_SIDE
                     else looks_worse(*seen, failure if nominal is None else nominal)):
                 stop_batch, stop_minute = batch, t
                 roll_back(t)
@@ -625,7 +703,11 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 order = True
             else:
                 cleared, watch_from, seen, control = True, t, [0, 0], [0, 0]
-        elif strategy in ("U7", "U8") and cleared and not stop_batch and (t - watch_from) % WATCH == 0:
+        elif plan and batch and not stop_batch and evidence.level >= 1 / plan.alpha:
+            stop_batch, stop_minute = batch + cleared, t
+            roll_back(t)
+            changed, batch = True, len(batches)
+        elif strategy in ("U7", "U8") and not plan and cleared and not stop_batch and (t - watch_from) % WATCH == 0:
             # Many looks, so each may raise a false alarm only a share of ALPHA.
             if worse_than(seen, control if held else before, ALPHA * WATCH / DAY):
                 stop_batch, stop_minute = len(batches) + 1, t
@@ -635,6 +717,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
         if order and batch < len(batches):
             first, last = batches[batch - 1] if batch else 0, batches[batch]
             batch += 1
+            if plan and batch == 1:
+                evidence.start()
             seen, control = [0, 0], [0, 0]
             if strategy in ("U3", "U4"):
                 quota += last - first
