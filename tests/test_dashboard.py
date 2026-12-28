@@ -149,7 +149,8 @@ class DashboardTest(unittest.TestCase):
         code = simulate_site.__code__
         names = code.co_varnames[:code.co_argcount + code.co_kwonlyargcount]
         defaults = dict(zip(names, simulate_site.__defaults__)) | simulate_site.__kwdefaults__
-        del defaults["trace"], defaults["faults"]    # the dashboard has W1's failures only
+        for name in ("trace", "faults", "bug", "plan"):      # not in the dashboard
+            del defaults[name]
         defaults.update(limits=Limits()._asdict(), trial=list(defaults["trial"]))
         self.assertEqual(js["DEFAULTS"], defaults)
 
