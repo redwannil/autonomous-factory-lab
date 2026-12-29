@@ -21,6 +21,7 @@ NOTICE = 15            # ticks until a failure is known
 WALK = 2 * MINUTE      # a person's way in, and out
 STUCK = 2 * MINUTE     # a tow that has not moved for so long gives up
 POOL = 50              # jobs always waiting
+BREAK = 300            # tick at which broken robots stop
 FLOORS = {"one-way, stops on the road": 20, "two-way, stops on the road": TWO_WAY,
           "two-way, stops beside the road": BAYS}
 WAYS = ("on_site", "tow", "aside")
@@ -80,7 +81,8 @@ def cut_off(floor, closed):
 def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, between=25., repair=10.,
                       varied=True, zone=1, hitch=1., slow=2, fails=0., plan="pibt", small=0.,
                       window=WINDOW, handling=HANDLE, dispatch="elsewhere",
-                      demand=None, limit=None, delivered=None, ticks=TICKS, warmup=WARMUP, trace=None):
+                      demand=None, limit=None, delivered=None, broken=0, standing=None,
+                      ticks=TICKS, warmup=WARMUP, trace=None):
     """staff=0: nothing fails.
 
     between: mean operating hours of a robot between failures, exponential. repair: mean minutes.
@@ -97,13 +99,15 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
     "elsewhere" is the same as "later", and robots without a job give way. Only with "pibt".
     delivered: with demand, a list that receives (arrival, ticks taken) of each job done, and
     (arrival, None) of those left over.
+    broken: so many robots stop where they are at tick BREAK and stay there for good.
+    standing: a list that receives, for each tick, the failed robots on the floor and all that are down.
     limit: robots at most that are sent to one stop at the same time. Only with demand.
     plan "fixed" is W9's rule: shortest routes, and a cell must be empty before a robot enters it.
     """
     if (way not in WAYS or plan not in PLANS or dispatch not in DISPATCH
             or floor not in FLOORS.values() or staff < 0 or way == "aside" and floor != BAYS
             or zone != WHOLE and zone < 0 or slow < 1
-            or demand is not None and (demand <= 0 or plan != "pibt")
+            or not 0 <= broken < robots or demand is not None and (demand <= 0 or plan != "pibt")
             or limit is not None and (limit < 1 or not demand)
             or not 0 <= fails <= 1 or not 0 <= small <= 1 or min(between, repair, hitch) <= 0
             or not 0 < robots < len(roads(floor)) // 2 or not 0 <= warmup < ticks):
@@ -231,6 +235,14 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
             free -= 1
             people[r] = "walk"
             until.setdefault(now + WALK, []).append(r)
+        if broken and now == BREAK:
+            for r in range(broken):
+                state[r] = "broken"
+                known.add(position[r])
+            redraw()
+        if standing is not None and now < ticks:
+            off = [r for r in range(robots) if state[r] not in ("idle", "travel", "handle")]
+            standing.append((sum(position[r] is not None for r in off), len(off)))
         leaving = [t for t in leaving if t > now]
         halt = zone == WHOLE and (leaving or any(what != "work" or position[r] is not None
                                                  for r, what in people.items()))

@@ -123,6 +123,27 @@ class Extra(NamedTuple):
     stay: int = 480             # minutes; they may be called again afterwards
 
 
+class Floor(NamedTuple):
+    """Robots that stop on the floor hold up the others of their area. Measured with incident.py.
+
+    share: pairs (robots standing, output left per working robot), a straight line in between. Those
+    that wait for a person or a part, are offline or install away from a charger stand in the way.
+    tow: the crew first takes the robot away, CLEAR minutes after someone is free for it.
+    """
+    share: tuple
+    tow: bool = False
+
+    def left(self, standing):
+        for (a, x), (b, y) in zip(self.share, self.share[1:]):
+            if standing <= b:
+                return x + (y - x) * (standing - a) / (b - a)
+        return self.share[-1][1]
+
+
+CLEAR = 4                       # minutes to reach a robot and take it off the floor
+IN_THE_WAY = ("repair", "part", "offline", "install", "rollback", "fallback")
+
+
 class Evidence:
     """Evidence that the new version fails more often. Never reset."""
     RATIOS = (1.5, 2, 3, 5, 10)
@@ -193,13 +214,15 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
                   buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None,
                   trace=None, newcomers=False, faults=None,
-                  bug=None, plan=None, extra=None, visits=None):
+                  bug=None, plan=None, extra=None, visits=None,
+                  floor=None):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
 
     nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
     trace: a list that receives the number of robots on the new version at the end of each hour.
     faults: a Faults to replace W1's failures. Only hardware repairs can then lack a part.
     bug: a Bug of the new version. plan: a Plan, with strategy U8, makes it U9.
+    floor: a Floor. Robots that it holds up count as idle.
     extra: an Extra crew. Not together with fewer staff at night. visits: a list that receives the
     minutes at which it comes and goes.
     newcomers: U4 passes over robots that were on a charger before their batch opened.
@@ -358,6 +381,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 return
         call_human(robot, "repair", t, length_of[robot])
 
+    down, held_up = set(), Random(f"floor-{seed}").random      # down: robots standing on the floor
+
     away = round(staff * limits.night_staff)     # the first so many of the crew work days only
 
     def next_human(t):
@@ -410,6 +435,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             inside[robot] = False
             fuel[robot] -= t - active_from[robot] + 1
         up[robot], job[robot] = False, reason
+        if floor:
+            (down.add if reason in IN_THE_WAY else down.discard)(robot)
         enter(robot, new_state, t)
         if finish is not None:
             done.setdefault(finish, []).append(robot)
@@ -537,6 +564,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     def release(robot, t):
         """The robot is free again: update, charge, wait for a connection, or work."""
         job[robot] = None
+        down.discard(robot)
         if reconcile(robot, t):
             return
         if limits.charging and fuel[robot] <= 0:
@@ -598,6 +626,18 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             if len(present) > int(backlog):
                 resting = set(rest_draw.sample(present, len(present) - int(backlog)))
             backlog -= len(present) - len(resting)
+
+        if down:                                 # so much of the others' work is lost to traffic
+            standing = [0] * AREAS
+            for robot in down:
+                if not (floor.tow and state[robot] == "in_repair" and since[robot] + CLEAR <= t):
+                    standing[robot % AREAS] += 1
+            left = [floor.left(n) for n in standing]
+            for group in active:
+                for robot in group:
+                    share = left[robot % AREAS]
+                    if share < 1 and held_up() >= share:
+                        resting.add(robot)
 
         # A minute lost before the attempt: false stops and jobs that someone else already did.
         aside = []
