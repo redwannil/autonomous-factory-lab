@@ -16,5 +16,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v
+      # Every test file, four at a time; one failure fails the step.
+      - run: ls tests/test_*.py | sed 's|/|.|; s|\.py$||' | xargs -P 4 -I{} python3 -m unittest -v {}
       - run: python3 reliability.py > actual.csv && diff -u baseline.csv actual.csv

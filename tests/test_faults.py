@@ -3,7 +3,7 @@ from random import Random
 from statistics import mean
 
 from factory.charging import charge_after, charge_minutes, simulate_charging
-from factory.site import (AREAS, REAL_RATE, STATES, Bug, Evidence, Extra, Faults, Limits, Plan, simulate_site)
+from factory.site import (AREAS, REAL_RATE, STATES, Bug, Evidence, Extra, Faults, Floor, Limits, Plan, simulate_site)
 
 
 class FaultTest(unittest.TestCase):
@@ -35,6 +35,25 @@ class FaultTest(unittest.TestCase):
         self.assertEqual(none.successes, gaps.successes)
         bare = simulate_site(failure=REAL_RATE, faults=Faults(), limits=Limits(offline=.01), seed=1, buffer=0)
         self.assertLess(bare.successes, none.successes)
+
+    def test_floor(self):
+        floor = Floor(((0, 1), (2, .5), (10, .1)))
+        for standing, left in ((0, 1), (1, .75), (2, .5), (6, .3), (10, .1), (99, .1)):
+            self.assertAlmostEqual(floor.left(standing), left)
+
+        def shift(floor, **settings):
+            return simulate_site(failure=REAL_RATE, faults=Faults(), limits=Limits(charging=True), staff=13,
+                                 seed=2, floor=floor, **settings)
+        plain = shift(None)
+        self.assertEqual(plain, shift(Floor(((0, 1), (99, 1)))))               # nobody is held up
+        held, towed = shift(floor), shift(floor._replace(tow=True))
+        self.assertLess(held.successes, towed.successes)
+        self.assertLess(towed.successes, plain.successes)
+        for x in (held, towed):
+            self.assertEqual(sum(x.used.values()), 1000 * 2880)
+            self.assertGreater(x.used["idle"], 0)
+        # Nobody else works while one robot stands: the output is that of areas without any
+        self.assertLess(shift(Floor(((0, 1), (1, 0)))).successes, .8 * plain.successes)
 
     def test_bad_faults_are_refused(self):
         for wrong in (Faults(cluster=.5), Faults(hardware=2), Faults(small=0), Faults(gap=0)):

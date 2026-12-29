@@ -1,5 +1,7 @@
 # 壞版本塞滿維修人力時，何時該叫人支援？· A bad update swamps the repair crew: when to call for help?
 
+> **更新 Update（2026-12-29）：** 接上地圖後，叫人支援仍有效，但損失由 2.2% 變 6.5%；再保留 200 台舊版可降到 2.1%。見 [W26](W26-joined.md)。With the map joined in, calling help still works, but 6.5% is lost instead of 2.2%; with 200 robots held back as well it is 2.1%.
+
 [W23](W23-update-tests.md) 發現，安裝 12 小時後才出現的錯誤很難及早抓到，損失會到兩成；快速檢查又發現，損失大多來自維修人力塞滿。這裡正式測：什麼時候叫人、叫幾個、多快要到？判定規則在正式種子執行前寫好，但寫的時候已看過試跑結果。所有輸入皆為假設。
 
 W23 found that a bug which starts 12 hours after installation is hard to notice early and costs about a fifth of output, and a quick check that most of this comes from the swamped repair crew. Here: when to call for help, how many people, and how fast? The rules were written before the published seeds were run, but after trials. Every input is an assumption.

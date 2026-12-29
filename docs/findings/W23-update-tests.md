@@ -1,5 +1,7 @@
 # 故障會成群時，怎麼檢查更新才可靠？· Which way of checking an update still works when failures cluster?
 
+> **更新 Update（2026-12-29）：** 接上地圖後損失更大（延遲錯誤 27.9%），因為故障車會擋路。見 [W26](W26-joined.md)。With the map joined in the losses are larger (27.9% for the late bug), since failed robots block the road.
+
 W17 用「各自獨立、每次修 10 分鐘」的故障。這裡換成 [W22](W22-measured-faults.md) 較接近實測的故障，並加入論文建議的檢定，重測同一個問題：1,000 台能不能不中斷生產地更新？判定規則在正式種子執行前寫好，但寫的時候已看過試跑結果。所有輸入皆為假設。
 
 W17 used independent failures with 10-minute repairs. Here W22's failures, closer to measured ones, and the test that papers recommend are applied to the same question: can 1,000 robots be updated without interrupting production? The rules were written before the published seeds were run, but after trials. Every input is an assumption.

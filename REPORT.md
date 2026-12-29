@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W25。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W26。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W25. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W26. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -25,6 +25,7 @@ Simulation answers to questions about running a robot factory, W1 to W25. Every 
 - **「更新完繼續檢查」不能只拿更新前的資料比。** 機器人平均兩台一起壞時，這種檢查會誤停 26% 的好版本，每群 5 台時 57%。改用同時間的舊版機器人和累積檢定，誤停不到 1%。**Later checks must not rely on the time before the update**: with clusters of 2 that stops 26% of good versions, with clusters of 5 57%. Robots kept on the old version and one cumulative test bring it to 1% or less.
 - **要擋住半天後才出現的錯誤，就得讓幾百台晚一點更新。** 只留 30 台舊版少 20.8%，留 400 台少 0.9%；但這樣就無法在 24 小時內更新 95%。**To stop a bug that shows after half a day, a few hundred robots must wait.** Holding back 30 costs 20.8%, 400 costs 0.9%, but then 95% within 24 hours is out of reach.
 - **另一條路是盯著維修隊伍：** 40 台在等就叫 26 人支援，這種錯誤的損失由 20.8% 降到 2.0%；等更新被判定有問題才叫，仍少 18.1%。**The other way is to watch the repair queue**: calling 26 people when 40 robots wait cuts the loss from such a bug from 20.8% to 2.0%; calling when the update is found to be bad still leaves 18.1%. ([W25](docs/findings/W25-extra-staff.md))
+- **故障車會擋路時，損失更大，建議不變：** 把地圖接進 1,000 台模型後，同樣的錯誤少 27.9%，不是 19.8%；叫人支援再加上保留 200 台舊版，可壓到 2.1%。**When stopped robots block the road the losses grow, but the advice stands**: with the map joined to the 1,000 robots the same bug costs 27.9% instead of 19.8%; help and 200 robots held back bring it to 2.1%. ([W26](docs/findings/W26-joined.md))
 
 ## 六個結論 · Six conclusions
 
@@ -44,6 +45,7 @@ Simulation answers to questions about running a robot factory, W1 to W25. Every 
 - **人數相同時，先把故障車移開都比原地修理好：** 兩種場地、三種走法、三種台數，在測過的 36 種比較中全部成立。這部分來自假設：移開只要 1 分鐘、一定成功，之後不再影響交通。**With equal staff, moving a failed robot off the road first always beat repairing it on site**: all 36 comparisons over two floors, three routes and three fleet sizes. Part of this follows from the assumption that a move takes 1 minute, always works and no longer affects traffic. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
 - **先清路大約抵得上第二個人，或更好。** 1 人先移開，和 2 人原地修理相比：多數情況較好，在單行道且機器人會避塞車時分不出高下。只比過 1 人對 2 人。**Clearing the road first is worth about a second person, or more.** One person moving first does better than two on site in most cases; on the one-way floor with robots that avoid queues no difference was found. Only one against two was compared. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
 - **第二版模型更正了大小：** 人有禁區、拖車占路、機器人會讓路。修 5 分鐘以上，拖走仍較好，但修 10 分鐘時只多約 1.5%；修 2 分鐘以內差不多。**不派車去封閉的點更重要，多約 13%。** **A second model corrects the size**: people close the road round them, towing uses the road and robots yield. Towing is still better from 5 minutes of repair, but by only about 1.5% at 10 minutes, and about equal up to 2. **Not sending robots to closed stops matters more: about 13%.** ([W21](docs/findings/W21-move-or-repair.md))
+- **1,000 台時，先拖走每天都划算：** 不更新、原地修時，擋路讓全廠少 4.7%，先拖走只少 1.0%；加人幾乎沒有幫助。**With 1,000 robots towing pays every day**: blocked roads cost 4.7% with repair on site and 1.0% with towing, while more staff hardly help. ([W26](docs/findings/W26-joined.md))
 - **任務有交期時，派工更重要：** 每小時 3,200 件、修 10 分鐘時，照樣派車去封閉的點有 17.5% 的任務遲到，等開放再派並限制台數是 0.7%。很忙又修得久時，還是要拖走。**When every job is due, dispatch matters more**: 17.5% of jobs are late if robots are sent to closed stops, 0.7% if they wait and at most 4 go at once. Towing still matters when it is busy and repairs are long. ([W24](docs/findings/W24-deadlines.md))
 
 ### 4. 測試通過不等於安全 · Passing tests is not safety
@@ -102,7 +104,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 | 產線卡在哪？ Where is the bottleneck? | [W3](docs/findings/W03-bottleneck.md) |
 | 用自己的數字試算 Try my own numbers | [試算器 Calculator](docs/CALCULATOR.md) (W4) |
 | 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md)、[W23](docs/findings/W23-update-tests.md)、[W25](docs/findings/W25-extra-staff.md) |
-| 更新出錯怎麼救？ How to recover from a bad update? | [W6](docs/findings/W06-recovery.md)、[W25](docs/findings/W25-extra-staff.md) |
+| 更新出錯怎麼救？ How to recover from a bad update? | [W6](docs/findings/W06-recovery.md)、[W25](docs/findings/W25-extra-staff.md)、[W26](docs/findings/W26-joined.md) |
 | 要測幾次？ How many tests? | [W7](docs/findings/W07-release-testing.md) |
 | 測試環境和現場不同怎麼辦？ What if tests differ from the field? | [W8](docs/findings/W08-simulation-gap.md) |
 | 任務怎麼派、放幾台？ How to dispatch, how many robots? | [W9](docs/findings/W09-multi-robot.md) |
@@ -114,7 +116,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 
 ## 限制與外部回饋 · Limitations and feedback
 
-- **1,000 台的模型沒有地圖，** 故障車不會擋路；有地圖的模型最多約 80 到 120 台。兩者還沒有接在一起，所以更新出錯的代價可能被低估。**The 1,000-robot model has no map**, so failed robots block nobody; the models with a map hold about 80 to 120. They are not joined yet, so the cost of a bad update may be understated.
+- **W15 到 W25 的 1,000 台模型沒有地圖，** 故障車不會擋路，所以低估了損失；W26 用量出來的曲線接上地圖，但每一區都是同一種場地。**The 1,000-robot model of W15 to W25 has no map**, so it understates losses; W26 joins the two through measured curves, with the same layout in every area.
 - **故障資料仍很薄弱。** W22、W23 已用較接近實測的數字重測 W1、W2、W16、W17，但頻率只來自 2 台機器人，群的大小和維修時間仍是假設。**Failure data are still thin.** W22 and W23 repeat W1, W2, W16 and W17 with values closer to measured ones, but the rates come from 2 robots, and cluster size and repair times are still assumed.
 - **路線規劃：** W9 到 W19 用簡單走法；W20、W21 用兩種已發表的方法，還沒和最新的方法比較。**Path planning**: W9 to W19 use simple rules, W20 and W21 two published planners; the newest methods were not compared.
 - 全部限制依「可能太樂觀、太悲觀、方向不明」整理在 [LIMITATIONS.md](docs/LIMITATIONS.md)。All limitations are sorted there by likely direction.

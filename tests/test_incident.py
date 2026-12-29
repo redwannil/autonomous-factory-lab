@@ -88,6 +88,17 @@ class IncidentTests(unittest.TestCase):
                 self.assertEqual(len(inside), len(set(inside)))
         self.assertGreater(sum(took is not None for _, took in jobs), .9 * len(jobs))
 
+    def test_broken_robots_and_the_count_of_those_down(self):
+        down, trace = [], []
+        x = simulate_incident(40, staff=0, broken=3, standing=down, trace=trace, seed=2, ticks=900, warmup=400)
+        self.assertEqual(len(down), 900)
+        self.assertEqual({(0, 0)}, set(down[:300]))
+        self.assertEqual({(3, 3)}, set(down[301:]))
+        for r in range(3):
+            self.assertEqual(len({cells[r] for cells in trace[301:]}), 1)
+        free = simulate_incident(40, staff=0, seed=2, ticks=900, warmup=400)
+        self.assertLess(x.done, free.done)
+
     def test_wrong_input_is_refused(self):
         for wrong in (dict(way="lift"), dict(plan="magic"), dict(zone=-1), dict(way="aside", floor=20),
                       dict(fails=2.), dict(dispatch="no"), dict(demand=0), dict(limit=2), dict(demand=9, plan="fixed"), dict(slow=0)):
