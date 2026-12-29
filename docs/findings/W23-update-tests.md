@@ -91,7 +91,7 @@ W17 used independent failures with 10-minute repairs. Here W22's failures, close
 - 檢定本身是已發表的方法，不是我們的發明。U9 的批次是用試跑種子選的，沒有找最佳值。The test is published work, not ours. U9's stages were chosen on trial seeds, not optimised.
 - 只有雙系統機器人，新舊版可以並存。模型沒有地圖，故障率不受塞車影響。Dual-system robots; old and new versions can work together. No map, and congestion does not cause failures.
 - 群的大小沒有工廠資料。No factory data gives the cluster size.
-- Dashboard 還是用 W17 的模型。The dashboard still uses W17's model.
+- [Dashboard](../../dashboard/index.html) 可以試 U9 和這裡的故障。The dashboard offers U9 and these failures.
 
 ## 重現 · Reproduce
 

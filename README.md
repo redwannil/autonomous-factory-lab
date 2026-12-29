@@ -43,6 +43,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W21 | [先移開還是原地修，第二版 Move or repair, second model](docs/findings/W21-move-or-repair.md) | `python3 -m experiments.w21_move_or_repair` |
 | W22 | [較接近實測的故障 Failures closer to measured](docs/findings/W22-measured-faults.md) | `python3 -m experiments.w22_measured_faults` |
 | W23 | [成群故障下的更新檢查 Checking updates when failures cluster](docs/findings/W23-update-tests.md) | `python3 -m experiments.w23_update_tests` |
+| W24 | [任務有交期時的派工 Dispatch when jobs are due](docs/findings/W24-deadlines.md) | `python3 -m experiments.w24_deadlines` |
 
 ## 重跑並比對 · Reproduce and compare
 

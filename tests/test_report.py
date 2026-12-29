@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from reproduce import SCRIPTS, differences, published
 from experiments.w21_move_or_repair import cells, one as shift
 from experiments import w23_update_tests as w23
+from experiments.w24_deadlines import run as due
 from experiments.w23_update_tests import run as update_run
 from experiments.w13_robustness import CHANGES, enough, paired, run, verdict
 
@@ -200,6 +201,23 @@ class ReportTest(unittest.TestCase):
         found, = rows("w23_shifts", site="normal", strategy=name, version="twice", seed="2001")
         got = update_run((w23.NORMAL, *w23.STRATEGIES[name], w23.BUGS["twice"], 2., 2001))
         self.assertEqual([str(v) for v in got[:4]], list(found.values())[4:8])
+
+    def test_deadlines(self):
+        def late(dispatch, way="on_site", load="3200", repair="10"):
+            return one("w24_summary", "late_pct", jobs_per_hour=load, repair_min=repair, dispatch=dispatch, way=way)
+        four = "wait, 4 at a time"
+        self.says(f"有 {late('send'):.1f}% 的任務遲到，等開放再派並限制台數是 {late(four):.1f}%")
+        self.assertEqual([r["result"] for r in rows("w24_claims")], ["yes", "unclear", "yes", "yes"])
+        text = (HERE / "docs/findings/W24-deadlines.md").read_text()
+        for load in ("2500", "3200", "3800"):
+            for repair in ("10", "40"):
+                line, = [t for t in text.split("\n") if t.startswith(f"| {int(load):,} | {repair} 分")]
+                cells = [float(c.strip(" *%")) for c in line.split("|")[3:7]]
+                want = [late(d, load=load, repair=repair) for d in ("send", "wait", four)]
+                for got, value in zip(cells, [*want, late(four, "tow", load, repair)]):
+                    self.assertAlmostEqual(got, value, delta=.051)
+        found, = rows("w24_shifts", jobs_per_hour="3200", repair_min="10", dispatch=four, way="tow", seed="3")
+        self.assertEqual([str(round(v, 3)) for v in due((3200, 10, four, "tow", 3))], list(found.values())[5:])
 
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),

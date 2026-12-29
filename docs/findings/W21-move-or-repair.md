@@ -29,7 +29,7 @@ W12, W14 and W19 found that moving first is better, but assumed that a move take
 - **派工沒做好時，拖走看起來很值得（+10.3%）。** 大部分其實是在補派工的洞。**With poor dispatch, towing looks very good, +10.3%.** Most of that makes up for the dispatch.
 - 只改派工，仍比只改拖車好 2.7% ±1.3%。Changing only the dispatch still beats changing only to towing, by 2.7% ±1.3%.
 - **「延後」也會塞車：** 解封的瞬間，幾十台車一起開往同一格。**Waiting is not enough:** when the stop opens, dozens of robots head for one cell.
-- 「避開」假設別處永遠有工作，也沒有算延後交貨的代價。Avoiding assumes that there is always work elsewhere, and ignores the cost of late jobs.
+- 「避開」假設別處永遠有工作，也沒有算延後交貨的代價。[W24](W24-deadlines.md) 拿掉這個假設後，派工的好處更大。Avoiding assumes that there is always work elsewhere, and ignores the cost of late jobs. W24 drops that assumption and finds a larger gain.
 - 封閉故障區、不讓車進去，不是新做法，已有專利（例如 [US 11529975](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11529975)）。Closing the area round a failed robot is not new and is patented.
 
 ## 2. 修多久才值得拖走？· How long must a repair be?

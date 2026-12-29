@@ -80,7 +80,7 @@ def cut_off(floor, closed):
 def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, between=25., repair=10.,
                       varied=True, zone=1, hitch=1., slow=2, fails=0., plan="pibt", small=0.,
                       window=WINDOW, handling=HANDLE, dispatch="elsewhere",
-                      ticks=TICKS, warmup=WARMUP, trace=None):
+                      demand=None, limit=None, delivered=None, ticks=TICKS, warmup=WARMUP, trace=None):
     """staff=0: nothing fails.
 
     between: mean operating hours of a robot between failures, exponential. repair: mean minutes.
@@ -93,11 +93,18 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
     dispatch: what happens to jobs at stops that a failure has closed. "unaware": robots are sent
     there all the same. "later": not until the stop opens; such jobs pile up meanwhile. "elsewhere":
     new jobs come from the other stops, and those already waiting are done later.
+    demand: jobs per hour that arrive at random, oldest first, instead of jobs without end; then
+    "elsewhere" is the same as "later", and robots without a job give way. Only with "pibt".
+    delivered: with demand, a list that receives (arrival, ticks taken) of each job done, and
+    (arrival, None) of those left over.
+    limit: robots at most that are sent to one stop at the same time. Only with demand.
     plan "fixed" is W9's rule: shortest routes, and a cell must be empty before a robot enters it.
     """
     if (way not in WAYS or plan not in PLANS or dispatch not in DISPATCH
             or floor not in FLOORS.values() or staff < 0 or way == "aside" and floor != BAYS
             or zone != WHOLE and zone < 0 or slow < 1
+            or demand is not None and (demand <= 0 or plan != "pibt")
+            or limit is not None and (limit < 1 or not demand)
             or not 0 <= fails <= 1 or not 0 <= small <= 1 or min(between, repair, hitch) <= 0
             or not 0 < robots < len(roads(floor)) // 2 or not 0 <= warmup < ticks):
         raise ValueError("Check fleet, floor, staff and way of clearing")
@@ -106,6 +113,8 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
     stops = range(lane, len(out)) if floor == BAYS else range(lane)
     doors = [5 * 20, 15 * 20] if floor == 20 else list(gates())
     jobs = Random(f"jobs-{seed}")
+    clock = Random(f"arrivals-{seed}")
+    due = clock.expovariate(demand / HOUR) if demand else float("inf")      # when the next job comes
     luck = [Random(f"failures-{seed}-{r}") for r in range(robots)]
     position = Random(f"starts-{seed}").sample(range(lane), robots)
     owner = {c: r for r, c in enumerate(position)}
@@ -233,20 +242,52 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
                 waiting.append(task[r])
                 task[r], state[r] = None, "idle"
         idle = {r: position[r] for r in range(robots) if state[r] == "idle"}
-        open_jobs = [k for k, job in enumerate(waiting) if not avoid & set(job)] if idle else []
+        while due <= now:
+            waiting.append((*jobs.sample(stops, 2), due))
+            due += clock.expovariate(demand / HOUR)
+        heading = {}                                     # robots on their way to each stop
+        for r in range(robots) if limit else ():
+            for c in task[r][loaded[r]:2] if task[r] else ():
+                heading[c] = heading.get(c, 0) + 1
+
+        def allowed(job):
+            a, b = job[0], job[1]
+            return a not in avoid and b not in avoid and not (
+                limit and (heading.get(a, 0) >= limit or heading.get(b, 0) >= limit))
+
+        def send(r, k):
+            task[r] = waiting.pop(k)
+            goal[r], loaded[r], state[r], since[r] = task[r][0], False, "travel", now
+            for c in task[r][:2]:
+                heading[c] = heading.get(c, 0) + 1
+
+        if demand and idle:
+            if any(x[2] > y[2] for x, y in zip(waiting, waiting[1:])):
+                waiting.sort(key=lambda job: job[2])     # oldest first, to the closest robot
+            k = 0
+            while idle and k < len(waiting):
+                if allowed(waiting[k]):
+                    r = min(idle, key=lambda r: (away[idle[r]][waiting[k][0]], r))
+                    del idle[r]
+                    send(r, k)
+                else:
+                    k += 1
+            idle = {}
+        open_jobs = [k for k, job in enumerate(waiting) if allowed(job)] if idle else []
         while idle and len(avoid.intersection(stops)) < len(stops) - 1:     # else nowhere to go
             while len(open_jobs) < POOL:                 # so many can always be done now
                 job = tuple(jobs.sample(stops, 2))       # work elsewhere; else jobs for a closed
-                can = not avoid & set(job)               # stop pile up and all go there at once
+                can = allowed(job)                       # stop pile up and all go there at once
                 if can or dispatch == "later":
                     waiting.append(job)
                 if can:
                     open_jobs.append(len(waiting) - 1)
             _, k, r = closest([waiting[k][0] for k in open_jobs], idle, away)
             taken = open_jobs.pop(k)
-            task[r] = waiting.pop(taken)
+            send(r, taken)
             open_jobs = [q - (q > taken) for q in open_jobs]
-            goal[r], loaded[r], state[r], since[r] = task[r][0], False, "travel", now
+            if limit:
+                open_jobs = [q for q in open_jobs if allowed(waiting[q])]
             del idle[r]
         if trace is not None:
             trace.append(tuple(position))
@@ -267,6 +308,8 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
                         if loaded[r]:
                             done += now >= warmup
                             halves[now // (HOUR // 2)] += 1
+                            if delivered is not None:
+                                delivered.append((task[r][2], now - task[r][2]))
                             task[r], state[r] = None, "idle"
                         else:
                             loaded[r], goal[r], state[r], since[r] = True, task[r][1], "travel", now
@@ -280,8 +323,12 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
 
         # Who wants to move this tick, and in what order.
         target = {r: goal[r] for r in range(robots) if state[r] == "travel" and goal[r] != position[r]}
+        parked = [r for r in range(robots) if state[r] == "idle"] if demand else []
+        for r in parked:
+            target[r] = position[r]
         tows = [r for r, what in people.items() if what == "tow"]
-        holding = [r for r in target if goal[r] in shut and position[r] not in shut]
+        holding = [r for r in target
+                   if state[r] != "idle" and goal[r] in shut and position[r] not in shut]
         for r in holding:                                # loaded: wait, but out of others' way
             if plan == "pibt":
                 target[r] = position[r]                  # it gives way
@@ -313,7 +360,7 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
 
         def order(r):
             """Tows first, then who has travelled longest; last those whose goal is closed."""
-            return people.get(r) == "tow", goal[r] not in shut, now - since[r], -r
+            return people.get(r) == "tow", state[r] != "idle", goal[r] not in shut, now - since[r], -r
 
         if plan == "pibt":
             wants = pibt(target, position, owner, order, closed, floor, barred if near else None)
@@ -352,7 +399,8 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
                     steps |= ring
         else:
             steps = resolve(wants, owner, rank, position)
-        blocked += (now >= warmup) * (len(holding) + sum(r not in steps for r in set(target) - {*tows, *holding}))
+        others = set(target) - {*tows, *holding, *parked}
+        blocked += (now >= warmup) * (len(holding) + sum(r not in steps for r in others))
         for r in target:
             patience[r] = 0 if r in steps else patience[r] + 1
         for r in tows:
@@ -366,4 +414,6 @@ def simulate_incident(robots, way="on_site", staff=2, *, floor=BAYS, seed=0, bet
                 recover(r)
             position[r] = c
             owner[c] = r
+    if delivered is not None:
+        delivered += [(job[2], None) for job in (*waiting, *(j for j in task if j))]
     return Incident(done, failures, down, blocked, busy, gave_up, tuple(halves))

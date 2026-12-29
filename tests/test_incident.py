@@ -72,9 +72,25 @@ class IncidentTests(unittest.TestCase):
             planners.roads, planners.distances = keep
         self.assertEqual(moves, {0: 1, 1: 2})
 
+    def test_jobs_that_arrive(self):
+        def shift(**settings):
+            jobs = []
+            x = simulate_incident(40, "on_site", demand=1200, delivered=jobs, seed=2, trace=(trace := []),
+                                  **{**self.short, **settings})
+            return x, jobs, trace
+        for settings in ({}, {"dispatch": "unaware"}, {"dispatch": "later", "limit": 2}, {"staff": 0}):
+            x, jobs, trace = shift(**settings)
+            self.assertAlmostEqual(len(jobs), 1200 / 2, delta=100)      # half an hour
+            self.assertTrue(all(took is None or took >= 10 for _, took in jobs))   # two stops of 5
+            self.assertEqual(sum(took is not None for _, took in jobs), sum(x.halves))
+            for cells in trace:
+                inside = [c for c in cells if c is not None]
+                self.assertEqual(len(inside), len(set(inside)))
+        self.assertGreater(sum(took is not None for _, took in jobs), .9 * len(jobs))
+
     def test_wrong_input_is_refused(self):
         for wrong in (dict(way="lift"), dict(plan="magic"), dict(zone=-1), dict(way="aside", floor=20),
-                      dict(fails=2.), dict(dispatch="no"), dict(slow=0)):
+                      dict(fails=2.), dict(dispatch="no"), dict(demand=0), dict(limit=2), dict(demand=9, plan="fixed"), dict(slow=0)):
             with self.assertRaises(ValueError):
                 simulate_incident(40, **wrong)
 
