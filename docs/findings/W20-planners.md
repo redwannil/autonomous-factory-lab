@@ -20,6 +20,7 @@ W9 to W19 used our own ways of moving. Here two published planners take over, af
 | 400 | 4.36 ±0.22 | 約 about 5.1 | **−14%** |
 
 - **100 到 300 台吻合；400 台（每 100 格 43 台）少 14%，原因還沒找到。** **100 to 300 robots match; 400, or 43 per 100 cells, is 14% lower and we do not know why.** 論文圖上的誤差帶也很寬。The paper's own bands are wide too.
+- **之後又查過（2026-12-29）：** 換 160 組新種子，400 台是 4.69 ±0.25，低 8%，所以原本的 14% 有一部分是抽樣運氣。到達目標時重抽同分順位沒有影響（4.66 ±0.24）。這些是快速檢查。Checked again: 160 new seeds give 4.69 ±0.25 at 400 robots, 8% low, so part of the 14% was chance. Drawing the tie-breaker anew at each goal changes nothing (4.66 ±0.24). These are quick checks.
 - 這次檢查找到一個錯誤：程式沒有禁止兩台互換位置。我們的場地都是單向車道，不可能發生，所以舊結果不變；已修正。The check found a mistake: nothing kept two robots from changing places. Our lanes all run one way, so it could not happen there and no earlier result changes. It is fixed.
 
 ## 2. 高峰來自移動規則 · The peak comes from the movement rule (E70)

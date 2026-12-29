@@ -282,3 +282,6 @@ W22's failures, 13 people, 240 chargers, dual systems, 48 hours, 1% failed insta
 
 # E75 — Jobs that are due
 W21's base case with jobs that arrive at random at 2,500, 3,200 or 3,800 an hour, repairs of 10 or 40 minutes on average, three dispatch rules, on site or towed, seeds 0–29. Late: not done 15 minutes after arrival. Jobs from after the warm-up until 15 minutes before the end count. Claims at the top of `experiments/w24_deadlines.py`, written after trials on seeds 1000–1007. Regenerate with `python3 -m experiments.w24_deadlines`.
+
+# E76 — Extra repair staff
+W23's normal site and U9 with 13 people. Extra people (`Extra` in factory/site.py) start after a delay, take over the queue in its order and stay 8 hours. Called when the update stops or when 20, 40 or 80 robots wait; 13, 26 or 52 people; 30, 60 or 240 minutes. Late bugs with 5 and 3 times the failures from 12 hours, twice the failures from the start, and no bug. Seeds 4000–4099, and 4000–4299 for false calls at 40. Claims at the top of `experiments/w25_extra_staff.py`, written after trials on seeds 1000–1015. Regenerate with `python3 -m experiments.w25_extra_staff`.

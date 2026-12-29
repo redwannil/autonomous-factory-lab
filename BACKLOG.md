@@ -125,9 +125,9 @@ Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
 - [x] E71 Move first or repair on site: closed zone around people, tow trip on the road, failed moves, small stops and hardware failures. Find the break-even repair and moving times.
 - [x] E72 1,000 robots: clustered failures, two failure types, repair times that vary, short link losses, faster charging. Repeat W1, W2 and W16.
 - [x] E73 Updates: one cumulative test for the whole rollout, a 50% stage, a larger stratified control group, curves over many kinds of bad version. Repeat W17.
-- [ ] Why is our PIBT 14% below the published curve at 400 robots?
+- [ ] Why is our PIBT 8 to 14% below the published curve at 400 robots? Not the tie-breaker; part of it is chance (see W20).
 - [ ] One person towing against two repairing on site, in the second model.
 - [x] Jobs with deadlines: what does avoiding closed stops cost then? Done in W24.
 - [x] Failures of W22 and U9 in the dashboard.
 - [ ] Charging to 80% in the 1,000-robot model and the dashboard.
-- [ ] Extra repair staff during a rollback: how many, for how long? (W23, quick check only)
+- [x] Extra repair staff during a rollback: how many, for how long? Done in W25.

@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W24。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W25。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W24. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W25. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -24,6 +24,7 @@ Simulation answers to questions about running a robot factory, W1 to W24. Every 
 
 - **「更新完繼續檢查」不能只拿更新前的資料比。** 機器人平均兩台一起壞時，這種檢查會誤停 26% 的好版本，每群 5 台時 57%。改用同時間的舊版機器人和累積檢定，誤停不到 1%。**Later checks must not rely on the time before the update**: with clusters of 2 that stops 26% of good versions, with clusters of 5 57%. Robots kept on the old version and one cumulative test bring it to 1% or less.
 - **要擋住半天後才出現的錯誤，就得讓幾百台晚一點更新。** 只留 30 台舊版少 20.8%，留 400 台少 0.9%；但這樣就無法在 24 小時內更新 95%。**To stop a bug that shows after half a day, a few hundred robots must wait.** Holding back 30 costs 20.8%, 400 costs 0.9%, but then 95% within 24 hours is out of reach.
+- **另一條路是盯著維修隊伍：** 40 台在等就叫 26 人支援，這種錯誤的損失由 20.8% 降到 2.0%；等更新被判定有問題才叫，仍少 18.1%。**The other way is to watch the repair queue**: calling 26 people when 40 robots wait cuts the loss from such a bug from 20.8% to 2.0%; calling when the update is found to be bad still leaves 18.1%. ([W25](docs/findings/W25-extra-staff.md))
 
 ## 六個結論 · Six conclusions
 
@@ -100,8 +101,8 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 | 要幾座充電樁，怎麼排？ How many chargers, in what order? | [W2](docs/findings/W02-charging.md)、[W22](docs/findings/W22-measured-faults.md) |
 | 產線卡在哪？ Where is the bottleneck? | [W3](docs/findings/W03-bottleneck.md) |
 | 用自己的數字試算 Try my own numbers | [試算器 Calculator](docs/CALCULATOR.md) (W4) |
-| 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md)、[W23](docs/findings/W23-update-tests.md) |
-| 更新出錯怎麼救？ How to recover from a bad update? | [W6](docs/findings/W06-recovery.md) |
+| 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md)、[W23](docs/findings/W23-update-tests.md)、[W25](docs/findings/W25-extra-staff.md) |
+| 更新出錯怎麼救？ How to recover from a bad update? | [W6](docs/findings/W06-recovery.md)、[W25](docs/findings/W25-extra-staff.md) |
 | 要測幾次？ How many tests? | [W7](docs/findings/W07-release-testing.md) |
 | 測試環境和現場不同怎麼辦？ What if tests differ from the field? | [W8](docs/findings/W08-simulation-gap.md) |
 | 任務怎麼派、放幾台？ How to dispatch, how many robots? | [W9](docs/findings/W09-multi-robot.md) |

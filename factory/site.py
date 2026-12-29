@@ -4,7 +4,7 @@ There is no map: traffic, and failed robots that block others (W12), are left ou
 minute. With every limit off this is W1 without an update, W5 and W6 with one.
 """
 from collections import deque
-from heapq import heapreplace
+from heapq import heapify, heapreplace
 from math import ceil, exp, log
 from random import Random
 from typing import NamedTuple
@@ -115,6 +115,14 @@ class Plan(NamedTuple):
     incidents: bool = True      # failures in one area and minute count as one, picked at random
 
 
+class Extra(NamedTuple):
+    """People called in to help the crew. They take over the queue in its order."""
+    people: int = 13
+    delay: int = 60             # minutes from the call until they start
+    queue: int = 0              # called when so many robots wait for a person; 0: when an update stops
+    stay: int = 480             # minutes; they may be called again afterwards
+
+
 class Evidence:
     """Evidence that the new version fails more often. Never reset."""
     RATIOS = (1.5, 2, 3, 5, 10)
@@ -185,13 +193,15 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                   trial=(30, 100), observe=120, robots=1000, staff=12, chargers=240, failure=.001,
                   buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None,
                   trace=None, newcomers=False, faults=None,
-                  bug=None, plan=None):
+                  bug=None, plan=None, extra=None, visits=None):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
 
     nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
     trace: a list that receives the number of robots on the new version at the end of each hour.
     faults: a Faults to replace W1's failures. Only hardware repairs can then lack a part.
     bug: a Bug of the new version. plan: a Plan, with strategy U8, makes it U9.
+    extra: an Extra crew. Not together with fewer staff at night. visits: a list that receives the
+    minutes at which it comes and goes.
     newcomers: U4 passes over robots that were on a charger before their batch opened.
     """
     checks = strategy in ("U2", "U4", "U5", *SIDE_BY_SIDE)
@@ -217,6 +227,9 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     if (plan and (strategy != "U8" or not 0 < plan.alpha < 1 or plan.held < 1)
             or bug and (bug.ratio < 1 or bug.onset < 0 or not 0 < bug.share <= 1)):
         raise ValueError("Check bug and plan")
+    if extra and (min(extra.people, extra.stay) < 1 or min(extra.delay, extra.queue) < 0
+                  or limits.night_staff):
+        raise ValueError("Check extra")
     draw = Random(seed).random
     # Separate streams, so that switching one limit never changes the draws of another.
     fault = Random(f"fault-{seed}").random
@@ -401,6 +414,36 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
         if finish is not None:
             done.setdefault(finish, []).append(robot)
 
+    calls = {}                                   # robot -> [asked, length, begin], in order of asking
+    come = go = None                             # minutes at which the extra crew comes and goes
+
+    def crew(t, people):
+        """From now on so many people: everything that has not begun is planned again."""
+        nonlocal waiting, in_repair
+        for robot in [r for r, (_, length, begin) in calls.items() if begin + length <= t]:
+            del calls[robot]
+        ends = sorted(begin + length for _, length, begin in calls.values() if begin <= t)[:people]
+        workers[:] = ends + [t] * (people - len(ends))
+        heapify(workers)
+        for robot, call in calls.items():
+            asked, length, before_ = call
+            if before_ <= t:
+                continue
+            begin = max(t, workers[0])
+            heapreplace(workers, begin + length)
+            if begin == before_:
+                continue
+            waits[waits_at[robot]] = begin - asked
+            waiting += (begin > minutes) - (before_ > minutes)
+            in_repair += ((begin <= minutes < begin + length)
+                          - (before_ <= minutes < before_ + length))
+            used["waiting_for_staff"] += min(begin, minutes) - min(before_, minutes)
+            since[robot] = call[2] = begin
+            done[before_ + length].remove(robot)
+            done.setdefault(begin + length, []).append(robot)
+
+    waits_at = {}
+
     def call_human(robot, reason, t, length):
         nonlocal waiting, in_repair
         if away:
@@ -410,6 +453,9 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             begin = max(t, workers[0])
             heapreplace(workers, begin + length)
         waits.append(begin - t)
+        if extra:
+            calls.pop(robot, None)
+            calls[robot], waits_at[robot] = [t, length, begin], len(waits) - 1
         waiting += begin > minutes
         in_repair += begin <= minutes < begin + length
         tick(robot)
@@ -732,6 +778,19 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 if strategy == "U2":
                     check_at = t + UPDATE + observe
             changed = True
+        if extra:
+            if go == t:
+                crew(t, staff)
+                go = None
+            if come == t:
+                crew(t, staff + extra.people)
+                come, go = None, t + extra.stay
+                if visits is not None:
+                    visits.append((t, min(go, minutes)))
+            elif come is None and go is None and (
+                    stop_minute == t if not extra.queue
+                    else sum(begin > t for *_, begin in calls.values()) >= extra.queue):
+                come = t + max(1, extra.delay)
         if t == dead_from:
             for robot in plugged:
                 paused[robot] = paused.get(robot, 0) + limits.power_cut

@@ -8,6 +8,7 @@ from reproduce import SCRIPTS, differences, published
 from experiments.w21_move_or_repair import cells, one as shift
 from experiments import w23_update_tests as w23
 from experiments.w24_deadlines import run as due
+from experiments.w25_extra_staff import run as helped
 from experiments.w23_update_tests import run as update_run
 from experiments.w13_robustness import CHANGES, enough, paired, run, verdict
 
@@ -218,6 +219,16 @@ class ReportTest(unittest.TestCase):
                     self.assertAlmostEqual(got, value, delta=.051)
         found, = rows("w24_shifts", jobs_per_hour="3200", repair_min="10", dispatch=four, way="tow", seed="3")
         self.assertEqual([str(round(v, 3)) for v in due((3200, 10, four, "tow", 3))], list(found.values())[5:])
+
+    def test_extra_staff(self):
+        def lost(call, version="late bug"):
+            return one("w25_summary", "lost_pct", call=call, version=version)
+        usual = "40 waiting, 26 people, 60 min"
+        self.says(f"損失由 {lost('no help'):.1f}% 降到 {lost(usual):.1f}%",
+                  f"仍少 {lost('update stops, 26 people, 60 min'):.1f}%")
+        self.assertEqual([r["result"] for r in rows("w25_claims")], ["yes", "yes", "no", "yes", "yes"])
+        found, = rows("w25_runs", call=usual, version="late bug", seed="4002")
+        self.assertEqual([str(round(v, 2)) for v in helped((usual, "late bug", 4002))], list(found.values())[3:])
 
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),

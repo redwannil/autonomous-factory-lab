@@ -3,7 +3,7 @@ from random import Random
 from statistics import mean
 
 from factory.charging import charge_after, charge_minutes, simulate_charging
-from factory.site import (AREAS, REAL_RATE, STATES, Bug, Evidence, Faults, Limits, Plan, simulate_site)
+from factory.site import (AREAS, REAL_RATE, STATES, Bug, Evidence, Extra, Faults, Limits, Plan, simulate_site)
 
 
 class FaultTest(unittest.TestCase):
@@ -102,6 +102,28 @@ class FaultTest(unittest.TestCase):
         for wrong in (dict(bug=Bug(.5)), dict(plan=Plan()), dict(bug=Bug(2, 0, 0.))):
             with self.assertRaises(ValueError):
                 simulate_site("U1", limits=Limits(charging=True), **wrong)
+
+    def test_extra_crew(self):
+        limits, visits = Limits(charging=True), []
+
+        def shift(extra, staff=6, seed=1, visits=None):
+            return simulate_site(failure=REAL_RATE, faults=Faults(), limits=limits, staff=staff, extra=extra,
+                                 seed=seed, visits=visits)
+        few, helped, many = shift(None), shift(Extra(6, 1, 1, 2880), visits=visits), shift(None, 12)
+        self.assertEqual(sum(helped.used.values()), 1000 * 2880)
+        self.assertGreaterEqual(min(helped.waits), 0)
+        self.assertEqual(len(visits), 1)
+        # Called at the first robot that waits, they do as well as if they had always been there
+        self.assertLess(mean(helped.waits), mean(few.waits) / 10)
+        self.assertAlmostEqual(helped.successes / many.successes, 1, delta=.002)
+        self.assertEqual(shift(None, 30), shift(Extra(5, 60, 900), 30))          # never called
+        leaving = shift(Extra(6, 30, 40, 120), visits=(again := []))             # they come and go
+        self.assertGreater(len(again), 1)
+        self.assertTrue(all(b - a <= 120 for a, b in again))
+        self.assertEqual(sum(leaving.used.values()), 1000 * 2880)
+        self.assertGreater(leaving.successes, few.successes)
+        with self.assertRaises(ValueError):
+            simulate_site(extra=Extra(0))
 
 
 if __name__ == "__main__":

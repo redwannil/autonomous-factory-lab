@@ -1,0 +1,49 @@
+call,version,runs,lost_pct,margin,worst_pct,runs_with_a_call,mean_person_hours
+no help,late bug,100,20.76,1.16,27.8,0,0
+no help,milder late bug,100,13.54,0.5,17.8,0,0
+no help,twice,100,2.0,0.78,15.1,0,0
+no help,good,100,0.0,0.01,0.2,0,0
+"update stops, 13 people, 60 min",late bug,100,18.76,1.41,27.8,71,57.3
+"update stops, 13 people, 60 min",milder late bug,100,13.26,0.61,17.8,23,14.7
+"update stops, 13 people, 60 min",twice,100,1.84,0.75,15.1,91,94.6
+"update stops, 13 people, 60 min",good,100,0.0,0.01,0.2,0,0.0
+"update stops, 26 people, 60 min",late bug,100,18.07,1.47,27.8,71,114.5
+"update stops, 26 people, 60 min",milder late bug,100,13.17,0.63,17.8,23,29.5
+"update stops, 26 people, 60 min",twice,100,1.82,0.74,15.1,91,189.3
+"update stops, 26 people, 60 min",good,100,0.0,0.01,0.2,0,0.0
+"update stops, 52 people, 60 min",late bug,100,17.58,1.5,27.8,71,229.1
+"update stops, 52 people, 60 min",milder late bug,100,13.11,0.65,17.8,23,59.0
+"update stops, 52 people, 60 min",twice,100,1.8,0.74,15.1,91,378.6
+"update stops, 52 people, 60 min",good,100,0.0,0.01,0.2,0,0.0
+"20 waiting, 26 people, 60 min",late bug,100,1.98,0.25,6.0,100,522.6
+"20 waiting, 26 people, 60 min",milder late bug,100,0.93,0.05,1.4,100,541.7
+"20 waiting, 26 people, 60 min",twice,100,0.2,0.06,1.0,85,331.6
+"20 waiting, 26 people, 60 min",good,100,-0.03,0.02,0.1,63,159.2
+"40 waiting, 26 people, 60 min",late bug,100,1.96,0.21,5.3,100,408.5
+"40 waiting, 26 people, 60 min",milder late bug,100,1.26,0.05,1.8,100,444.2
+"40 waiting, 26 people, 60 min",twice,100,0.28,0.08,1.3,40,143.9
+"40 waiting, 26 people, 60 min",good,100,-0.01,0.02,0.1,13,23.6
+"80 waiting, 26 people, 60 min",late bug,100,2.48,0.24,6.0,100,355.3
+"80 waiting, 26 people, 60 min",milder late bug,100,1.72,0.06,2.4,100,390.2
+"80 waiting, 26 people, 60 min",twice,100,0.52,0.15,2.4,26,95.1
+"80 waiting, 26 people, 60 min",good,100,0.0,0.01,0.2,0,0.0
+"40 waiting, 13 people, 60 min",late bug,100,5.99,0.73,13.6,100,227.7
+"40 waiting, 13 people, 60 min",milder late bug,100,1.98,0.13,4.2,100,224.5
+"40 waiting, 13 people, 60 min",twice,100,0.31,0.09,1.7,40,71.2
+"40 waiting, 13 people, 60 min",good,100,-0.01,0.02,0.1,13,11.8
+"40 waiting, 52 people, 60 min",late bug,100,1.3,0.1,2.5,100,802.2
+"40 waiting, 52 people, 60 min",milder late bug,100,1.12,0.06,1.6,100,857.5
+"40 waiting, 52 people, 60 min",twice,100,0.26,0.07,1.3,40,259.0
+"40 waiting, 52 people, 60 min",good,100,-0.01,0.02,0.1,13,47.3
+"40 waiting, 26 people, 30 min",late bug,100,1.75,0.19,4.9,100,439.1
+"40 waiting, 26 people, 30 min",milder late bug,100,1.02,0.04,1.4,100,476.2
+"40 waiting, 26 people, 30 min",twice,100,0.27,0.07,1.2,40,151.5
+"40 waiting, 26 people, 30 min",good,100,-0.02,0.02,0.1,13,24.0
+"40 waiting, 26 people, 240 min",late bug,100,4.43,0.47,10.3,100,341.8
+"40 waiting, 26 people, 240 min",milder late bug,100,2.93,0.14,4.5,100,345.7
+"40 waiting, 26 people, 240 min",twice,100,0.54,0.16,2.8,40,124.1
+"40 waiting, 26 people, 240 min",good,100,-0.0,0.01,0.1,11,20.9
+26 people always,late bug,100,5.92,0.76,14.1,0,0
+26 people always,milder late bug,100,1.14,0.1,2.6,0,0
+26 people always,twice,100,0.05,0.04,0.6,0,0
+26 people always,good,100,-0.13,0.02,-0.0,0,0
