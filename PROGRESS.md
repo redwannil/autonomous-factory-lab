@@ -95,3 +95,6 @@ Dashboard: W22's failures and U9 added, now the default; Node and Python agree o
 
 # 2026-12-29 — W25, extra repair staff
 E76 completed. Claims A, B, D and E hold, C does not. Calling 26 people when 40 robots wait for repair cuts the loss from a late bug from 20.8% to 2.0%; calling when the update stops leaves 18.1%. Without a bug the threshold of 40 still calls in 8% of runs, above the 5% set beforehand; 80 did not call in 100 runs and costs 0.5% more. The site model can now plan its repair queue again when people come or go; off by default, and all earlier tests pass. PIBT: with 160 new seeds the gap at 400 robots is 8% instead of 14%, and the tie-breaker is not the reason.
+
+# 2026-12-29 — W26, the two models joined
+E77 completed; claims A–E hold. The floor model is measured once and its curves go into the 1,000-robot model. Nine settings not used for the curves are predicted within 1.3 percentage points on average, 5.2 at most. A first set of curves from robots that never move again was too hopeful and was dropped. With the floor, a late bug costs 27.9% instead of 19.8%, blocked roads cost 4.7% a day with repair on site and 1.0% with towing, and help plus 200 robots held back keep the late bug at 2.1%. Reruns of W15, W20, W21, W22 and W25 gave identical files.

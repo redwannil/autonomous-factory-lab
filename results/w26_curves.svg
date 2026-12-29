@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 716" role="img" aria-label="一區停了幾台，還剩多少產量？· Output left when robots stand in the way">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">一區停了幾台，還剩多少產量？· Output left when robots stand in the way</text>
+<text x="20" y="52">一區每小時完成的任務，約 80 台在場 · Jobs per hour in one area with about 80 robots at work</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="660"/><text x="90.0" y="678" text-anchor="middle">0</text>
+<line class="grid" x1="283.8" x2="283.8" y1="90" y2="660"/><text x="283.8" y="678" text-anchor="middle">20</text>
+<line class="grid" x1="477.7" x2="477.7" y1="90" y2="660"/><text x="477.7" y="678" text-anchor="middle">40</text>
+<line class="grid" x1="671.5" x2="671.5" y1="90" y2="660"/><text x="671.5" y="678" text-anchor="middle">60</text>
+<text class="v" x="74" y="129" text-anchor="end">4,500</text>
+<text class="v" x="74" y="185" text-anchor="end">4,000</text>
+<text class="v" x="74" y="241" text-anchor="end">3,500</text>
+<text class="v" x="74" y="297" text-anchor="end">3,000</text>
+<text class="v" x="74" y="353" text-anchor="end">2,500</text>
+<text class="v" x="74" y="409" text-anchor="end">2,000</text>
+<text class="v" x="74" y="465" text-anchor="end">1,500</text>
+<text class="v" x="74" y="521" text-anchor="end">1,000</text>
+<text class="v" x="74" y="577" text-anchor="end">500</text>
+<text class="v" x="74" y="633" text-anchor="end">0</text>
+<line class="grid" x1="90" x2="720" y1="124.0" y2="124.0"/>
+<line class="grid" x1="90" x2="720" y1="180.0" y2="180.0"/>
+<line class="grid" x1="90" x2="720" y1="236.0" y2="236.0"/>
+<line class="grid" x1="90" x2="720" y1="292.0" y2="292.0"/>
+<line class="grid" x1="90" x2="720" y1="348.0" y2="348.0"/>
+<line class="grid" x1="90" x2="720" y1="404.0" y2="404.0"/>
+<line class="grid" x1="90" x2="720" y1="460.0" y2="460.0"/>
+<line class="grid" x1="90" x2="720" y1="516.0" y2="516.0"/>
+<line class="grid" x1="90" x2="720" y1="572.0" y2="572.0"/>
+<line class="grid" x1="90" x2="720" y1="628.0" y2="628.0"/>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">原地修 on site</text>
+<circle class="b" cx="231" cy="72" r="5"/><text x="242" y="76">先拖走 tow</text>
+<path class="line la" d="M90.0,155.3L99.7,191.1L109.4,219.7L138.5,286.0L186.9,371.3L283.8,508.6L380.8,569.9L477.7,596.5L574.6,607.3L671.5,614.8"/>
+<circle class="a ring" cx="90.0" cy="155.3" r="5"><title>0: 4221</title></circle>
+<circle class="a ring" cx="99.7" cy="191.1" r="5"><title>1: 3901</title></circle>
+<circle class="a ring" cx="109.4" cy="219.7" r="5"><title>2: 3645</title></circle>
+<circle class="a ring" cx="138.5" cy="286.0" r="5"><title>5: 3054</title></circle>
+<circle class="a ring" cx="186.9" cy="371.3" r="5"><title>10: 2292</title></circle>
+<circle class="a ring" cx="283.8" cy="508.6" r="5"><title>20: 1066</title></circle>
+<circle class="a ring" cx="380.8" cy="569.9" r="5"><title>30: 519</title></circle>
+<circle class="a ring" cx="477.7" cy="596.5" r="5"><title>40: 281</title></circle>
+<circle class="a ring" cx="574.6" cy="607.3" r="5"><title>50: 185</title></circle>
+<circle class="a ring" cx="671.5" cy="614.8" r="5"><title>60: 118</title></circle>
+<path class="line lb" d="M90.0,155.3L99.7,178.5L109.4,200.9L138.5,258.3L186.9,351.5L283.8,493.4L380.8,568.1L477.7,595.4L574.6,609.4L671.5,617.2"/>
+<circle class="b ring" cx="90.0" cy="155.3" r="5"><title>0: 4221</title></circle>
+<circle class="b ring" cx="99.7" cy="178.5" r="5"><title>1: 4013</title></circle>
+<circle class="b ring" cx="109.4" cy="200.9" r="5"><title>2: 3813</title></circle>
+<circle class="b ring" cx="138.5" cy="258.3" r="5"><title>5: 3301</title></circle>
+<circle class="b ring" cx="186.9" cy="351.5" r="5"><title>10: 2469</title></circle>
+<circle class="b ring" cx="283.8" cy="493.4" r="5"><title>20: 1202</title></circle>
+<circle class="b ring" cx="380.8" cy="568.1" r="5"><title>30: 535</title></circle>
+<circle class="b ring" cx="477.7" cy="595.4" r="5"><title>40: 291</title></circle>
+<circle class="b ring" cx="574.6" cy="609.4" r="5"><title>50: 166</title></circle>
+<circle class="b ring" cx="671.5" cy="617.2" r="5"><title>60: 97</title></circle>
+<text x="405.0" y="702" text-anchor="middle">機器人台數 · Robots</text></svg>

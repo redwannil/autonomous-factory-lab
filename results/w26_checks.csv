@@ -1,0 +1,10 @@
+hours_between_failures,repair_min,staff,way,mean_standing,lost_pct,predicted_pct,difference
+50,10,2,on_site,0.3,2.7,2.4,-0.3
+20,10,3,on_site,0.8,5.9,5.5,-0.4
+10,40,2,on_site,10.0,46.5,44.2,-2.3
+20,60,2,on_site,4.8,27.3,25.3,-2.0
+30,5,1,on_site,0.4,2.8,3.0,0.2
+5,20,4,on_site,10.4,50.8,45.6,-5.2
+20,40,2,tow,2.8,13.1,13.7,0.6
+5,20,4,tow,9.1,38.2,38.1,-0.1
+10,10,3,tow,1.1,6.7,6.4,-0.3

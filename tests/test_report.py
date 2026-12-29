@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from reproduce import SCRIPTS, differences, published
 from experiments.w21_move_or_repair import cells, one as shift
-from experiments import w23_update_tests as w23
+from experiments import w23_update_tests as w23, w26_joined as w26
 from experiments.w24_deadlines import run as due
 from experiments.w25_extra_staff import run as helped
 from experiments.w23_update_tests import run as update_run
@@ -229,6 +229,21 @@ class ReportTest(unittest.TestCase):
         self.assertEqual([r["result"] for r in rows("w25_claims")], ["yes", "yes", "no", "yes", "yes"])
         found, = rows("w25_runs", call=usual, version="late bug", seed="4002")
         self.assertEqual([str(round(v, 2)) for v in helped((usual, "late bug", 4002))], list(found.values())[3:])
+
+    def test_joined_models(self):
+        def lost(floor, strategy="U9", help="no"):
+            return one("w26_updates", "lost_pct", floor=floor, strategy=strategy, help=help, version="late bug")
+        idle = [one("w26_staff", "lost_pct", floor=f, staff="13") for f in ("on site", "tow")]
+        self.says(f"同樣的錯誤少 {lost('on site'):.1f}%，不是 {lost('no map'):.1f}%",
+                  f"可壓到 {lost('on site', 'U9, 200 held', 'yes'):.1f}%",
+                  f"擋路讓全廠少 {idle[0]:.1f}%，先拖走只少 {idle[1]:.1f}%")
+        self.assertEqual({r["result"] for r in rows("w26_claims")}, {"yes"})
+        # The curves in the file are those that the site used
+        share = tuple((float(r["standing"]), float(r["output_per_working_robot"]))
+                      for r in rows("w26_curves", way="on_site"))
+        got = [w26.site((w26.Floor(share), "no update", "good", False, 13, s))[0]
+               / w26.site((None, "no update", "good", False, 13, s))[0] for s in range(4300, 4306)]
+        self.assertAlmostEqual(100 * (1 - sum(got) / len(got)), idle[0], delta=.6)
 
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),

@@ -1,0 +1,46 @@
+floor,strategy,help,version,lost_pct,margin,stopped_pct,median_hours_to_stop
+no map,U5,no,good,0.01,0.01,6,15.8
+no map,U5,no,twice,0.23,0.04,100,15.7
+no map,U5,no,late bug,19.93,1.17,8,15.8
+no map,U9,no,good,0.01,0.01,1,12.5
+no map,U9,yes,good,0.0,0.01,1,12.5
+no map,U9,no,twice,2.83,0.88,82,10.7
+no map,U9,yes,twice,0.39,0.09,86,11.0
+no map,U9,no,late bug,19.75,1.42,72,35.7
+no map,U9,yes,late bug,2.17,0.25,93,33.7
+no map,"U9, 200 held",no,good,0.0,0.01,0,
+no map,"U9, 200 held",yes,good,-0.01,0.02,0,
+no map,"U9, 200 held",no,twice,0.55,0.19,100,11.6
+no map,"U9, 200 held",yes,twice,0.2,0.04,100,11.6
+no map,"U9, 200 held",no,late bug,3.6,0.5,100,25.6
+no map,"U9, 200 held",yes,late bug,0.45,0.03,100,25.3
+on site,U5,no,good,0.01,0.03,9,16.2
+on site,U5,no,twice,0.64,0.12,100,16.2
+on site,U5,no,late bug,22.57,1.8,14,16.2
+on site,U9,no,good,0.01,0.03,0,
+on site,U9,yes,good,0.0,0.03,0,
+on site,U9,no,twice,4.29,1.11,81,10.9
+on site,U9,yes,twice,1.89,0.43,87,11.7
+on site,U9,no,late bug,27.89,1.01,38,40.1
+on site,U9,yes,late bug,6.54,0.45,88,36.4
+on site,"U9, 200 held",no,good,0.01,0.03,0,
+on site,"U9, 200 held",yes,good,-0.0,0.03,0,
+on site,"U9, 200 held",no,twice,1.17,0.27,100,12.1
+on site,"U9, 200 held",yes,twice,0.94,0.2,99,11.9
+on site,"U9, 200 held",no,late bug,6.71,0.75,100,27.4
+on site,"U9, 200 held",yes,late bug,2.07,0.12,100,25.9
+tow,U5,no,good,-0.01,0.02,5,15.9
+tow,U5,no,twice,0.59,0.12,100,16.0
+tow,U5,no,late bug,24.79,1.45,8,16.0
+tow,U9,no,good,-0.0,0.02,0,
+tow,U9,yes,good,-0.02,0.03,0,
+tow,U9,no,twice,3.11,1.06,87,9.7
+tow,U9,yes,twice,0.84,0.24,88,9.8
+tow,U9,no,late bug,28.24,1.11,38,40.0
+tow,U9,yes,late bug,4.13,0.34,92,34.6
+tow,"U9, 200 held",no,good,0.01,0.02,0,
+tow,"U9, 200 held",yes,good,0.0,0.03,0,
+tow,"U9, 200 held",no,twice,0.86,0.31,100,10.4
+tow,"U9, 200 held",yes,twice,0.49,0.12,99,10.3
+tow,"U9, 200 held",no,late bug,6.76,0.78,100,26.7
+tow,"U9, 200 held",yes,late bug,1.23,0.08,100,25.7
