@@ -1,8 +1,8 @@
 # 限制總表 · Limitations in one place
 
-彙整 W1–W23 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
+彙整 W1–W24 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
 
-Collected from the W1–W23 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
+Collected from the W1–W24 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
 
 ## 可能太樂觀 · Likely too optimistic
 真實情況可能比報告更差。Reality is likely to be worse than reported.
@@ -42,7 +42,7 @@ Collected from the W1–W23 findings. **Directions are reasoning, not measuremen
 | 沒有價格 No prices | W3, W6, W7, W12 |
 | 只有兩種場地：單行道與一個雙向道場地 Two floors only: one-way, and one with two-way roads | W9–W14, W19 |
 | 雙向道只能在標示的格子迴轉，不能超車 On two-way roads robots turn only at marked cells and never overtake | W19 |
-| 封閉的停靠點可以改做別處，不算延誤 Work at closed stops is replaced at no cost | W21 |
+| 封閉的停靠點可以改做別處，不算延誤（已在 W24 測試）Work at closed stops is replaced at no cost (tested in W24) | W21 |
 | 移開時間、禁區大小沒有實測 Moving times and closed zones are not measured | W21 |
 | 轉彎不花時間 Turning takes no time | W9–W21 |
 | 每種情境的嚴重程度是自選的 The severity of each scenario is chosen | W16, W17 |

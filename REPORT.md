@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W23。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W24。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W23. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W24. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -43,6 +43,7 @@ Simulation answers to questions about running a robot factory, W1 to W23. Every 
 - **人數相同時，先把故障車移開都比原地修理好：** 兩種場地、三種走法、三種台數，在測過的 36 種比較中全部成立。這部分來自假設：移開只要 1 分鐘、一定成功，之後不再影響交通。**With equal staff, moving a failed robot off the road first always beat repairing it on site**: all 36 comparisons over two floors, three routes and three fleet sizes. Part of this follows from the assumption that a move takes 1 minute, always works and no longer affects traffic. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
 - **先清路大約抵得上第二個人，或更好。** 1 人先移開，和 2 人原地修理相比：多數情況較好，在單行道且機器人會避塞車時分不出高下。只比過 1 人對 2 人。**Clearing the road first is worth about a second person, or more.** One person moving first does better than two on site in most cases; on the one-way floor with robots that avoid queues no difference was found. Only one against two was compared. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
 - **第二版模型更正了大小：** 人有禁區、拖車占路、機器人會讓路。修 5 分鐘以上，拖走仍較好，但修 10 分鐘時只多約 1.5%；修 2 分鐘以內差不多。**不派車去封閉的點更重要，多約 13%。** **A second model corrects the size**: people close the road round them, towing uses the road and robots yield. Towing is still better from 5 minutes of repair, but by only about 1.5% at 10 minutes, and about equal up to 2. **Not sending robots to closed stops matters more: about 13%.** ([W21](docs/findings/W21-move-or-repair.md))
+- **任務有交期時，派工更重要：** 每小時 3,200 件、修 10 分鐘時，照樣派車去封閉的點有 17.5% 的任務遲到，等開放再派並限制台數是 0.7%。很忙又修得久時，還是要拖走。**When every job is due, dispatch matters more**: 17.5% of jobs are late if robots are sent to closed stops, 0.7% if they wait and at most 4 go at once. Towing still matters when it is busy and repairs are long. ([W24](docs/findings/W24-deadlines.md))
 
 ### 4. 測試通過不等於安全 · Passing tests is not safety
 - 「有問題才擋」的測試只跑 1,000 次，失敗率加倍的版本有 95% 會過關。A 1,000-test check that blocks only on evidence of harm passes 95% of versions that fail twice as often. ([W7](docs/findings/W07-release-testing.md))
@@ -107,7 +108,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 | 兩家廠牌要共享什麼？ What should two vendors share? | [W10](docs/findings/W10-interoperability.md) |
 | 多久回報一次？ How often to report? | [W11](docs/findings/W11-observability.md) |
 | 接下來該加什麼？ What to add next? | [W12](docs/findings/W12-production-readiness.md) |
-| 故障車先修還是先移？ Repair a failed robot or move it first? | [W21](docs/findings/W21-move-or-repair.md)，舊版 older: [W14](docs/findings/W14-detour.md)、[W19](docs/findings/W19-two-way.md) |
+| 故障車先修還是先移？ Repair a failed robot or move it first? | [W21](docs/findings/W21-move-or-repair.md)、[W24](docs/findings/W24-deadlines.md)，舊版 older: [W14](docs/findings/W14-detour.md)、[W19](docs/findings/W19-two-way.md) |
 | 哪些問題合在一起會更糟？ Which problems get worse together? | [W16](docs/findings/W16-scenarios.md)、[W22](docs/findings/W22-measured-faults.md) |
 
 ## 限制與外部回饋 · Limitations and feedback

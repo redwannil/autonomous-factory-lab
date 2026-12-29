@@ -87,9 +87,9 @@ W6 covers failed installs, failed rollbacks and lost connections; W7 regression 
 # Open questions
 - [x] Let robots plan around a blocked cell and repeat W12: the untested assumption most likely to change conclusions. Done in W14.
 - [x] A second floor with two-way roads. Done in W19.
-- [ ] An established multi-robot path planner for comparison.
+- [x] An established multi-robot path planner for comparison. Done in W20 and W21.
 - [ ] Join the floor and the 1,000-robot model, so that failed updates can block roads.
-- [ ] Failures and lost links that hit many robots at once.
+- [x] Failures and lost links that hit many robots at once. Done in W22 and W23.
 - [ ] First independent reproduction and outside comments on the assumptions.
 
 # Follow-up — W14 detours
@@ -127,6 +127,7 @@ Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
 - [x] E73 Updates: one cumulative test for the whole rollout, a 50% stage, a larger stratified control group, curves over many kinds of bad version. Repeat W17.
 - [ ] Why is our PIBT 14% below the published curve at 400 robots?
 - [ ] One person towing against two repairing on site, in the second model.
-- [ ] Jobs with deadlines: what does avoiding closed stops cost then?
-- [ ] Failures of W22 in the dashboard, with charging to 80%.
+- [x] Jobs with deadlines: what does avoiding closed stops cost then? Done in W24.
+- [x] Failures of W22 and U9 in the dashboard.
+- [ ] Charging to 80% in the 1,000-robot model and the dashboard.
 - [ ] Extra repair staff during a rollback: how many, for how long? (W23, quick check only)
