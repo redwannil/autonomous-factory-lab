@@ -1,8 +1,8 @@
 # 限制總表 · Limitations in one place
 
-彙整 W1–W26 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
+彙整 W1–W27 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
 
-Collected from the W1–W26 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
+Collected from the W1–W27 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
 
 ## 可能太樂觀 · Likely too optimistic
 真實情況可能比報告更差。Reality is likely to be worse than reported.
@@ -45,6 +45,7 @@ Collected from the W1–W26 findings. **Directions are reasoning, not measuremen
 | 封閉的停靠點可以改做別處，不算延誤（已在 W24 測試）Work at closed stops is replaced at no cost (tested in W24) | W21 |
 | 臨時支援的人一定叫得到，能力相同 Extra people can always be found and are as able as the crew | W25 |
 | 每區場地相同，用平均曲線接上地圖 Every area has the same layout, joined through average curves | W26 |
+| 沒有算充電樁價格和電池壽命 Charger prices and battery ageing left out | W2、W22、W27 |
 | 移開時間、禁區大小沒有實測 Moving times and closed zones are not measured | W21 |
 | 轉彎不花時間 Turning takes no time | W9–W21 |
 | 每種情境的嚴重程度是自選的 The severity of each scenario is chosen | W16, W17 |

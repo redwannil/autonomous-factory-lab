@@ -1,5 +1,7 @@
 # 故障更像實測時，結論還成立嗎？· Do the findings hold with failures closer to measured ones?
 
+> **更新 Update（2026-12-29）：** 「充到 80% 就走」在 1,000 台的完整模型也成立。見 [W27](W27-loose-ends.md)。Leaving at 80% also holds in the full model of 1,000 robots.
+
 W1、W2、W16 假設故障彼此獨立、每次修 10 分鐘、斷線一次 60 分鐘。讀過文獻後，這裡換成較接近實測的數字重測。判定規則在正式種子執行前寫好，但寫的時候已看過試跑結果。
 
 W1, W2 and W16 assume independent failures, 10-minute repairs and 60-minute gaps in the connection. Here they are tested again with values closer to the literature. The rules were written before the published seeds were run, but after trial runs.

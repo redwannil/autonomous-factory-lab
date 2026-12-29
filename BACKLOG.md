@@ -115,8 +115,9 @@ Question: how can 1,000 robots all get new software without interrupting product
 - [x] E67 Fleet size on two-way roads: the peak remains.
 - [x] E68 Clearing first on two-way roads: wins 18 of 18; W14's tie does not hold.
 - [x] E69 A failure costs 15–35 times its down time with fixed routes.
-- [ ] Is it the cells with a single way out that break the tie? Same floor with turning at every cell.
-- [ ] Route "queues" above 80 robots on the one-way floor.
+- [x] Is it the cells with a single way out that break the tie? Mostly not. Done in W27.
+- [ ] Then why does moving first still win on two-way roads when robots avoid queues?
+- [x] Route "queues" above 80 robots on the one-way floor. Done in W27.
 
 # Second version of the models — after reading the literature
 Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
@@ -125,10 +126,11 @@ Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
 - [x] E71 Move first or repair on site: closed zone around people, tow trip on the road, failed moves, small stops and hardware failures. Find the break-even repair and moving times.
 - [x] E72 1,000 robots: clustered failures, two failure types, repair times that vary, short link losses, faster charging. Repeat W1, W2 and W16.
 - [x] E73 Updates: one cumulative test for the whole rollout, a 50% stage, a larger stratified control group, curves over many kinds of bad version. Repeat W17.
-- [ ] Why is our PIBT 8 to 14% below the published curve at 400 robots? Not the tie-breaker; part of it is chance (see W20).
-- [ ] One person towing against two repairing on site, in the second model.
+- [x] Why is our PIBT below the published curve at 400 robots? Dead ends bring everyone to a halt, which sets the mean (W27).
+- [ ] Why does ours halt a little earlier at 400 robots? About 11% is left.
+- [x] One person towing against two repairing on site, in the second model. Done in W27.
 - [x] Jobs with deadlines: what does avoiding closed stops cost then? Done in W24.
 - [x] Failures of W22 and U9 in the dashboard.
-- [ ] Charging to 80% in the 1,000-robot model and the dashboard.
+- [x] Charging to 80% in the 1,000-robot model and the dashboard. Done in W27.
 - [ ] The floor of W26 in the dashboard.
 - [x] Extra repair staff during a rollback: how many, for how long? Done in W25.

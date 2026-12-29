@@ -308,3 +308,9 @@ Bold = peak; ↑ = still rising at the largest fleet; – = not run. "Side bays 
 **通用更正 General**：`gaps-planning.md` §1 Silver 一列的「讀到」可改為全文 the Silver row can now say "full text"。
 
 沒有發現問題的句子 Checked and correct：Stern 2019；Chen 2024；Zang 2025 的 30.75%；winPIBT；Fioravantes 的「k 次最多多 k 步」· "at most k steps for k breakdowns"（只看摘要層級 abstract level）。
+
+## 補充 2026-12-29：死路與 PIBT · Addendum: dead ends and PIBT
+
+- [Matsui, Improvement of PIBT-based Solution Method for Lifelong MAPD Problems to Extend Applicable Graphs, 2025](https://www.scitepress.org/Papers/2025/132438/132438.pdf)：為有死路的地圖加入換位操作。讀了摘要與部分段落。Adds a swap operation for maps with dead ends. Abstract and parts read.
+- [Okumura & Nagai 2025](https://arxiv.org/abs/2505.12623) 圖 4 的數值改由 PDF 向量圖量出；作者公開的程式只閱讀，沒有執行。Fig. 4 was measured from the vector figure; the authors' published program was read, not run.
+- 關係 Relation：[W27](../findings/W27-loose-ends.md) B。

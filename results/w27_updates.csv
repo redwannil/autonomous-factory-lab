@@ -1,0 +1,13 @@
+charging,version,lost_pct,margin,hours_to_95pct
+"straight line, 100%",good,0.0,0.01,19.7
+"straight line, 100%",twice,2.16,0.77,
+"straight line, 100%",late bug,20.6,1.28,
+"slower above 80%, 100%",good,0.0,0.01,19.8
+"slower above 80%, 100%",twice,2.26,0.76,
+"slower above 80%, 100%",late bug,20.6,1.12,
+"slower above 80%, 80%",good,0.0,0.01,16.3
+"slower above 80%, 80%",twice,3.22,1.03,
+"slower above 80%, 80%",late bug,22.5,1.48,
+"slower above 80%, 60%",good,0.0,0.01,13.0
+"slower above 80%, 60%",twice,4.87,1.22,
+"slower above 80%, 60%",late bug,23.03,1.75,

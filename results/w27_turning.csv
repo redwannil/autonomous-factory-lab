@@ -1,0 +1,7 @@
+floor,robots,two_on_site_per_hour,one_moving_first_pct,margin
+turning at marked cells,26,1052,2.8,0.5
+turning at marked cells,38,1384,5.5,0.7
+turning at marked cells,51,1641,7.1,0.9
+turning at every cell,26,1095,2.5,0.4
+turning at every cell,38,1450,3.9,0.6
+turning at every cell,51,1710,6.3,0.9

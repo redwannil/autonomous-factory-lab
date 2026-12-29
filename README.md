@@ -46,6 +46,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W24 | [任務有交期時的派工 Dispatch when jobs are due](docs/findings/W24-deadlines.md) | `python3 -m experiments.w24_deadlines` |
 | W25 | [更新出錯時叫人支援 Calling help for a bad update](docs/findings/W25-extra-staff.md) | `python3 -m experiments.w25_extra_staff` |
 | W26 | [地圖和 1,000 台接起來 The floor and 1,000 robots joined](docs/findings/W26-joined.md) | `python3 -m experiments.w26_joined` |
+| W27 | [五個留下的小問題 Five loose ends](docs/findings/W27-loose-ends.md) | `python3 -m experiments.w27_loose_ends` |
 
 ## 重跑並比對 · Reproduce and compare
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 716" role="img" aria-label="死路讓整場卡死 · Dead ends bring everyone to a halt">
+<style>
+text{font-family:system-ui,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;fill:#666}
+.bg{fill:#fff}.t{font-size:17px;font-weight:600;fill:#191919}.v{fill:#191919}
+.grid{stroke:#e5e5e5}.med{stroke:#191919;stroke-width:2}.link{stroke:#c4c4c4;stroke-width:2}
+.a{fill:#257de0}.b{fill:#f47230}.ring{stroke:#fff;stroke-width:2}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.bg{fill:#191919}.t,.v{fill:#efefef}
+.grid{stroke:#333}.med{stroke:#efefef}.link{stroke:#555}.a{fill:#338ced}.b{fill:#e76624}.ring{stroke:#191919}}
+.c{fill:#00b894}.d{fill:#f2a600}.la{stroke:#257de0}.lb{stroke:#f47230}.lc{stroke:#00b894}.line{fill:none;stroke-width:2;stroke-linejoin:round}.limit{fill:none;stroke:#666;stroke-width:1.5;stroke-dasharray:6 4}@media(prefers-color-scheme:dark){.c{fill:#00a888}.d{fill:#d28e05}.la{stroke:#338ced}.lb{stroke:#e76624}.lc{stroke:#00a888}.limit{stroke:#9c9c9c}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<text class="t" x="20" y="30">死路讓整場卡死 · Dead ends bring everyone to a halt</text>
+<text x="20" y="52">公開地圖，400 台，每步到達的目標 · Public map, 400 robots, goals per tick</text>
+<line class="grid" x1="90.0" x2="90.0" y1="90" y2="660"/><text x="90.0" y="678" text-anchor="middle">0</text>
+<line class="grid" x1="247.5" x2="247.5" y1="90" y2="660"/><text x="247.5" y="678" text-anchor="middle">3</text>
+<line class="grid" x1="405.0" x2="405.0" y1="90" y2="660"/><text x="405.0" y="678" text-anchor="middle">6</text>
+<line class="grid" x1="562.5" x2="562.5" y1="90" y2="660"/><text x="562.5" y="678" text-anchor="middle">9</text>
+<line class="grid" x1="720.0" x2="720.0" y1="90" y2="660"/><text x="720.0" y="678" text-anchor="middle">12</text>
+<text class="v" x="74" y="129" text-anchor="end">100 步</text>
+<text class="v" x="74" y="185" text-anchor="end">200 步</text>
+<text class="v" x="74" y="241" text-anchor="end">300 步</text>
+<text class="v" x="74" y="297" text-anchor="end">400 步</text>
+<text class="v" x="74" y="353" text-anchor="end">500 步</text>
+<text class="v" x="74" y="409" text-anchor="end">600 步</text>
+<text class="v" x="74" y="465" text-anchor="end">700 步</text>
+<text class="v" x="74" y="521" text-anchor="end">800 步</text>
+<text class="v" x="74" y="577" text-anchor="end">900 步</text>
+<text class="v" x="74" y="633" text-anchor="end">1000 步</text>
+<circle class="a" cx="26" cy="72" r="5"/><text x="37" y="76">死路可當目標 dead ends as goals</text>
+<circle class="b" cx="286" cy="72" r="5"/><text x="297" y="76">不可 not</text>
+<circle class="a" cx="606.3" cy="105.0" r="4.5"><title>死路可當目標 dead ends as goals: 9.8342</title></circle><text class="v" x="615.3" y="109.0" style="font-size:11px">9.8</text>
+<circle class="b" cx="610.4" cy="127.0" r="4.5"><title>不可 not: 9.9126</title></circle><text class="v" x="619.4" y="131.0" style="font-size:11px">9.9</text>
+<circle class="a" cx="643.6" cy="161.0" r="4.5"><title>死路可當目標 dead ends as goals: 10.5439</title></circle><text class="v" x="652.6" y="165.0" style="font-size:11px">10.5</text>
+<circle class="b" cx="654.3" cy="183.0" r="4.5"><title>不可 not: 10.7489</title></circle><text class="v" x="663.3" y="187.0" style="font-size:11px">10.7</text>
+<circle class="a" cx="596.4" cy="217.0" r="4.5"><title>死路可當目標 dead ends as goals: 9.6455</title></circle><text class="v" x="605.4" y="221.0" style="font-size:11px">9.6</text>
+<circle class="b" cx="655.8" cy="239.0" r="4.5"><title>不可 not: 10.7774</title></circle><text class="v" x="664.8" y="243.0" style="font-size:11px">10.8</text>
+<circle class="a" cx="456.8" cy="273.0" r="4.5"><title>死路可當目標 dead ends as goals: 6.9868</title></circle><text class="v" x="465.8" y="277.0" style="font-size:11px">7.0</text>
+<circle class="b" cx="655.0" cy="295.0" r="4.5"><title>不可 not: 10.7619</title></circle><text class="v" x="664.0" y="299.0" style="font-size:11px">10.8</text>
+<circle class="a" cx="292.6" cy="329.0" r="4.5"><title>死路可當目標 dead ends as goals: 3.8586</title></circle><text class="v" x="301.6" y="333.0" style="font-size:11px">3.9</text>
+<circle class="b" cx="653.2" cy="351.0" r="4.5"><title>不可 not: 10.7272</title></circle><text class="v" x="662.2" y="355.0" style="font-size:11px">10.7</text>
+<circle class="a" cx="188.1" cy="385.0" r="4.5"><title>死路可當目標 dead ends as goals: 1.8684</title></circle><text class="v" x="197.1" y="389.0" style="font-size:11px">1.9</text>
+<circle class="b" cx="652.5" cy="407.0" r="4.5"><title>不可 not: 10.714500000000001</title></circle><text class="v" x="661.5" y="411.0" style="font-size:11px">10.7</text>
+<circle class="a" cx="135.5" cy="441.0" r="4.5"><title>死路可當目標 dead ends as goals: 0.8661</title></circle><text class="v" x="144.5" y="445.0" style="font-size:11px">0.9</text>
+<circle class="b" cx="652.0" cy="463.0" r="4.5"><title>不可 not: 10.7054</title></circle><text class="v" x="661.0" y="467.0" style="font-size:11px">10.7</text>
+<circle class="a" cx="114.1" cy="497.0" r="4.5"><title>死路可當目標 dead ends as goals: 0.4598</title></circle><text class="v" x="123.1" y="501.0" style="font-size:11px">0.5</text>
+<circle class="b" cx="652.4" cy="519.0" r="4.5"><title>不可 not: 10.713199999999999</title></circle><text class="v" x="661.4" y="523.0" style="font-size:11px">10.7</text>
+<circle class="a" cx="106.8" cy="553.0" r="4.5"><title>死路可當目標 dead ends as goals: 0.3204</title></circle><text class="v" x="115.8" y="557.0" style="font-size:11px">0.3</text>
+<circle class="b" cx="657.5" cy="575.0" r="4.5"><title>不可 not: 10.8103</title></circle><text class="v" x="666.5" y="579.0" style="font-size:11px">10.8</text>
+<circle class="a" cx="102.0" cy="609.0" r="4.5"><title>死路可當目標 dead ends as goals: 0.2284</title></circle><text class="v" x="111.0" y="613.0" style="font-size:11px">0.2</text>
+<circle class="b" cx="655.4" cy="631.0" r="4.5"><title>不可 not: 10.7695</title></circle><text class="v" x="664.4" y="635.0" style="font-size:11px">10.8</text>
+<text x="405.0" y="702" text-anchor="middle">每步到達的目標 · Goals per tick</text></svg>

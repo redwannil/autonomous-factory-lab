@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W26。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W27。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W26. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W27. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -34,6 +34,7 @@ Simulation answers to questions about running a robot factory, W1 to W26. Every 
 - **故障更像實測時，12 人不再夠：** 小停頓和硬體故障混合、平均 2 台一起壞、人要走 2 分鐘，中位數變成 8.8 分鐘；16 人才降到 0.7。**With failures closer to measured ones, 12 people are no longer enough**: the median becomes 8.8 minutes, and 16 people bring it to 0.7. ([W22](docs/findings/W22-measured-faults.md))
 - 全部滿電開班時，210 座充電樁平均要等 95.5 分鐘，因為大家同時沒電。只錯開第一次充電，就降到 1.4 分鐘；但開班電量本來就分散時，錯開反而更差。From a full start, 210 chargers mean a 95.5-minute wait because all run low together. Staggering the first visit cuts it to 1.4, but makes things worse when charge is already mixed. ([W2](docs/findings/W02-charging.md))
 - 充到 80% 就走，180 座樁做的工作比充滿時的 240 座多。Leaving the charger at 80%, 180 chargers do more work than 240 at 100%. ([W22](docs/findings/W22-measured-faults.md))
+- **1,000 台也一樣：** 充到 80% 時，180 座樁比充滿時的 240 座多做 2.7%，更新也早約 3.5 小時完成；壞版本則擴散得稍快。**The same holds for 1,000 robots**: at 80%, 180 chargers do 2.7% more than 240 at 100%, and updates finish about 3.5 hours sooner, though a bad version spreads slightly faster. ([W27](docs/findings/W27-loose-ends.md))
 - 同樣遺失 5% 的回報、10 秒回報一次、連續 5 次沒收到就示警：零星遺失幾乎沒有誤報，60 秒的斷線則每小時約 1,417 次。At the same 5% loss, 10-second reports and five misses give almost no false alarms with single losses and about 1,417 an hour with 60-second outages. ([W11](docs/findings/W11-observability.md))
 
 ### 2. 先找瓶頸，再加資源 · Find the limit before adding
@@ -44,6 +45,7 @@ Simulation answers to questions about running a robot factory, W1 to W26. Every 
 - 60 台機器人原地修理時，機器人只有約 0.7% 的時間故障或維修，產量卻少了約 25%，因為故障車擋住道路。機器人會避開故障車和塞車時，仍少約 7%。With on-site repair, 60 robots are out of work about 0.7% of the time, yet output falls about 25%, because failed robots block the road; about 7% if robots avoid failures and queues. ([W12](docs/findings/W12-production-readiness.md), [W14](docs/findings/W14-detour.md))
 - **人數相同時，先把故障車移開都比原地修理好：** 兩種場地、三種走法、三種台數，在測過的 36 種比較中全部成立。這部分來自假設：移開只要 1 分鐘、一定成功，之後不再影響交通。**With equal staff, moving a failed robot off the road first always beat repairing it on site**: all 36 comparisons over two floors, three routes and three fleet sizes. Part of this follows from the assumption that a move takes 1 minute, always works and no longer affects traffic. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
 - **先清路大約抵得上第二個人，或更好。** 1 人先移開，和 2 人原地修理相比：多數情況較好，在單行道且機器人會避塞車時分不出高下。只比過 1 人對 2 人。**Clearing the road first is worth about a second person, or more.** One person moving first does better than two on site in most cases; on the one-way floor with robots that avoid queues no difference was found. Only one against two was compared. ([W14](docs/findings/W14-detour.md), [W19](docs/findings/W19-two-way.md))
+- **新模型裡也是：** 1 人拖走和 2 人原地修差不多，平均修 40 分鐘時多 1.7–2.9%。**So too in the second model**: one person towing matches two on site, and does 1.7 to 2.9% more when repairs take 40 minutes. ([W27](docs/findings/W27-loose-ends.md))
 - **第二版模型更正了大小：** 人有禁區、拖車占路、機器人會讓路。修 5 分鐘以上，拖走仍較好，但修 10 分鐘時只多約 1.5%；修 2 分鐘以內差不多。**不派車去封閉的點更重要，多約 13%。** **A second model corrects the size**: people close the road round them, towing uses the road and robots yield. Towing is still better from 5 minutes of repair, but by only about 1.5% at 10 minutes, and about equal up to 2. **Not sending robots to closed stops matters more: about 13%.** ([W21](docs/findings/W21-move-or-repair.md))
 - **1,000 台時，先拖走每天都划算：** 不更新、原地修時，擋路讓全廠少 4.7%，先拖走只少 1.0%；加人幾乎沒有幫助。**With 1,000 robots towing pays every day**: blocked roads cost 4.7% with repair on site and 1.0% with towing, while more staff hardly help. ([W26](docs/findings/W26-joined.md))
 - **任務有交期時，派工更重要：** 每小時 3,200 件、修 10 分鐘時，照樣派車去封閉的點有 17.5% 的任務遲到，等開放再派並限制台數是 0.7%。很忙又修得久時，還是要拖走。**When every job is due, dispatch matters more**: 17.5% of jobs are late if robots are sent to closed stops, 0.7% if they wait and at most 4 go at once. Towing still matters when it is busy and repairs are long. ([W24](docs/findings/W24-deadlines.md))
@@ -59,6 +61,7 @@ Simulation answers to questions about running a robot factory, W1 to W26. Every 
 - 兩家廠牌共 40 台：只共享任務，完成約 37%；只共享交通資訊，全部完成。但 20 台以下，共享任務比較有用。Two vendors with 40 robots complete about 37% when sharing only jobs and everything when sharing only traffic. Up to 20 robots, sharing jobs helps more. ([W10](docs/findings/W10-interoperability.md))
 - 機器人必須等前一格空了才能進時，兩種場地都有台數上限，之後越加越少。允許緊跟前車時，高峰會延後很多。Where a robot must wait until the next cell is empty, both floors have a largest useful fleet, after which output falls. If robots may follow each other the peak comes much later. ([W12](docs/findings/W12-production-readiness.md), [W19](docs/findings/W19-two-way.md))
 - 換成兩種已發表的規劃方法，到每 100 格約 50 台都沒看到高峰；不可緊跟時，高峰在 8–15 台。With two published planners no peak appears up to about 50 robots per 100 cells; without following it lies at 8–15. ([W20](docs/findings/W20-planners.md))
+- **死路會讓整場卡死：** 用 PIBT 時，公開地圖上只有 7 格死路，400 台的班次就有 95% 在 1,000 步內停擺；不把死路當目標就不會。**Dead ends can halt everyone**: with PIBT on a public map, 7 dead-end cells stop 95% of runs with 400 robots within 1,000 ticks; without goals there, none. ([W27](docs/findings/W27-loose-ends.md))
 
 ### 6. 看餘裕，不要只看單一問題 · Look at spare capacity, not single problems
 - 12 人的 1,000 台工廠，13 種問題單獨發生都只少不到 4% 的產量，一起發生卻少約 19%。On a 1,000-robot site with 12 people, 13 problems cost under 4% each alone and about 19% together. ([W16](docs/findings/W16-scenarios.md))
