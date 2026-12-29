@@ -79,7 +79,7 @@ So far there were two separate models: one with a map for about 100 robots, and 
 - 曲線用平均值；同樣停幾台，停在哪裡差別很大。The curves are averages; where robots stand makes a large difference.
 - 一區以 80 台在場來量。充電造成的進出沒有算進交通。Curves are for 80 robots at work; trips to the chargers are not part of the traffic.
 - 斷線、等零件、在路上安裝的機器人也算擋路，但這些情境在這裡沒有測。Robots that are offline, wait for a part or install on the road also count as in the way, but those cases were not tested here.
-- Dashboard 還沒有擋路的功能。The dashboard does not have the floor yet.
+- [Dashboard](../../dashboard/index.html) 可在「停下的機器人」選擇擋路，用的是同樣的曲線。單次結果跳動較大，好版本常顯示「不確定」。The dashboard has these curves under "robots that stop"; single runs are noisier with them, so a good version often shows as unclear.
 
 ## 重現 · Reproduce
 

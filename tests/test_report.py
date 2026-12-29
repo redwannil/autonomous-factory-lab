@@ -11,6 +11,7 @@ from experiments.w24_deadlines import run as due
 from experiments.w25_extra_staff import run as helped
 from experiments.w23_update_tests import run as update_run
 from experiments.w13_robustness import CHANGES, enough, paired, run, verdict
+from factory.site import ON_SITE, TOW, Floor
 
 HERE = Path(__file__).parent.parent
 TEXT = (HERE / "REPORT.md").read_text()
@@ -238,6 +239,9 @@ class ReportTest(unittest.TestCase):
                   f"可壓到 {lost('on site', 'U9, 200 held', 'yes'):.1f}%",
                   f"擋路讓全廠少 {idle[0]:.1f}%，先拖走只少 {idle[1]:.1f}%")
         self.assertEqual({r["result"] for r in rows("w26_claims")}, {"yes"})
+        for way, floor in (("on_site", ON_SITE), ("tow", TOW)):
+            self.assertEqual(floor, Floor(tuple((float(r["standing"]), float(r["output_per_working_robot"]))
+                                                for r in rows("w26_curves", way=way)), way == "tow"))
         # The curves in the file are those that the site used
         share = tuple((float(r["standing"]), float(r["output_per_working_robot"]))
                       for r in rows("w26_curves", way="on_site"))

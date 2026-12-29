@@ -140,6 +140,13 @@ class Floor(NamedTuple):
         return self.share[-1][1]
 
 
+# W26's curves, results/w26_curves.csv: about 80 robots of an area at work.
+ON_SITE = Floor((
+    (0, 1), (0.05, 0.996), (0.47, 0.969), (1.08, 0.931), (2.2, 0.876), (4.19, 0.796), (8.04, 0.681),
+    (12.35, 0.548), (18.66, 0.359), (25.8, 0.24), (35.2, 0.143), (47.34, 0.118), (64.77, 0.109)))
+TOW = Floor((
+    (0, 1), (0.06, 0.997), (0.44, 0.981), (1.06, 0.961), (2.1, 0.923), (4.17, 0.86), (7.85, 0.746),
+    (12.29, 0.586), (18.76, 0.41), (25.68, 0.241), (35.15, 0.157), (47.62, 0.108), (64.94, 0.085)), True)
 CLEAR = 4                       # minutes to reach a robot and take it off the floor
 IN_THE_WAY = ("repair", "part", "offline", "install", "rollback", "fallback")
 

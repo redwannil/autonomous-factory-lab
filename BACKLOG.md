@@ -132,5 +132,6 @@ Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
 - [x] Jobs with deadlines: what does avoiding closed stops cost then? Done in W24.
 - [x] Failures of W22 and U9 in the dashboard.
 - [x] Charging to 80% in the 1,000-robot model and the dashboard. Done in W27.
-- [ ] The floor of W26 in the dashboard.
+- [x] The floor of W26 in the dashboard.
+- [ ] Calling extra repair staff (W25) in the dashboard.
 - [x] Extra repair staff during a rollback: how many, for how long? Done in W25.
