@@ -38,7 +38,8 @@ class FaultTest(unittest.TestCase):
 
     def test_floor(self):
         floor = Floor(((0, 1), (2, .5), (10, .1)))
-        self.assertEqual([floor.left(k) for k in (0, 1, 2, 6, 10, 99)], [1, .75, .5, .3, .1, .1])
+        for standing, left in ((0, 1), (1, .75), (2, .5), (6, .3), (10, .1), (99, .1)):
+            self.assertAlmostEqual(floor.left(standing), left)
 
         def shift(floor, **settings):
             return simulate_site(failure=REAL_RATE, faults=Faults(), limits=Limits(charging=True), staff=13,
