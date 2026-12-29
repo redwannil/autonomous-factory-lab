@@ -1,0 +1,6 @@
+claim,result,detail
+A,yes,18.1 +-1.5% lost
+B,yes,2.0 +-0.2% lost
+C,no,24 of 300 runs; at most 11.7%
+D,yes,2.5 +-0.5 points more
+E,yes,1.7 +-0.7 points less

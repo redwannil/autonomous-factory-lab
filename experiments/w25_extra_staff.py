@@ -83,11 +83,11 @@ def main(seeds=SEEDS, few=FEW, write=write_csv, plot=lane_plot):
         ["D", "yes" if slow[0] > slow[1] else "no", f"{slow[0]:.1f} +-{slow[1]:.1f} points more"],
         ["E", "yes" if twice[0] > twice[1] else "no", f"{twice[0]:.1f} +-{twice[1]:.1f} points less"]])
     value = {(r[0], r[1]): r[3] for r in rows}
-    names = {"不叫人 no help": "no help", "退版才叫 at the stop": "update stops, 26 people, 60 min",
-             "80 台在等 waiting": "80 waiting, 26 people, 60 min", "40 台在等 waiting": USUAL,
-             "20 台在等 waiting": "20 waiting, 26 people, 60 min"}
+    names = {"不叫 none": "no help", "退版時 stop": "update stops, 26 people, 60 min",
+             "80 台在等": "80 waiting, 26 people, 60 min", "40 台在等": USUAL,
+             "20 台在等": "20 waiting, 26 people, 60 min"}
     plot("w25_calls.svg", "看排隊就叫人，不要等退版 · Call when robots queue, not when the update stops",
-         "少掉的產量，26 人、1 小時到場 · Output lost, 26 people who start within an hour",
+         "少掉的產量，26 人 1 小時內到；80、40、20 台在等時叫 · Output lost; called when so many wait",
          "少掉的產量 · Output lost", list(names), "", [("延遲錯誤，5 倍 late, 5 times", "a"),
                                                   ("延遲錯誤，3 倍 late, 3 times", "b")], 215,
          lambda label, k: value[names[label], ("late bug", "milder late bug")[k]],

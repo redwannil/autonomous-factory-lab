@@ -72,7 +72,7 @@ W17 used independent failures with 10-minute repairs. Here W22's failures, close
 
 - **換檢定沒有用，要有足夠的舊版可以比。** 留 30 台時，U9 沒有比更新完就停止檢查的 U6 好（20.8% 對 19.5%）。**A better test does not help without enough old robots to compare with.** With 30 held back U9 is no better than U6, which stops checking after the rollout.
 - **「24 小時內更新 95%」和「擋住延遲錯誤」互相衝突。** 如果怕錯誤半天後才出現，就讓幾百台多等一兩天。**"95% within 24 hours" and "stop late bugs" conflict.** If a bug may take half a day to show, let a few hundred robots wait a day or two longer.
-- **損失大多來自維修人力塞滿。** 我們用 40 個試跑種子檢查：人力由 13 加到 26、100 人，發現的時間沒有變早（約 34–36 小時），損失卻由 20.5% 降到 6.8%、1.0%。這是快速檢查，沒有列入正式結果。**Most of the loss comes from the swamped repair crew.** In a quick check with 40 trial seeds, going from 13 to 26 or 100 people did not find the bug sooner (34 to 36 hours), but cut the loss from 20.5% to 6.8% and 1.0%. It is not a published result.
+- **損失大多來自維修人力塞滿。** 我們用 40 個試跑種子檢查：人力由 13 加到 26、100 人，發現的時間沒有變早（約 34–36 小時），損失卻由 20.5% 降到 6.8%、1.0%。這是快速檢查；何時叫人支援，見 [W25](W25-extra-staff.md)。**Most of the loss comes from the swamped repair crew.** In a quick check with 40 trial seeds, going from 13 to 26 or 100 people did not find the bug sooner (34 to 36 hours), but cut the loss from 20.5% to 6.8% and 1.0%. W25 tests when to call for help.
 
 ## 4. 所以該怎麼做？· So what to do
 
