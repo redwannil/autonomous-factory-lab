@@ -9,7 +9,7 @@ from math import ceil, exp, log
 from random import Random
 from typing import NamedTuple
 
-from factory.charging import DOCKING, FULL_CHARGE, LOW, RUNTIME
+from factory.charging import DOCKING, FULL_CHARGE, LOW, RUNTIME, charge_after, charge_minutes
 from factory.gap import binomial
 from factory.ota import ALPHA, START, UPDATE, looks_worse
 from factory.recovery import FALLBACK, OUTAGE, REFLASH, ROLLBACK
@@ -215,7 +215,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                   buffer=BUFFER, minutes=2880, start=START, seed=42, nominal=None,
                   trace=None, newcomers=False, faults=None,
                   bug=None, plan=None, extra=None, visits=None,
-                  floor=None):
+                  floor=None, leave=None):
     """design: R1 single system, R2 dual, as in W6. Outages stop a robot after buffer minutes.
 
     nominal: failure rate that U2, U4 and U5 take for the old version; failure if not given.
@@ -223,6 +223,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     faults: a Faults to replace W1's failures. Only hardware repairs can then lack a part.
     bug: a Bug of the new version. plan: a Plan, with strategy U8, makes it U9.
     floor: a Floor. Robots that it holds up count as idle.
+    leave: robots leave the charger at this level, on W22's curve that is slower above 80%. If not
+    given they charge fully on W2's straight line.
     extra: an Extra crew. Not together with fewer staff at night. visits: a list that receives the
     minutes at which it comes and goes.
     newcomers: U4 passes over robots that were on a charger before their batch opened.
@@ -253,6 +255,8 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     if extra and (min(extra.people, extra.stay) < 1 or min(extra.delay, extra.queue) < 0
                   or limits.night_staff):
         raise ValueError("Check extra")
+    if leave is not None and not (limits.charging and LOW < leave <= 1):
+        raise ValueError("Check leave")
     draw = Random(seed).random
     # Separate streams, so that switching one limit never changes the draws of another.
     fault = Random(f"fault-{seed}").random
@@ -294,8 +298,9 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
     quota, cleared = 0, False            # places left in the open batch; every check passed
 
     # Batteries: fuel is the number of work minutes left before LOW.
-    full, fuel, refill = [0.] * robots, [0.] * robots, [0.] * robots
+    full, fuel, refill, capacity = ([0.] * robots for _ in range(4))
     active_from = [0] * robots
+    reach = 1 if leave is None else (leave - LOW) / (1 - LOW)    # share of full that a charge restores
     line, free, plugged = deque(), chargers, {}   # plugged: robot -> minute it began to charge
 
     # Connections: dark_until and dark_from describe the robot's latest outage.
@@ -547,7 +552,7 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
                 return False
         del plugged[robot]
         free += 1
-        fuel[robot] = full[robot]
+        fuel[robot] = full[robot] * reach
         if change:
             chance = limits.install_fail if want[robot] else limits.rollback_fail
             if chance and fault() < chance:
@@ -584,8 +589,10 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
             free -= 1
             plugged[robot] = t
             enter(robot, "charging", t)
-            share = 1 - max(0., fuel[robot]) / full[robot]
-            wait = max(1, round((DOCKING if t else 0) + refill[robot] * share))
+            share = max(0., fuel[robot]) / full[robot]
+            wait = max(1, round((DOCKING if t else 0) + (
+                refill[robot] * (1 - share) if leave is None
+                else capacity[robot] * charge_minutes(LOW + (1 - LOW) * share, leave))))
             done.setdefault(t + wait, []).append(robot)
             offer(robot, t)
             if want[robot] > version[robot]:
@@ -595,13 +602,20 @@ def simulate_site(strategy="none", new_failure=.001, limits=Limits(), design="R1
         # Every robot starts at a random point of its own cycle of work and charging.
         wear = Random(f"battery-{seed}")
         for r in range(robots):
-            capacity = 1 - limits.aging * age[r]
-            full[r] = (1 - LOW) * RUNTIME * capacity / wear.uniform(.9, 1.1)
-            refill[r] = (1 - LOW) * FULL_CHARGE * capacity
-            at = wear.random() * (full[r] + DOCKING + refill[r])
-            fuel[r] = full[r] - at if at < full[r] else (
-                full[r] * max(0., at - full[r] - DOCKING) / refill[r])
-            if at >= full[r]:
+            capacity[r] = 1 - limits.aging * age[r]
+            full[r] = (1 - LOW) * RUNTIME * capacity[r] / wear.uniform(.9, 1.1)
+            refill[r] = (1 - LOW) * FULL_CHARGE * capacity[r]
+            work, plug = full[r] * reach, (
+                refill[r] if leave is None else capacity[r] * charge_minutes(LOW, leave))
+            at = wear.random() * (work + DOCKING + plug)
+            if at < work:
+                fuel[r] = work - at
+            elif leave is None:
+                fuel[r] = full[r] * max(0., at - work - DOCKING) / plug
+            else:
+                level = charge_after(LOW, max(0., at - work - DOCKING) / capacity[r])
+                fuel[r] = full[r] * (level - LOW) / (1 - LOW)
+            if at >= work:
                 line.append(r)
                 go_down(r, "charge", "charger_queue", 0)
         free -= broken.pop(1, 0)

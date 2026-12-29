@@ -92,6 +92,12 @@ def cases():
                         new_failure=rng.choice((.002, .01)), robots=rng.randint(200, 300), staff=rng.randint(2, 8),
                         chargers=rng.randint(40, 100), minutes=rng.randint(900, 2880), seed=rng.randrange(10**6),
                         buffer=rng.randint(0, 30), **way))
+    # W27: robots that leave the charger early, or charge on the slower curve
+    for leave, strategy in product((1, .8, .55), ("none", "U4", "U7")):
+        out.append({**real, "strategy": strategy, "design": "R2", "seed": next(seeds), "leave": leave, **SMALL,
+                    "limits": EVERYTHING})
+    out.append({**real, **u9, "design": "R2", "seed": next(seeds), "leave": .8, "chargers": 180,
+                "limits": w17.SITES["normal"]._asdict()})
     return out
 
 
@@ -119,13 +125,14 @@ class DashboardTest(unittest.TestCase):
                     faults=Faults()._asdict(), plan=Plan()._asdict(), limits=w17.SITES["normal"]._asdict())
         cls.refused = [dict(strategy="U3"), dict(strategy="U8"), dict(staff=0), dict(design="R3"),
                        dict(limits={"aging": .3}), dict(strategy="U2", robots=100),
-                       dict(strategy="U8", robots=130, limits={"charging": True})]
+                       dict(strategy="U8", robots=130, limits={"charging": True}), dict(leave=.8),
+                       dict(leave=.2, limits={"charging": True})]
         # Sizes on both sides of the rule that chooses between a pool and a set.
         cls.samples = [("a", n, k) for n, k in ((21, 5), (22, 5), (85, 6), (86, 6), (1000, 20), (1000, 100),
                                                 (1000, 0), (277, 21), (278, 21), (700, 699))]
         cls.rounded = [.5, 1.5, 2.5, 2.4999, 98.5, 99.5, 7, 0]
         cls.chances = [(1, 1, .5), (40, 7, .1), (3000, 1500, .48)]
-        payload = json.dumps({"runs": cls.cases, "code": [cls.code, real], "refused": cls.refused,
+        payload = json.dumps({"runs": cls.cases, "code": [cls.code, real, dict(real, leave=.8)], "refused": cls.refused,
                               "samples": cls.samples, "rounded": cls.rounded, "chances": cls.chances})
         done = subprocess.run([node, "-e", models + HARNESS], input=payload, capture_output=True,
                               text=True, check=True, timeout=120)
