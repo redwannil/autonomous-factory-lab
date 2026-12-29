@@ -14,14 +14,14 @@ from random import Random
 from experiments import w17_strategies as w17
 from factory import charging, ota, recovery, reliability, site
 from factory.gap import binomial
-from factory.site import (AT_CHARGE, BUGS, MORE, NORMAL, REAL_RATE, STRATEGIES, Faults, Limits, Plan,
-                          simulate_site)
+from factory.site import (AT_CHARGE, BUGS, MORE, NORMAL, ON_SITE, REAL_RATE, STRATEGIES, TOW, Faults, Floor,
+                          Limits, Plan, simulate_site)
 
 PAGE = Path(__file__).parent.parent / "dashboard" / "index.html"
 HARNESS = """
 const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const {C, STRATEGIES, AT_CHARGE, SIDE_BY_SIDE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS, RATE, SITES,
-       VERSIONS, RULE, FAULTS, REAL_RATE, PLAN} = Site;
+       VERSIONS, RULE, FAULTS, REAL_RATE, PLAN, FLOORS} = Site;
 const refused = settings => {
   try { Site.simulate(settings); return false; } catch (e) { return e instanceof RangeError; }
 };
@@ -29,7 +29,7 @@ const twice = code => [Site.python(code), Site.simulate(code),
                        Site.simulate({...code, strategy: "none", plan: null, new_failure: code.failure ?? RATE})];
 console.log(JSON.stringify({
   constants: {C, STRATEGIES, AT_CHARGE, SIDE_BY_SIDE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS, RATE, SITES,
-              VERSIONS, RULE, FAULTS, REAL_RATE, PLAN},
+              VERSIONS, RULE, FAULTS, REAL_RATE, PLAN, FLOORS},
   runs: input.runs.map(settings => Site.simulate(settings)),
   code: input.code.map(twice),
   refused: input.refused.map(refused),
@@ -98,12 +98,19 @@ def cases():
                     "limits": EVERYTHING})
     out.append({**real, **u9, "design": "R2", "seed": next(seeds), "leave": .8, "chargers": 180,
                 "limits": w17.SITES["normal"]._asdict()})
+    # W26: robots that stop are in the way, alone and with everything else
+    for floor, (site_limits, bugs) in product((ON_SITE, TOW), ((w17.SITES["normal"], {}), (NORMAL, BUGS),
+                                                              (Limits(**EVERYTHING), {}))):
+        for way in (u9, {"strategy": "none"}, {"strategy": "U1"}):
+            out.append({**real, **way, "design": rng.choice(("R1", "R2")), "seed": next(seeds), "staff": 13,
+                        "floor": floor._asdict(), "leave": rng.choice((None, .8)),
+                        "limits": {**site_limits._asdict(), **bugs}})
     return out
 
 
 def in_python(settings):
     trace = []
-    kinds = {"limits": Limits, "faults": Faults, "plan": Plan}
+    kinds = {"limits": Limits, "faults": Faults, "plan": Plan, "floor": Floor}
     s = simulate_site(**{k: kinds[k](**v) if k in kinds else v for k, v in settings.items()}, trace=trace)
     return {**s._asdict(), "hourly": list(s.hourly), "successes": s.successes, "trace": trace}
 
@@ -132,7 +139,9 @@ class DashboardTest(unittest.TestCase):
                                                 (1000, 0), (277, 21), (278, 21), (700, 699))]
         cls.rounded = [.5, 1.5, 2.5, 2.4999, 98.5, 99.5, 7, 0]
         cls.chances = [(1, 1, .5), (40, 7, .1), (3000, 1500, .48)]
-        payload = json.dumps({"runs": cls.cases, "code": [cls.code, real, dict(real, leave=.8)], "refused": cls.refused,
+        payload = json.dumps({"runs": cls.cases, "code": [cls.code, real, dict(real, leave=.8),
+                                                             dict(real, floor=ON_SITE._asdict()),
+                                                             dict(real, floor=TOW._asdict(), leave=.8)], "refused": cls.refused,
                               "samples": cls.samples, "rounded": cls.rounded, "chances": cls.chances})
         done = subprocess.run([node, "-e", models + HARNESS], input=payload, capture_output=True,
                               text=True, check=True, timeout=120)
@@ -176,13 +185,15 @@ class DashboardTest(unittest.TestCase):
                            ("SITES", {k: v._asdict() for k, v in w17.SITES.items()}),
                            ("VERSIONS", {k: list(v) for k, v in w17.VERSIONS.items()}),
                            ("FAULTS", Faults()._asdict()), ("REAL_RATE", REAL_RATE),
+                           ("FLOORS", {name: {"share": [list(p) for p in f.share], "tow": f.tow}
+                                       for name, f in (("ON_SITE", ON_SITE), ("TOW", TOW))}),
                            ("PLAN", {**Plan()._asdict(), "batches": list(Plan().batches)}),
                            ("RULE", {"MOST_LOST": w17.MOST_LOST, "DAY_MINUTES": w17.DAY_MINUTES})):
             self.assertEqual(js[name], want, name)
         code = simulate_site.__code__
         names = code.co_varnames[:code.co_argcount + code.co_kwonlyargcount]
         defaults = dict(zip(names, simulate_site.__defaults__)) | simulate_site.__kwdefaults__
-        for name in ("trace", "bug", "extra", "visits", "floor"):                       # not in the dashboard
+        for name in ("trace", "bug", "extra", "visits"):                       # not in the dashboard
             del defaults[name]
         defaults.update(limits=Limits()._asdict(), trial=list(defaults["trial"]))
         self.assertEqual(js["DEFAULTS"], defaults)
