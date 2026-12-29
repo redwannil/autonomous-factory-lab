@@ -55,6 +55,26 @@ class FaultTest(unittest.TestCase):
         # Nobody else works while one robot stands: the output is that of areas without any
         self.assertLess(shift(Floor(((0, 1), (1, 0)))).successes, .8 * plain.successes)
 
+    def test_leaving_the_charger_early(self):
+        def shift(leave, chargers=240, **settings):
+            return simulate_site(limits=Limits(charging=True), failure=0., new_failure=0., chargers=chargers,
+                                 leave=leave, seed=4, **settings)
+        full, most = shift(1), shift(.8)
+        for x in (full, most):
+            self.assertEqual(sum(x.used.values()), 1000 * 2880)
+        # Share of time at work without queues, with a mean run of 384 or 288 minutes
+        for x, run, plug in ((full, 384, 105), (most, 288, 65)):
+            self.assertEqual(x.waiting, 0)
+            self.assertAlmostEqual(x.used["working"] / 1000 / 2880, run / (run + plug), delta=.01)
+        # Too few chargers: the work done is what they can deliver, and what was charged before
+        few = shift(.8, 100)
+        self.assertAlmostEqual(few.used["working"] / 1000 / 2880, .1 * 288 / 65, delta=.03)
+        for leave in (.2, 1.1):
+            with self.assertRaises(ValueError):
+                shift(leave)
+        with self.assertRaises(ValueError):
+            simulate_site(leave=.8)
+
     def test_bad_faults_are_refused(self):
         for wrong in (Faults(cluster=.5), Faults(hardware=2), Faults(small=0), Faults(gap=0)):
             with self.assertRaises(ValueError):

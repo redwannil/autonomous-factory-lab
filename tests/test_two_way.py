@@ -9,7 +9,7 @@ from experiments.w19_two_way import FLEETS, HEADER, KEY, MORE_SEEDS, SEEDS, SIZE
 from factory.detour import ROUTES, cheapest
 from factory.fleet import draw_job, rings, roads, routes, simulate_fleet, travel
 from factory.plant import CLEAR, POOL, doors, simulate_plant
-from factory.twoway import TWO_WAY, places
+from factory.twoway import TURNS, TWO_WAY, places
 
 RESULTS = Path(__file__).parent.parent / "results"
 INDEX = {place: i for i, place in enumerate(places())}
@@ -71,6 +71,18 @@ class TwoWayTest(unittest.TestCase):
         self.assertFalse([a for a in range(256) for b in out[a] if a in out[b]])
         # Cells with a single way out, where a robot is trapped when the cell ahead fails.
         self.assertEqual([sum(len(a) == 1 for a in roads(f)) for f in (TWO_WAY, 20)], [112, 40])
+
+    def test_turning_at_every_cell(self):
+        out = roads(TURNS)
+        ahead = {p: {places()[c] for c in out[i]} for p, i in INDEX.items()}
+        self.assertEqual(ahead[0, 3], {(0, 2), (1, 3)})      # leftward lane: straight across
+        self.assertEqual(ahead[1, 3], {(1, 4), (0, 4)})      # rightward lane: one cell further on
+        self.assertEqual(ahead[3, 0], {(4, 0), (3, 1)})      # and the same up and down
+        self.assertEqual(ahead[3, 1], {(2, 1), (2, 0)})
+        self.assertFalse([1 for a in range(256) for b in out[a] if a in out[b]])      # none head on
+        self.assertTrue(all(None not in routes(b, TURNS)[0] for b in range(256)))
+        self.assertEqual(sum(len(a) == 1 for a in out), 16)
+        self.assertEqual(doors(TURNS), doors(TWO_WAY))
 
     def test_way_round_by_hand(self):
         start, goal, failed = cells((7, 7), (7, 10), (7, 9))

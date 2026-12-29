@@ -12,6 +12,7 @@ from functools import lru_cache
 
 TWO_WAY = "two_way"
 BAYS = "two_way_bays"
+TURNS = "two_way_turns"
 SIDE, PITCH = 20, 6                              # a road every 6 cells: 2 lanes, 4 of storage
 
 
@@ -38,6 +39,28 @@ def lanes():
         if row >= 2 and y % 2 == column:
             ahead.append((y, x + (-1 if column else 1)))
         out.append(tuple(index[p] for p in ahead if p in index))
+    return out
+
+
+@lru_cache(maxsize=None)
+def lanes_with_turns():
+    """lanes(), but a robot may change lanes at every cell between crossings.
+
+    From one lane straight across, from the other one cell further on. So here, too, no two cells
+    lead to each other; the smallest ring has three.
+    """
+    index = {place: i for i, place in enumerate(places())}
+    out = []
+    for (y, x), ahead in zip(places(), lanes()):
+        row, column = y % PITCH, x % PITCH
+        ahead = set(ahead)
+        if row < 2 <= column:
+            ahead.discard(index.get((y - 1, x)) if row else None)
+            ahead.add(index.get((y - 1, x + 1) if row else (y + 1, x)))
+        elif column < 2 <= row:
+            ahead.discard(index.get((y, x - 1)) if column else None)
+            ahead.add(index.get((y, x + 1) if not column else (y - 1, x - 1)))
+        out.append(tuple(sorted(ahead - {None})))
     return out
 
 

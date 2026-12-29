@@ -2,7 +2,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from factory.benchmark import PUBLISHED, grid, throughput
+from factory.benchmark import PUBLISHED, dead_ends, grid, reached, throughput
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
@@ -22,6 +22,16 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual([int(r["robots"]) for r in rows], list(PUBLISHED))
         for r in rows:
             self.assertLess(abs(float(r["ours"]) / float(r["published_about"]) - 1), .15)
+
+    def test_dead_ends_stop_everyone(self):
+        cells = grid()
+        self.assertEqual(len(dead_ends()), 7)
+        left = [[b for b in near if b not in dead_ends()] for a, near in enumerate(cells) if a not in dead_ends()]
+        self.assertGreaterEqual(min(map(len, left)), 2)
+        halt, on = reached(200, 1000, 700), reached(200, 1000, 700, avoid=dead_ends())
+        self.assertEqual((halt[-1], len(halt)), (0, 7))
+        self.assertGreater(on[-1], .9 * on[1])
+        self.assertEqual(sum(reached(100, 1, 200)) / 200, throughput(100, 1, 200))
 
 
 if __name__ == "__main__":

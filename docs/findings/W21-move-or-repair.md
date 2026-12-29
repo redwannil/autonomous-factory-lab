@@ -1,5 +1,7 @@
 # 故障車：先移開，還是原地修？第二版 · Move a failed robot or repair it there? Second model
 
+> **更新 Update（2026-12-29）：** 「1 人拖走抵得上 2 人原地修」已在這個模型重測，成立。見 [W27](W27-loose-ends.md)。One person towing against two on site has now been retested in this model, and holds.
+
 W12、W14、W19 說先移開比較好，但假設移開只要 1 分鐘、一定成功、人不擋路。讀過文獻後，這裡用新模型重測。判定規則在正式種子執行前寫好，但寫的時候已看過試跑結果。所有輸入皆為假設。
 
 W12, W14 and W19 found that moving first is better, but assumed that a move takes 1 minute, always works and that people block nobody. After reading the literature this is a new model. The rules were written before the published seeds were run, but after seeing trial runs. Every input is an assumption.

@@ -98,3 +98,6 @@ E76 completed. Claims A, B, D and E hold, C does not. Calling 26 people when 40 
 
 # 2026-12-29 — W26, the two models joined
 E77 completed; claims A–E hold. The floor model is measured once and its curves go into the 1,000-robot model. Nine settings not used for the curves are predicted within 1.3 percentage points on average, 5.2 at most. A first set of curves from robots that never move again was too hopeful and was dropped. With the floor, a late bug costs 27.9% instead of 19.8%, blocked roads cost 4.7% a day with repair on site and 1.0% with towing, and help plus 200 robots held back keep the late bug at 2.1%. Reruns of W15, W20, W21, W22 and W25 gave identical files.
+
+# 2026-12-29 — W27, loose ends
+E78–E82 completed; claims A–E hold. At 1,000 robots, 180 chargers with robots leaving at 80% do 2.7% more than 240 at 100%. The PIBT gap at 400 robots comes mostly from a halt caused by 7 dead-end cells of the public map; about 11% remains unexplained. The authors' program was read but not run, so that their figures contain the same halts is an inference. W19's guess about cells with a single way out was mostly wrong. One person towing matches two on site in the second model. The dashboard can now charge to 80%; Node and Python agree on every run in the tests. All new options are off by default.

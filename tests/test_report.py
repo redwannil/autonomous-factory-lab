@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from reproduce import SCRIPTS, differences, published
 from experiments.w21_move_or_repair import cells, one as shift
-from experiments import w23_update_tests as w23, w26_joined as w26
+from experiments import w23_update_tests as w23, w26_joined as w26, w27_loose_ends as w27
 from experiments.w24_deadlines import run as due
 from experiments.w25_extra_staff import run as helped
 from experiments.w23_update_tests import run as update_run
@@ -244,6 +244,19 @@ class ReportTest(unittest.TestCase):
         got = [w26.site((w26.Floor(share), "no update", "good", False, 13, s))[0]
                / w26.site((None, "no update", "good", False, 13, s))[0] for s in range(4300, 4306)]
         self.assertAlmostEqual(100 * (1 - sum(got) / len(got)), idle[0], delta=.6)
+
+    def test_loose_ends(self):
+        most = one("w27_charging", "against_100pct_240_pct", charging="slower above 80%, 80%", chargers="180")
+        halted = one("w27_halt", "runs_at_a_standstill", robots="400", dead_ends_can_be_goals="yes")
+        long = [one("w27_crew", "against_2_on_site_pct", robots=n, repair_min="40", way="1 towing")
+                for n in ("60", "100", "140")]
+        self.says(f"180 座樁比充滿時的 240 座多做 {most:.1f}%", f"400 台的班次就有 {halted:.0f}% 在",
+                  f"平均修 40 分鐘時多 {min(long):.1f}–{max(long):.1f}%")
+        self.assertEqual({r["result"] for r in rows("w27_claims")}, {"yes"})
+        got = [w27.site(("slower above 80%, 80%", n, "", s))[0] for n in (180, 240) for s in range(4400, 4402)]
+        for i, n in enumerate(("180", "240")):
+            self.assertAlmostEqual(sum(got[2 * i:2 * i + 2]) / 2 / one(
+                "w27_charging", "jobs", charging="slower above 80%, 80%", chargers=n), 1, delta=.005)
 
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),

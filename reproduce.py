@@ -20,7 +20,7 @@ SCRIPTS = {"w1": "w01_staffing", "w2": "w02_charging", "w3": "w03_line", "w5": "
            "w20": "w20_planners", "w21": "w21_move_or_repair",
            "w22": "w22_measured_faults", "w23": "w23_update_tests",
            "w24": "w24_deadlines", "w25": "w25_extra_staff",
-           "w26": "w26_joined"}
+           "w26": "w26_joined", "w27": "w27_loose_ends"}
 
 
 def published(week, folder):

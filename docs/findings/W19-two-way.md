@@ -1,5 +1,7 @@
 # 換成雙向道，結論還成立嗎？· Do the findings survive on two-way roads?
 
+> **更新 Update（2026-12-29）：** 「只有一個出口的格子造成差距」這個推論大致不對：幾乎到處都能迴轉後，1 人先移開仍多 2.5–6.3%。見 [W27](W27-loose-ends.md)。The guess that cells with a single way out cause the gap was mostly wrong: with turning at every cell, one person moving first still does 2.5 to 6.3% more.
+
 > **更正 Correction（2026-12-27）：** 第二版模型的結果：先移開仍較好，但好處小很多，修 2 分鐘以內則差不多。本頁假設移開只要 1 分鐘且一定成功，也會照樣派車去故障點，所以高估了差距。見 [W21](W21-move-or-repair.md)。A second model finds that moving first is still better, but by much less, and about equal for repairs of up to 2 minutes. This page assumes quick, certain moves and still sends robots to failed cells, which overstates the gap.
 
 W9 到 W14 的塞車結論都來自同一個場地：20 × 20 格，全部單行道。這裡換一個場地，重測四個結論。機器人、任務、故障、人員、充電和走法都不變。判定標準在正式種子執行前就寫好。所有輸入皆為假設。

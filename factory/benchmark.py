@@ -56,19 +56,42 @@ def grid():
             for y, x in free]
 
 
-def throughput(robots, seed, ticks=1000):
-    """Goals reached per tick. Whoever arrives gets a random new goal at once; nobody stops."""
+@lru_cache(maxsize=None)
+def dead_ends():
+    """Cells on no way through: two robots that meet there cannot pass each other."""
+    left = {cell: set(ahead) for cell, ahead in enumerate(grid())}
+    out = set()
+    while ends := [cell for cell, ahead in left.items() if len(ahead) < 2]:
+        for cell in ends:
+            for other in left.pop(cell):
+                left[other].discard(cell)
+            out.add(cell)
+    return frozenset(out)
+
+
+def reached(robots, seed, ticks=1000, every=100, avoid=frozenset()):
+    """Goals reached in each stretch of so many ticks. avoid: cells that never become a goal."""
     draw, cells = Random(f"benchmark-{seed}"), len(grid())
+    allowed = [cell for cell in range(cells) if cell not in avoid]
+
+    def new_goal():
+        return allowed[draw.randrange(len(allowed))]
+
     position = dict(enumerate(draw.sample(range(cells), robots)))
-    goal = {r: draw.randrange(cells) for r in position}
+    goal = {r: new_goal() for r in position}
     since, tie = dict.fromkeys(position, 0), {r: draw.random() for r in position}
-    done = 0
+    done = [0] * -(-ticks // every)
     for now in range(ticks):
         owner = {c: r for r, c in position.items()}
         position |= pibt(goal, position, owner, lambda r: (now - since[r], tie[r]), frozenset(),
                          PUBLIC, None, draw)
         for r, cell in position.items():
             if cell == goal[r]:
-                done += 1
-                goal[r], since[r] = draw.randrange(cells), now + 1
-    return done / ticks
+                done[now // every] += 1
+                goal[r], since[r] = new_goal(), now + 1
+    return done
+
+
+def throughput(robots, seed, ticks=1000):
+    """Goals reached per tick. Whoever arrives gets a random new goal at once; nobody stops."""
+    return sum(reached(robots, seed, ticks)) / ticks

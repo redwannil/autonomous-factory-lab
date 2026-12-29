@@ -1,5 +1,7 @@
 # 換成現有的規劃方法，台數還有上限嗎？· Does fleet size still peak with established planners?
 
+> **更新 Update（2026-12-29）：** 400 台的差距：地圖上的死路會讓整場卡死，這些平均值主要在量多久才卡死。約 11% 的差距仍不明。見 [W27](W27-loose-ends.md)。The gap at 400 robots: dead ends on the map bring everyone to a halt, and these means mostly measure when. About 11% is still unexplained.
+
 W9 到 W19 的機器人用自訂的走法。這裡換成兩種已發表的方法，並先檢查我們的程式對不對。所有場地和輸入都是假設。
 
 W9 to W19 used our own ways of moving. Here two published planners take over, after a check that our code is right. All floors and inputs are assumptions.

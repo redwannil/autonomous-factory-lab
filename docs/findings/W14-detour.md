@@ -1,5 +1,7 @@
 # 機器人會繞路，還要先清路嗎？· If robots can detour, does clearing the road still matter?
 
+> **更新 Update（2026-12-29）：** 單行道、避塞車時，產量升到約 120 台，之後持平或微升。見 [W27](W27-loose-ends.md)。With robots that avoid queues, output on the one-way floor rises to about 120 robots and then stays level or rises slightly.
+
 > **更正 Correction（2026-12-27）：** 第二版模型的結果：先移開仍較好，但好處小很多，修 2 分鐘以內則差不多。本頁假設移開只要 1 分鐘且一定成功，也會照樣派車去故障點，所以高估了差距。見 [W21](W21-move-or-repair.md)。A second model finds that moving first is still better, but by much less, and about equal for repairs of up to 2 minutes. This page assumes quick, certain moves and still sends robots to failed cells, which overstates the gap.
 
 W12 說「1 人先移開故障車，勝過 2 人原地修理」，但那裡的機器人從不繞路。這裡讓它們繞，重測這個結論。場地、人員、充電都和 W12 相同。所有輸入皆為假設。
