@@ -14,6 +14,39 @@ TWO_WAY = "two_way"
 BAYS = "two_way_bays"
 TURNS = "two_way_turns"
 SIDE, PITCH = 20, 6                              # a road every 6 cells: 2 lanes, 4 of storage
+# One-way roads in both directions as on W9's floor, but further apart. Name: (roads each way, spacing)
+STREETS = {"one_way_10": (10, 2), "one_way_6": (6, 4), "one_way_4": (4, 6)}
+
+
+@lru_cache(maxsize=None)
+def street_places(name):
+    """(row, column) of every road cell between storage blocks, in reading order."""
+    count, spacing = STREETS[name]
+    side = range((count - 1) * spacing + 1)
+    return [(y, x) for y in side for x in side if y % spacing == 0 or x % spacing == 0]
+
+
+@lru_cache(maxsize=None)
+def streets(name):
+    """Cells reachable from each road cell. Even rows run right, odd left; even columns up, odd down."""
+    _, spacing = STREETS[name]
+    index = {place: i for i, place in enumerate(street_places(name))}
+    out = []
+    for y, x in street_places(name):
+        ahead = []
+        if y % spacing == 0:
+            ahead.append((y, x + (-1 if y // spacing % 2 else 1)))
+        if x % spacing == 0:
+            ahead.append((y + (1 if x // spacing % 2 else -1), x))
+        out.append(tuple(index[p] for p in ahead if p in index))
+    return out
+
+
+def street_gates(name):
+    """Two doors on the left edge, at about a quarter and three quarters of its length."""
+    count, spacing = STREETS[name]
+    last = (count - 1) * spacing
+    return tuple(street_places(name).index((round(last * share), 0)) for share in (.25, .75))
 
 
 @lru_cache(maxsize=None)

@@ -14,7 +14,7 @@ from random import Random
 from experiments import w17_strategies as w17
 from factory import charging, ota, recovery, reliability, site
 from factory.gap import binomial
-from factory.site import (AT_CHARGE, BUGS, MORE, NORMAL, ON_SITE, REAL_RATE, STRATEGIES, TOW, Faults, Floor,
+from factory.site import (AT_CHARGE, BUGS, MORE, NORMAL, ON_SITE, REAL_RATE, STRATEGIES, TOW, Extra, Faults, Floor,
                           Limits, Plan, simulate_site)
 
 PAGE = Path(__file__).parent.parent / "dashboard" / "index.html"
@@ -26,7 +26,7 @@ const refused = settings => {
   try { Site.simulate(settings); return false; } catch (e) { return e instanceof RangeError; }
 };
 const twice = code => [Site.python(code), Site.simulate(code),
-                       Site.simulate({...code, strategy: "none", plan: null, new_failure: code.failure ?? RATE})];
+                       Site.simulate({...code, strategy: "none", plan: null, extra: null, new_failure: code.failure ?? RATE})];
 console.log(JSON.stringify({
   constants: {C, STRATEGIES, AT_CHARGE, SIDE_BY_SIDE, STATES, LIMITS, NORMAL, MORE, BUGS, DEFAULTS, RATE, SITES,
               VERSIONS, RULE, FAULTS, REAL_RATE, PLAN, FLOORS},
@@ -105,14 +105,22 @@ def cases():
             out.append({**real, **way, "design": rng.choice(("R1", "R2")), "seed": next(seeds), "staff": 13,
                         "floor": floor._asdict(), "leave": rng.choice((None, .8)),
                         "limits": {**site_limits._asdict(), **bugs}})
+    # W25: extra staff, called by the queue or by the stop, alone and with everything else but nights
+    several = {k: v for k, v in EVERYTHING.items() if k != "night_staff"}
+    for extra, bugs in product((Extra(26, 60, 40), Extra(13, 0, 5, 120), Extra(26, 60, 0)),
+                               ({"late": BUGS["late"]}, several)):
+        for floor in (None, ON_SITE._asdict()):
+            out.append({**real, **u9, "design": rng.choice(("R1", "R2")), "seed": next(seeds), "staff": 12,
+                        "new_failure": 2 * REAL_RATE, "extra": extra._asdict(), "floor": floor,
+                        "limits": {**w17.SITES["normal"]._asdict(), **bugs}})
     return out
 
 
 def in_python(settings):
-    trace = []
-    kinds = {"limits": Limits, "faults": Faults, "plan": Plan, "floor": Floor}
-    s = simulate_site(**{k: kinds[k](**v) if k in kinds else v for k, v in settings.items()}, trace=trace)
-    return {**s._asdict(), "hourly": list(s.hourly), "successes": s.successes, "trace": trace}
+    trace, visits = [], []
+    kinds = {"limits": Limits, "faults": Faults, "plan": Plan, "floor": Floor, "extra": Extra}
+    s = simulate_site(**{k: kinds[k](**v) if k in kinds and v else v for k, v in settings.items()}, trace=trace, visits=visits)
+    return {**s._asdict(), "visits": [list(v) for v in visits], "hourly": list(s.hourly), "successes": s.successes, "trace": trace}
 
 
 class DashboardTest(unittest.TestCase):
@@ -132,7 +140,7 @@ class DashboardTest(unittest.TestCase):
                     faults=Faults()._asdict(), plan=Plan()._asdict(), limits=w17.SITES["normal"]._asdict())
         cls.refused = [dict(strategy="U3"), dict(strategy="U8"), dict(staff=0), dict(design="R3"),
                        dict(limits={"aging": .3}), dict(strategy="U2", robots=100),
-                       dict(strategy="U8", robots=130, limits={"charging": True}), dict(leave=.8),
+                       dict(strategy="U8", robots=130, limits={"charging": True}), dict(leave=.8), dict(extra=Extra()._asdict(), limits={"night_staff": .5}),
                        dict(leave=.2, limits={"charging": True})]
         # Sizes on both sides of the rule that chooses between a pool and a set.
         cls.samples = [("a", n, k) for n, k in ((21, 5), (22, 5), (85, 6), (86, 6), (1000, 20), (1000, 100),
@@ -141,7 +149,8 @@ class DashboardTest(unittest.TestCase):
         cls.chances = [(1, 1, .5), (40, 7, .1), (3000, 1500, .48)]
         payload = json.dumps({"runs": cls.cases, "code": [cls.code, real, dict(real, leave=.8),
                                                              dict(real, floor=ON_SITE._asdict()),
-                                                             dict(real, floor=TOW._asdict(), leave=.8)], "refused": cls.refused,
+                                                             dict(real, floor=TOW._asdict(), leave=.8),
+                                                             dict(real, extra=Extra(26, 60, 0)._asdict())], "refused": cls.refused,
                               "samples": cls.samples, "rounded": cls.rounded, "chances": cls.chances})
         done = subprocess.run([node, "-e", models + HARNESS], input=payload, capture_output=True,
                               text=True, check=True, timeout=120)
@@ -163,6 +172,11 @@ class DashboardTest(unittest.TestCase):
         for run in runs:
             self.assertLessEqual(max(run["trace"]), 1000 - site.HELD)
         self.assertIn(4, [run["stop_batch"] for run in runs])
+
+    def test_extra_staff_came(self):
+        runs = [run for settings, run in zip(self.cases, self.out["runs"]) if "extra" in settings]
+        self.assertGreater(max(len(run["visits"]) for run in runs), 1)
+        self.assertGreater(sum(bool(run["visits"]) for run in runs), len(runs) / 2)
 
     def test_random_helpers_are_pythons(self):
         for (seed, n, k), got in zip(self.samples, self.out["samples"]):
@@ -193,7 +207,7 @@ class DashboardTest(unittest.TestCase):
         code = simulate_site.__code__
         names = code.co_varnames[:code.co_argcount + code.co_kwonlyargcount]
         defaults = dict(zip(names, simulate_site.__defaults__)) | simulate_site.__kwdefaults__
-        for name in ("trace", "bug", "extra", "visits"):                       # not in the dashboard
+        for name in ("trace", "bug", "visits"):                       # not in the dashboard
             del defaults[name]
         defaults.update(limits=Limits()._asdict(), trial=list(defaults["trial"]))
         self.assertEqual(js["DEFAULTS"], defaults)

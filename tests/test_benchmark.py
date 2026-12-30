@@ -2,7 +2,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from factory.benchmark import PUBLISHED, dead_ends, grid, reached, throughput
+from factory.benchmark import FIGURE, PUBLISHED, as_published, dead_ends, grid, reached, throughput
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
@@ -32,6 +32,14 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual((halt[-1], len(halt)), (0, 7))
         self.assertGreater(on[-1], .9 * on[1])
         self.assertEqual(sum(reached(100, 1, 200)) / 200, throughput(100, 1, 200))
+
+    def test_the_published_programs_rules(self):
+        self.assertEqual(list(FIGURE), list(PUBLISHED))
+        for n, (value, _) in FIGURE.items():
+            self.assertLess(abs(value - PUBLISHED[n]), .1)
+        counted, real = as_published(100, 5000, 200)
+        self.assertLess(real, counted)                       # the last goals count again and again
+        self.assertLess(abs(real - throughput(100, 5000, 200)), .6)
 
 
 if __name__ == "__main__":

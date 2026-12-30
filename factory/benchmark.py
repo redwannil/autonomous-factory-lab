@@ -7,10 +7,12 @@ for PIBT that prefers empty cells ("Vacancy"), the rule we use. Values below are
 from functools import lru_cache
 from random import Random
 
-from factory.planners import pibt
+from factory.planners import distances, pibt
 
 PUBLIC = "random-32-32-10"
 PUBLISHED = {100: 3.8, 200: 4.8, 300: 4.9, 400: 5.1}
+# The same values and half their bands, measured in the paper's vector figure.
+FIGURE = {100: (3.86, .14), 200: (4.80, .36), 300: (4.93, .40), 400: (5.07, .31)}
 MAP = """
 ...#...................#........
 ....#..........#................
@@ -95,3 +97,33 @@ def reached(robots, seed, ticks=1000, every=100, avoid=frozenset()):
 def throughput(robots, seed, ticks=1000):
     """Goals reached per tick. Whoever arrives gets a random new goal at once; nobody stops."""
     return sum(reached(robots, seed, ticks)) / ticks
+
+
+def as_published(robots, seed, ticks=1000):
+    """throughput() by the rules of the paper's published program, as we read it (it was not run).
+
+    First goals are all different, and the first distance breaks ties of priority. A robot whose new
+    goal is too far for the ticks that are left gets the cell it stands on as its goal, which then
+    counts again each tick while it stands there. Returns the rate, and the rate without these repeats.
+    """
+    draw, cells = Random(f"published-{seed}"), len(grid())
+    position = dict(enumerate(draw.sample(range(cells), robots)))
+    goal = dict(enumerate(draw.sample(range(cells), robots)))
+    rank = {r: distances(goal[r], size=PUBLIC)[position[r]] / 10_000 for r in position}
+    done = repeats = 0
+    parked = set()
+    for now in range(1, ticks + 1):
+        for r, cell in position.items():
+            if cell == goal[r]:
+                done += 1
+                repeats += r in parked
+                parked.discard(r)
+                goal[r] = draw.randrange(cells)
+                if distances(goal[r], size=PUBLIC)[cell] + now >= ticks:
+                    goal[r] = cell
+                    parked.add(r)
+        owner = {c: r for r, c in position.items()}
+        position |= pibt(goal, position, owner, rank.__getitem__, frozenset(), PUBLIC, None, draw)
+        for r, cell in position.items():
+            rank[r] = rank[r] + 1 if cell != goal[r] else rank[r] % 1
+    return done / ticks, (done - repeats) / ticks
