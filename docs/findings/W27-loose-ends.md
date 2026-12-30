@@ -1,5 +1,7 @@
 # 五個留下的小問題 · Five loose ends
 
+> **更新 Update（2026-12-30）：** C 的原因和 B 剩下的差距已再查過。見 [W28](W28-last-questions.md)。The reason behind C and the rest of the gap in B were looked into again.
+
 前面幾週各留下一個沒回答的問題，這裡一次處理。判定規則在正式種子執行前寫好，但寫的時候已看過試跑結果。所有輸入皆為假設。
 
 Earlier weeks each left a question open; here are five answers. The rules were written before the published seeds were run, but after trials. Every input is an assumption.

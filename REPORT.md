@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W27。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W28。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W27. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W28. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -83,7 +83,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 
 ## 哪些被推翻或收斂？· What was overturned or narrowed?
 
-- **「先清路勝過多一個人」**：機器人在單行道上會避塞車時，只是打平（W14）；換成雙向道又較好（W19）。**"Clearing first beats an extra person"** is only a tie on the one-way floor when robots avoid queues, and holds again on two-way roads.
+- **「先清路勝過多一個人」**：機器人在單行道上會避塞車時，只是打平（W14）；換成雙向道（W19），或道路之間有貨架的單行道（[W28](docs/findings/W28-last-questions.md)），又較好 6.9–9.9%。打平只出現在每格都是路口的場地。**"Clearing first beats an extra person"** is only a tie on the one-way floor when robots avoid queues, and holds again, by 6.9 to 9.9%, on two-way roads and on one-way roads with storage between them. The tie is special to a floor where every cell is a crossing.
 - **舊模型高估了先移開的好處**（W21）。它假設移開很快、一定成功，並照樣派車去故障點。**The older models overstated the gain from moving first**: moves were quick and certain, and robots were still sent to failed cells.
 - **W16 的「老機器人是大問題」不成立了**（W22）：用較接近實測的 1.2 倍時，它只少不到 1%。**"Old robots are a major problem" (W16) no longer holds** at a more realistic 1.2 times.
 - **「更新完和更新前比」不再是好方法**（W23）：W17 裡它最會抓延遲錯誤，但故障成群時，常把好版本退掉。**Comparing with the time before the update is no longer a good method**: in W17 it was the best at late bugs, but when failures cluster it often rolls back good versions.

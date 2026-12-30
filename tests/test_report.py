@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from reproduce import SCRIPTS, differences, published
 from experiments.w21_move_or_repair import cells, one as shift
 from experiments import w23_update_tests as w23, w26_joined as w26, w27_loose_ends as w27
+from experiments import w28_last_questions as w28
 from experiments.w24_deadlines import run as due
 from experiments.w25_extra_staff import run as helped
 from experiments.w23_update_tests import run as update_run
@@ -261,6 +262,17 @@ class ReportTest(unittest.TestCase):
         for i, n in enumerate(("180", "240")):
             self.assertAlmostEqual(sum(got[2 * i:2 * i + 2]) / 2 / one(
                 "w27_charging", "jobs", charging="slower above 80%, 80%", chargers=n), 1, delta=.005)
+
+    def test_last_questions(self):
+        found = {r["floor"]: float(r["one_first_gain_pct"]) for r in rows("w28_floors")}
+        tie, *others = found.values()
+        self.assertLess(tie, 3)
+        self.says(f"又較好 {min(others):.1f}–{max(others):.1f}%")
+        self.assertEqual({r["result"] for r in rows("w28_claims")}, {"yes"})
+        with open(HERE / "results" / "w28_floors.csv", newline="") as f:
+            floor = list(csv.DictReader(f))[3]
+        got = [w28.shift((floor["floor"], "no failures", s)) for s in range(4900, 4906)]
+        self.assertAlmostEqual(sum(got) / len(got) / float(floor["no_failures_per_hour"]), 1, delta=.05)
 
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),

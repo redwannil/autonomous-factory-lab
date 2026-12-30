@@ -29,13 +29,15 @@ SHIFTS, MAPS = range(4900, 5000), range(6000, 6300)
 FLOORS = {"every cell a crossing (W14)": (SIZE, 80), "one-way roads 2 cells apart": ("one_way_10", 56),
           "one-way roads 4 cells apart": ("one_way_6", 43), "one-way roads 6 cells apart": ("one_way_4", 27),
           "two-way roads (W19)": (TWO_WAY, 51)}
-WAYS = {"no failures": (1, "on_site", 0.), "2 on site": (2, "on_site", .001), "1 first": (1, "move_first", .001)}
+WAYS = {"no failures": (1, "on_site", 0.), "2 on site": (2, "on_site", .001),
+        "1 first": (1, "move_first", .001)}
 
 
 def shift(job):
     floor, way, seed = job
     (size, robots), (staff, clear, failure) = FLOORS[floor], WAYS[way]
-    x = simulate_plant(robots, staff, ceil(robots / 4), clear, seed, route="queues", size=size, failure=failure)
+    x = simulate_plant(robots, staff, ceil(robots / 4), clear, seed, route="queues", size=size,
+                       failure=failure)
     return x.done / HOURS
 
 

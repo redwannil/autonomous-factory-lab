@@ -1,8 +1,8 @@
 # 限制總表 · Limitations in one place
 
-彙整 W1–W27 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
+彙整 W1–W28 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
 
-Collected from the W1–W27 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
+Collected from the W1–W28 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
 
 ## 可能太樂觀 · Likely too optimistic
 真實情況可能比報告更差。Reality is likely to be worse than reported.

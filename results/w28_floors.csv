@@ -1,0 +1,6 @@
+floor,road_cells,single_way_out_pct,robots,no_failures_per_hour,two_on_site_lost_pct,one_first_lost_pct,one_first_gain_pct,margin
+every cell a crossing (W14),400,10,80,2998,9.2,8.1,1.2,1.1
+one-way roads 2 cells apart,280,71,56,2018,14.4,5.9,9.9,1.1
+one-way roads 4 cells apart,216,89,43,1320,12.3,3.8,9.7,1.1
+one-way roads 6 cells apart,136,94,27,781,8.9,2.6,6.9,0.9
+two-way roads (W19),256,44,51,1831,11.8,4.9,7.8,0.9
