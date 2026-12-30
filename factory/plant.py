@@ -9,7 +9,7 @@ from factory.fleet import (CHECK, HANDLE, SIZE, TICKS, WARMUP, closest, draw_job
                    travel)
 from factory.planners import FAR, PLANNERS, WINDOW, Windowed, pibt, resolve
 from factory.reliability import REPAIR
-from factory.twoway import TURNS, TWO_WAY, gates as two_way_gates
+from factory.twoway import STREETS, TURNS, TWO_WAY, gates as two_way_gates, street_gates
 
 MINUTE = 30           # ticks
 FAILURE = .001        # per job, W1's rate per attempt; half at pickup, half at drop-off
@@ -36,6 +36,8 @@ def doors(size=SIZE):
     """Two cells on the left edge through which robots leave the floor and come back."""
     if size in (TWO_WAY, TURNS):
         return two_way_gates()
+    if size in STREETS:
+        return street_gates(size)
     return (size // 4) * size, (size * 3 // 4) * size
 
 

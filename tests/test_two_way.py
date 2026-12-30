@@ -9,7 +9,7 @@ from experiments.w19_two_way import FLEETS, HEADER, KEY, MORE_SEEDS, SEEDS, SIZE
 from factory.detour import ROUTES, cheapest
 from factory.fleet import draw_job, rings, roads, routes, simulate_fleet, travel
 from factory.plant import CLEAR, POOL, doors, simulate_plant
-from factory.twoway import TURNS, TWO_WAY, places
+from factory.twoway import STREETS, TURNS, TWO_WAY, places, street_places
 
 RESULTS = Path(__file__).parent.parent / "results"
 INDEX = {place: i for i, place in enumerate(places())}
@@ -83,6 +83,20 @@ class TwoWayTest(unittest.TestCase):
         self.assertTrue(all(None not in routes(b, TURNS)[0] for b in range(256)))
         self.assertEqual(sum(len(a) == 1 for a in out), 16)
         self.assertEqual(doors(TURNS), doors(TWO_WAY))
+
+    def test_one_way_roads_further_apart(self):
+        for name, cells in zip(STREETS, (280, 216, 136)):
+            out, at = roads(name), street_places(name)
+            self.assertEqual(len(out), cells)
+            self.assertTrue(all(None not in routes(b, name)[0] for b in range(cells)))
+            self.assertFalse([1 for a in range(cells) for b in out[a] if a in out[b]])
+            self.assertEqual([at[g][1] for g in doors(name)], [0, 0])
+        ahead = {p: {street_places("one_way_6")[c] for c in roads("one_way_6")[i]}
+                 for i, p in enumerate(street_places("one_way_6"))}
+        self.assertEqual(ahead[0, 1], {(0, 2)})              # the first row runs right
+        self.assertEqual(ahead[4, 2], {(4, 1)})              # the second left
+        self.assertEqual(ahead[4, 4], {(4, 3), (5, 4)})      # crossing: left, or down the second column
+        self.assertEqual(ahead[0, 0], {(0, 1)})              # a corner leads on along the edge
 
     def test_way_round_by_hand(self):
         start, goal, failed = cells((7, 7), (7, 10), (7, 9))

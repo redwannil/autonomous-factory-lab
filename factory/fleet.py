@@ -4,7 +4,8 @@ from functools import lru_cache
 from random import Random
 from typing import NamedTuple
 
-from factory.twoway import BAYS, TURNS, TWO_WAY, lanes, lanes_with_bays, lanes_with_turns
+from factory.twoway import (BAYS, STREETS, TURNS, TWO_WAY, lanes, lanes_with_bays, lanes_with_turns,
+                            streets)
 
 SIZE = 20
 HANDLE = 5            # ticks to pick up, and again to drop off (10 s)
@@ -35,6 +36,8 @@ def roads(size=SIZE):
     """
     if size == TWO_WAY:
         return lanes()
+    if size in STREETS:
+        return streets(size)
     if size == TURNS:
         return lanes_with_turns()
     if size == BAYS:

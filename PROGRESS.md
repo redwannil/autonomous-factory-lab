@@ -104,3 +104,8 @@ E78–E82 completed; claims A–E hold. At 1,000 robots, 180 chargers with robot
 
 # 2026-12-29 — Blocked roads in the dashboard
 The dashboard can now use W26's curves for robots that stop on the floor, repaired there or towed first; off by default. The curves are ON_SITE and TOW in factory/site.py, tested against results/w26_curves.csv. Node and Python agree on every run in the tests, 18 new ones included. Single hours are noisier with blocking: with the old margin a good version was called an interruption in 6 of 160 runs on the normal site (seeds 5000-5079, both ways of clearing), with 2.5 times in 2, and U1 is still caught in 149. On 80 fresh runs (seeds 5100-5139): 1, and 65 of 80. With all scenarios it is 8 of 160 and U1 is mostly "unclear".
+
+# 2026-12-30 — W28 and extra staff in the dashboard
+E83–E84 completed; claims A and B hold. W14's tie between one person moving first and two on site is special to a floor where every cell is a crossing; with storage between the roads, one moving first does 6.9 to 9.9% more. Trials ruled out the load of the single person and the number of parallel roads as reasons. For PIBT no difference in the rules was found; by the authors' rules our mean at 400 robots is within the margins of the paper's, though all our runs together are still about 9% low. The authors' program was read, not run.
+
+Dashboard: W25's extra repair staff, called when 40 robots wait or when the update stops; off by default, not together with half the crew at night. The site without an update is compared without extra staff. Node and Python agree on every run in the tests, 12 new ones included. What is left in the public backlog is an independent reproduction, which needs someone else.
