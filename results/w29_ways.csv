@@ -1,0 +1,113 @@
+setting,fleets_share_jobs,way,late_jobs,margin,late_pct,longest_wait_min,first_stop_to_last_restart_min,wait_for_a_person_min,undone_pct
+base,no,no update,0,0,0.0,3.8,0,0.0,0.0
+base,no,"all, by day",74744,3047,3.99,26.1,25,10.8,0.0
+base,no,"all, at night",15072,73,0.81,25,25,9.7,0.0
+base,no,"all, at night, loaded before",2537,16,0.14,17,17,9.6,0.0
+base,no,"one by one, by day",62441,1272,3.34,25.9,259,1.5,0.0
+base,no,"one by one, at night",14638,59,0.78,25,259,0.4,0.0
+base,no,"one by one, at night, loaded before",2519,14,0.13,17,179,0.6,0.0
+base,yes,no update,0,0,0.0,0,0,0.0,0.0
+base,yes,"all, by day",73860,2693,3.95,25.2,25,10.6,0.0
+base,yes,"all, at night",15051,74,0.8,25,25,9.7,0.0
+base,yes,"all, at night, loaded before",2533,15,0.14,17,17,9.8,0.0
+base,yes,"one by one, by day",1712,580,0.09,16.7,259,1.9,0.0
+base,yes,"one by one, at night",0,0,0.0,0.0,259,0.3,0.0
+base,yes,"one by one, at night, loaded before",0,0,0.0,0,179,0.5,0.0
+server 5 min,no,no update,0,0,0.0,3.8,0,0.0,0.0
+server 5 min,no,"all, by day",1282,472,0.07,16.2,15,11.2,0.0
+server 5 min,no,"all, at night",0,0,0.0,15,15,9.5,0.0
+server 5 min,no,"all, at night, loaded before",0,0,0.0,7.0,7,9.7,0.0
+server 5 min,no,"one by one, by day",690,252,0.04,16.2,159,2.9,0.0
+server 5 min,no,"one by one, at night",0,0,0.0,15,159,0.7,0.0
+server 5 min,no,"one by one, at night, loaded before",0,0,0.0,7.0,79,1.7,0.0
+server 5 min,yes,no update,0,0,0.0,0,0,0.0,0.0
+server 5 min,yes,"all, by day",525,309,0.03,15.5,15,11.0,0.0
+server 5 min,yes,"all, at night",0,0,0.0,15,15,9.8,0.0
+server 5 min,yes,"all, at night, loaded before",0,0,0.0,7,7,10.0,0.0
+server 5 min,yes,"one by one, by day",1,2,0.0,9.7,159,2.6,0.0
+server 5 min,yes,"one by one, at night",0,0,0.0,0.0,159,0.4,0.0
+server 5 min,yes,"one by one, at night, loaded before",0,0,0.0,0.0,79,1.1,0.0
+server 60 min,no,no update,0,0,0.0,3.8,0,0.0,0.0
+server 60 min,no,"all, by day",346869,854,18.53,71.0,70,11.1,0.0
+server 60 min,no,"all, at night",85831,425,4.58,70,70,10.9,0.0
+server 60 min,no,"all, at night, loaded before",72093,407,3.85,62,62,10.8,0.0
+server 60 min,no,"one by one, by day",174620,350,9.33,70.6,709,0.7,0.0
+server 60 min,no,"one by one, at night",197321,1305,10.54,70.2,709,0.5,0.0
+server 60 min,no,"one by one, at night, loaded before",133610,1094,7.14,62.1,629,0.4,0.0
+server 60 min,yes,no update,0,0,0.0,0,0,0.0,0.0
+server 60 min,yes,"all, by day",346319,588,18.5,70.0,70,11.0,0.0
+server 60 min,yes,"all, at night",85937,468,4.59,70,70,10.8,0.0
+server 60 min,yes,"all, at night, loaded before",72155,409,3.85,62,62,10.7,0.0
+server 60 min,yes,"one by one, by day",32655,1577,1.74,47.7,709,0.6,0.0
+server 60 min,yes,"one by one, at night",3568,626,0.19,24.5,709,0.5,0.0
+server 60 min,yes,"one by one, at night, loaded before",428,183,0.02,11.4,629,0.3,0.0
+10% need a person,no,no update,0,0,0.0,3.8,0,0.0,0.0
+10% need a person,no,"all, by day",129864,6799,6.94,29.3,25,31.8,0.0
+10% need a person,no,"all, at night",17634,134,0.94,25,25,30.3,0.0
+10% need a person,no,"all, at night, loaded before",3071,33,0.16,17,17,29.9,0.0
+10% need a person,no,"one by one, by day",73621,2695,3.93,26.4,259,5.7,0.0
+10% need a person,no,"one by one, at night",15674,87,0.84,25,259,2.2,0.0
+10% need a person,no,"one by one, at night, loaded before",3042,31,0.16,17,179,2.5,0.0
+10% need a person,yes,no update,0,0,0.0,0,0,0.0,0.0
+10% need a person,yes,"all, by day",124137,5546,6.63,28.7,25,31.7,0.0
+10% need a person,yes,"all, at night",17579,133,0.94,25,25,30.2,0.0
+10% need a person,yes,"all, at night, loaded before",3057,32,0.16,17,17,29.9,0.0
+10% need a person,yes,"one by one, by day",4142,1018,0.22,19.1,259,5.2,0.0
+10% need a person,yes,"one by one, at night",0,0,0.0,0,259,1.8,0.0
+10% need a person,yes,"one by one, at night, loaded before",0,0,0.0,0.0,179,2.5,0.0
+20% need a person,no,no update,0,0,0.0,3.8,0,0.0,0.0
+20% need a person,no,"all, by day",247678,7842,13.23,46.3,25,58.2,0.0
+20% need a person,no,"all, at night",25812,548,1.38,25.2,25,56.4,0.0
+20% need a person,no,"all, at night, loaded before",5240,288,0.28,17.2,17,55.5,0.0
+20% need a person,no,"one by one, by day",109377,6114,5.84,30,259,15.4,0.0
+20% need a person,no,"one by one, at night",18434,208,0.98,25,259,7.1,0.0
+20% need a person,no,"one by one, at night, loaded before",4793,141,0.26,17.1,179,13.3,0.0
+20% need a person,yes,no update,0,0,0.0,0,0,0.0,0.0
+20% need a person,yes,"all, by day",250297,8174,13.37,45.3,25,57.9,0.0
+20% need a person,yes,"all, at night",24252,325,1.3,25,25,56.2,0.0
+20% need a person,yes,"all, at night, loaded before",4942,128,0.26,17.0,17,55.6,0.0
+20% need a person,yes,"one by one, by day",25235,6725,1.35,24.1,259,16.1,0.0
+20% need a person,yes,"one by one, at night",0,0,0.0,0,259,6.3,0.0
+20% need a person,yes,"one by one, at night, loaded before",0,0,0.0,0.0,179,11.2,0.0
+7 people,no,no update,0,0,0.0,50.3,0,0.0,0.05
+7 people,no,"all, by day",308132,40747,16.46,71.9,25,74.0,0.127
+7 people,no,"all, at night",82483,30080,4.41,67.3,25,126.7,0.18
+7 people,no,"all, at night, loaded before",97775,29567,5.22,66.8,17,132.6,0.113
+7 people,no,"one by one, by day",247424,34040,13.22,70.5,259,102.2,0.138
+7 people,no,"one by one, at night",95479,30838,5.1,67.8,259,126.9,0.144
+7 people,no,"one by one, at night, loaded before",107481,29663,5.74,70.2,179,130.8,0.14
+7 people,yes,no update,0,0,0.0,28.8,0,0.0,0.0
+7 people,yes,"all, by day",302728,40150,16.17,63.5,25,72.2,0.067
+7 people,yes,"all, at night",69280,24377,3.7,49.5,25,115.9,0.049
+7 people,yes,"all, at night, loaded before",62720,24393,3.35,48.9,17,121.5,0.063
+7 people,yes,"one by one, by day",170608,37474,9.11,59.3,259,99.4,0.046
+7 people,yes,"one by one, at night",11674,21474,0.62,31.7,259,103.5,0.037
+7 people,yes,"one by one, at night, loaded before",29761,23452,1.59,35.3,179,110.7,0.026
+less work,no,no update,0,0,0.0,0.1,0,0.0,0.0
+less work,no,"all, by day",23510,186,1.48,25,25,10.1,0.0
+less work,no,"all, at night",9888,34,0.62,25,25,9.3,0.0
+less work,no,"all, at night, loaded before",1614,5,0.1,17,17,9.2,0.0
+less work,no,"one by one, by day",22606,126,1.43,25,259,1.0,0.0
+less work,no,"one by one, at night",9758,29,0.62,25,259,0.4,0.0
+less work,no,"one by one, at night, loaded before",1617,6,0.1,17,179,0.3,0.0
+less work,yes,no update,0,0,0.0,0,0,0.0,0.0
+less work,yes,"all, by day",23507,183,1.48,25,25,10.1,0.0
+less work,yes,"all, at night",9887,33,0.62,25,25,9.3,0.0
+less work,yes,"all, at night, loaded before",1614,5,0.1,17,17,9.2,0.0
+less work,yes,"one by one, by day",0,0,0.0,0,259,0.6,0.0
+less work,yes,"one by one, at night",0,0,0.0,0,259,0.2,0.0
+less work,yes,"one by one, at night, loaded before",0,0,0.0,0,179,0.2,0.0
+more work,no,no update,0,0,0.0,11.6,0,0.0,0.0
+more work,no,"all, by day",357900,1286,17.75,34.5,25,11.1,0.0
+more work,no,"all, at night",18953,162,0.94,25,25,10.1,0.0
+more work,no,"all, at night, loaded before",3251,76,0.16,17.2,17,10.2,0.0
+more work,no,"one by one, by day",263849,1224,13.09,32.9,259,2.7,0.0
+more work,no,"one by one, at night",18565,431,0.92,25,259,0.6,0.0
+more work,no,"one by one, at night, loaded before",3666,650,0.18,17.2,179,0.7,0.0
+more work,yes,no update,0,0,0.0,5.0,0,0.0,0.0
+more work,yes,"all, by day",346431,1923,17.18,30.9,25,10.8,0.0
+more work,yes,"all, at night",18888,111,0.94,25,25,9.8,0.0
+more work,yes,"all, at night, loaded before",3234,27,0.16,17,17,9.8,0.0
+more work,yes,"one by one, by day",229513,4127,11.38,31.1,259,2.2,0.0
+more work,yes,"one by one, at night",0,0,0.0,5.5,259,0.4,0.0
+more work,yes,"one by one, at night, loaded before",0,0,0.0,5.3,179,0.5,0.0

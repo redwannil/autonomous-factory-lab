@@ -109,3 +109,8 @@ The dashboard can now use W26's curves for robots that stop on the floor, repair
 E83–E84 completed; claims A and B hold. W14's tie between one person moving first and two on site is special to a floor where every cell is a crossing; with storage between the roads, one moving first does 6.9 to 9.9% more. Trials ruled out the load of the single person and the number of parallel roads as reasons. For PIBT no difference in the rules was found; by the authors' rules our mean at 400 robots is within the margins of the paper's, though all our runs together are still about 9% low. The authors' program was read, not run.
 
 Dashboard: W25's extra repair staff, called when 40 robots wait or when the update stops; off by default, not together with half the crew at night. The site without an update is compared without extra staff. Node and Python agree on every run in the tests, 12 new ones included. What is left in the public backlog is an independent reproduction, which needs someone else.
+
+# 2026-12-31 — W29 and two corrections to the report
+E85 completed; claims B, C, D and E hold, A does not (0.18% of jobs undone with 7 people, above the 0.1% set beforehand). When a fleet must run one version, stopping delays jobs rather than losing them. Off-peak, loading beforehand and sharing jobs between fleets are what help; fleet by fleet without sharing cuts late jobs by only 3%, and with long stops it runs into the day and is worse. How to judge the new version is not covered.
+
+REPORT.md: the heading of conclusion 5 seemed to contradict conclusion 3 on dispatch, and the opening table did not say that its figures come from the older failure model. Both are clarified; no figure changed.
