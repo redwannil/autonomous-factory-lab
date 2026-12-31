@@ -1,8 +1,8 @@
 # 無人工廠要先解決什麼？· What must an unmanned factory solve first?
 
-用模擬回答機器人工廠的維運問題，彙整 W1 到 W28。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
+用模擬回答機器人工廠的維運問題，彙整 W1 到 W29。所有輸入都是自訂的合成假設，**沒有任何真實工廠資料，也還沒有外部的人重現或回饋**。數字用來比較做法，不能當成預測。
 
-Simulation answers to questions about running a robot factory, W1 to W28. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
+Simulation answers to questions about running a robot factory, W1 to W29. Every input is a chosen, synthetic assumption. **No real plant data was used, and nobody outside has reproduced or commented on it yet.** Use the figures to compare choices, not as forecasts.
 
 > **一句話 In one line**：機器人變多之後，難的不是單台多可靠，而是一個小問題會不會拖住其他機器人。Once a fleet grows, the hard part is not how reliable each robot is but whether one small problem holds up the rest.
 
@@ -12,11 +12,11 @@ Simulation answers to questions about running a robot factory, W1 to W28. Every 
 
 **Very likely on a normal site in this model, if old and new versions can work side by side, though no strategy guarantees it; on a site with many problems none tested manages it.** Try it in the dashboard (download it and open it in a browser).
 
-| 做法 What to do | 正常工廠的結果 On a normal site |
+| 做法 What to do | 故障各自獨立時的結果（W17，舊故障模型） With independent failures (W17, older failure model) |
 |---|---|
 | 趁充電時更新 Update at the charger | 平均最差的一小時只少約 0.2%；一次全部更新少約 15% About 0.2% lost in the worst hour on average, against 15% for everyone at once |
 | 分批檢查、能退版 Check in batches, able to roll back | 失敗率加倍的版本只少約 0.1%；不檢查少 15–18% A version failing twice as often costs about 0.1%, against 15–18% without checks |
-| 更新完繼續檢查 Keep checking afterwards | 12 小時後才出現的錯誤只少 0.37%；更新完就停止檢查，少 21–43% A bug that appears after 12 hours costs 0.37%, against 21–43% if checks end with the rollout |
+| 更新完繼續檢查 Keep checking afterwards | 12 小時後才出現的錯誤只少 0.37%，更新完就停止檢查則少 21–43%。**故障會成群時，這個做法常誤停好版本，見下方。** A bug that appears after 12 hours costs 0.37%, against 21–43% if checks end with the rollout. **When failures cluster this often stops good versions; see below.** |
 
 這樣做時，約 96–97% 的班次能在 24 小時內完成，但 300 班還不足以確定高於 95%。([W17](docs/findings/W17-update-strategies.md)) About 96–97% of runs then finish within 24 hours; 300 runs are not enough to be sure that this is above 95%.
 
@@ -26,6 +26,7 @@ Simulation answers to questions about running a robot factory, W1 to W28. Every 
 - **要擋住半天後才出現的錯誤，就得讓幾百台晚一點更新。** 只留 30 台舊版少 20.8%，留 400 台少 0.9%；但這樣就無法在 24 小時內更新 95%。**To stop a bug that shows after half a day, a few hundred robots must wait.** Holding back 30 costs 20.8%, 400 costs 0.9%, but then 95% within 24 hours is out of reach.
 - **另一條路是盯著維修隊伍：** 40 台在等就叫 26 人支援，這種錯誤的損失由 20.8% 降到 2.0%；等更新被判定有問題才叫，仍少 18.1%。**The other way is to watch the repair queue**: calling 26 people when 40 robots wait cuts the loss from such a bug from 20.8% to 2.0%; calling when the update is found to be bad still leaves 18.1%. ([W25](docs/findings/W25-extra-staff.md))
 - **故障車會擋路時，損失更大，建議不變：** 把地圖接進 1,000 台模型後，同樣的錯誤少 27.9%，不是 19.8%；叫人支援再加上保留 200 台舊版，可壓到 2.1%。**When stopped robots block the road the losses grow, but the advice stands**: with the map joined to the 1,000 robots the same bug costs 27.9% instead of 19.8%; help and 200 robots held back bring it to 2.1%. ([W26](docs/findings/W26-joined.md))
+- **如果整個車隊必須用同一版，上面的做法不能用，得停線。** 在夜班全停會讓約 1.5 萬件任務遲到，白天約 7.5 萬件；先載好再切換可少 83%。逐隊停只有在車隊能互相支援時才有用，這時夜班沒有任務遲到。**If the whole fleet must run one version, none of this applies and it has to stop.** Stopping all at night makes about 15,000 jobs late, by day about 75,000; loading beforehand cuts that by 83%. Going fleet by fleet helps only if fleets can take each other's jobs; then no job is late at night. ([W29](docs/findings/W29-one-version.md))
 
 ## 六個結論 · Six conclusions
 
@@ -56,7 +57,8 @@ Simulation answers to questions about running a robot factory, W1 to W28. Every 
 - 分批更新要「看結果、能停、能退」才有用。遇到失敗率 5 倍的版本，一次全部更新損失 687,625 次成功，分批但不檢查損失 584,345 次，會檢查並退版的只損失 6,230 次。A staged rollout helps only if it checks, stops and rolls back: for a version failing five times as often, updating everyone loses 687,625 successes, stages without checks 584,345, stages with checks 6,230. ([W5](docs/findings/W05-ota.md))
 - **檢查時拿過時的失敗率比較，會把好版本退掉。** 帳面 0.10%、實際 0.14% 時，超過九成的好版本被誤停。**Checking against an outdated failure rate rolls back good versions**: over 90% of them when the nominal rate is 0.10% and the real one 0.14%. ([W17](docs/findings/W17-update-strategies.md))
 
-### 5. 台數一多，交通比派工重要 · In large fleets traffic beats dispatch
+### 5. 台數一多，先防塞車，再挑哪台車去 · In large fleets, prevent jams before choosing which robot goes
+- 這裡說的「派工」是挑哪一台去做。「不派車去封閉的地點」則是防塞車的一部分，影響很大，見結論 3。"Dispatch" here means choosing which robot takes a job. Not sending robots to closed stops is part of preventing jams, and matters a great deal; see conclusion 3.
 - 任務不斷時，沒有解開互卡的方法，30 台以上每一班都會鎖死。On a busy floor with no way to undo deadlocks, every shift with 30 or more robots locks up. ([W9](docs/findings/W09-multi-robot.md))
 - 兩家廠牌共 40 台：只共享任務，完成約 37%；只共享交通資訊，全部完成。但 20 台以下，共享任務比較有用。Two vendors with 40 robots complete about 37% when sharing only jobs and everything when sharing only traffic. Up to 20 robots, sharing jobs helps more. ([W10](docs/findings/W10-interoperability.md))
 - 機器人必須等前一格空了才能進時，兩種場地都有台數上限，之後越加越少。允許緊跟前車時，高峰會延後很多。Where a robot must wait until the next cell is empty, both floors have a largest useful fleet, after which output falls. If robots may follow each other the peak comes much later. ([W12](docs/findings/W12-production-readiness.md), [W19](docs/findings/W19-two-way.md))
@@ -106,7 +108,7 @@ W13 每次只改一個假設，機器人都不繞路；W19 只多測了一個場
 | 要幾座充電樁，怎麼排？ How many chargers, in what order? | [W2](docs/findings/W02-charging.md)、[W22](docs/findings/W22-measured-faults.md) |
 | 產線卡在哪？ Where is the bottleneck? | [W3](docs/findings/W03-bottleneck.md) |
 | 用自己的數字試算 Try my own numbers | [試算器 Calculator](docs/CALCULATOR.md) (W4) |
-| 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md)、[W23](docs/findings/W23-update-tests.md)、[W25](docs/findings/W25-extra-staff.md) |
+| 新版軟體怎麼上線？ How to roll out software? | [W5](docs/findings/W05-ota.md)、[W17](docs/findings/W17-update-strategies.md)、[W23](docs/findings/W23-update-tests.md)、[W25](docs/findings/W25-extra-staff.md)、[W29](docs/findings/W29-one-version.md) |
 | 更新出錯怎麼救？ How to recover from a bad update? | [W6](docs/findings/W06-recovery.md)、[W25](docs/findings/W25-extra-staff.md)、[W26](docs/findings/W26-joined.md) |
 | 要測幾次？ How many tests? | [W7](docs/findings/W07-release-testing.md) |
 | 測試環境和現場不同怎麼辦？ What if tests differ from the field? | [W8](docs/findings/W08-simulation-gap.md) |

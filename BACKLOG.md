@@ -135,3 +135,10 @@ Reasons and values: section 1 of the four docs/references/fulltext-*.md files.
 - [x] The floor of W26 in the dashboard.
 - [x] Calling extra repair staff (W25) in the dashboard.
 - [x] Extra repair staff during a rollback: how many, for how long? Done in W25.
+
+# More scenarios — from W29
+- [x] E85 The whole fleet must run one version: cost of the stop.
+- [ ] Lifts and automatic doors between floors.
+- [ ] Urgent security fixes: how fast, at what risk?
+- [ ] Peaks: when to charge, update and repair around them.
+- [ ] Months instead of two days: maintenance, battery ageing, spare parts.

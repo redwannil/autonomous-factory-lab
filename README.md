@@ -48,6 +48,7 @@ Compare stdout with [baseline.csv](baseline.csv).
 | W26 | [地圖和 1,000 台接起來 The floor and 1,000 robots joined](docs/findings/W26-joined.md) | `python3 -m experiments.w26_joined` |
 | W27 | [五個留下的小問題 Five loose ends](docs/findings/W27-loose-ends.md) | `python3 -m experiments.w27_loose_ends` |
 | W28 | [最後兩個問號 Two last questions](docs/findings/W28-last-questions.md) | `python3 -m experiments.w28_last_questions` |
+| W29 | [整個車隊用同一版 One version for the fleet](docs/findings/W29-one-version.md) | `python3 -m experiments.w29_one_version` |
 
 ## 重跑並比對 · Reproduce and compare
 

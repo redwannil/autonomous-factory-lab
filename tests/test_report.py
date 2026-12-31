@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from reproduce import SCRIPTS, differences, published
 from experiments.w21_move_or_repair import cells, one as shift
 from experiments import w23_update_tests as w23, w26_joined as w26, w27_loose_ends as w27
-from experiments import w28_last_questions as w28
+from experiments import w28_last_questions as w28, w29_one_version as w29
 from experiments.w24_deadlines import run as due
 from experiments.w25_extra_staff import run as helped
 from experiments.w23_update_tests import run as update_run
@@ -273,6 +273,18 @@ class ReportTest(unittest.TestCase):
             floor = list(csv.DictReader(f))[3]
         got = [w28.shift((floor["floor"], "no failures", s)) for s in range(4900, 4906)]
         self.assertAlmostEqual(sum(got) / len(got) / float(floor["no_failures_per_hour"]), 1, delta=.05)
+
+    def test_one_version(self):
+        def late(way, share="no"):
+            return one("w29_ways", "late_jobs", setting="base", fleets_share_jobs=share, way=way)
+        night, loaded = late("all, at night"), late("all, at night, loaded before")
+        self.says(f"約 {night / 1e4:.1f} 萬件任務遲到，白天約 {late('all, by day') / 1e4:.1f} 萬件",
+                  f"可少 {100 * (1 - loaded / night):.0f}%")
+        self.assertEqual(late("one by one, at night", "yes"), 0)
+        self.assertEqual([r["result"] for r in rows("w29_claims")], ["no", "yes", "yes", "yes", "yes"])
+        key = tuple(sorted({"shared": False}.items()))
+        got = [w29.run((key, w29.WAYS["all, at night"], s)).late for s in range(5000, 5006)]
+        self.assertAlmostEqual(sum(got) / len(got) / night, 1, delta=.1)
 
     def test_second_model_rows_reproduce(self):
         for name, way, seed in (("base", "tow", 0), ("zone 3, repair 20 min", "aside", 7),

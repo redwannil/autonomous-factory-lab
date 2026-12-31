@@ -46,6 +46,7 @@ W1 的結果沒有週次字首，是 `shifts.csv`、`summary.csv` 和 `e02_`–`
 | W26 | [W26-joined](findings/W26-joined.md) | incident, site | w26_joined | `w26_*` |
 | W27 | [W27-loose-ends](findings/W27-loose-ends.md) | site, benchmark, twoway, plant, incident | w27_loose_ends | `w27_*` |
 | W28 | [W28-last-questions](findings/W28-last-questions.md) | plant, twoway, benchmark | w28_last_questions | `w28_*` |
+| W29 | [W29-one-version](findings/W29-one-version.md) | switch | w29_one_version | `w29_*` |
 
 W18 是 [Dashboard](../dashboard/index.html)。W18 is the dashboard. W4 是 [calculator.html](../calculator.html) 和 `cli.py`。W4 is the calculator and `cli.py`.
 

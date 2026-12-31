@@ -1,8 +1,8 @@
 # 限制總表 · Limitations in one place
 
-彙整 W1–W28 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
+彙整 W1–W29 各報告的限制。**方向是推論，沒有用實驗量過**，除非另外註明。所有輸入都是自訂的合成假設，沒有任何真實工廠資料。
 
-Collected from the W1–W28 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
+Collected from the W1–W29 findings. **Directions are reasoning, not measurements**, unless noted. All inputs are chosen, synthetic assumptions; no real plant data was used.
 
 ## 可能太樂觀 · Likely too optimistic
 真實情況可能比報告更差。Reality is likely to be worse than reported.
@@ -18,7 +18,7 @@ Collected from the W1–W28 findings. **Directions are reasoning, not measuremen
 | 移開故障車一定成功，1 分鐘完成 Moving a failed robot always works, in 1 minute | W12 | 放大「先移開」的好處 · Flatters moving first |
 | 1,000 台的模型沒有地圖 No map in the 1,000-robot model | W15–W17 | 故障車不擋路，也沒有塞車 · Failed robots block nobody and there is no traffic |
 | 充電時更新不影響充電 Updating on the charger costs nothing | W17 | 實際可能變慢或不允許 · It may slow charging or not be allowed |
-| 新舊版軟體可以同時運作 Old and new software work side by side | W5, W6, W17 | 有些產品要求全車隊同一版，法規也可能要求重新評估 · Some products need one version for all, and the law may ask for a new assessment |
+| 新舊版軟體可以同時運作 Old and new software work side by side | W5, W6, W17 | 有些產品要求全車隊同一版（停線的代價見 [W29](findings/W29-one-version.md)），法規也可能要求重新評估 · Some products need one version for all, and the law may ask for a new assessment |
 | 實機測試等於現場 Tests on real robots match the field | W8 | 仍可能有差距 · A gap may remain |
 
 ## 可能太悲觀 · Likely too pessimistic
